@@ -29,7 +29,23 @@ expression: "Report::new(vec![comparison])"
           "new_lines": []
         }
       ],
-      "functions": null,
+      "functions": [
+        {
+          "kind": "key",
+          "name": "run",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 1,
+            "end": 3
+          },
+          "new_lines": {
+            "start": 1,
+            "end": 2
+          }
+        }
+      ],
       "structural": {
         "hunks": [
           {

@@ -38,6 +38,8 @@ pub enum DefinitionKind {
     Module,
     Type,
     Macro,
+    /// A key in a JSON object or YAML mapping. Its value is its body.
+    Key,
 }
 
 impl DefinitionKind {
@@ -119,6 +121,8 @@ enum Lang {
     CSharp,
     JavaScript,
     TypeScript,
+    Json,
+    Yaml,
 }
 
 impl Lang {
@@ -131,6 +135,8 @@ impl Lang {
             "C#" => Self::CSharp,
             "JavaScript" | "JavaScript JSX" => Self::JavaScript,
             "TypeScript" | "TypeScript TSX" => Self::TypeScript,
+            "JSON" => Self::Json,
+            "YAML" => Self::Yaml,
             _ => return None,
         })
     }
@@ -463,6 +469,22 @@ const JS_FUNCTION_VALUES: &[&str] = &[
 fn recognise<'t>(lang: Lang, node: ts::Node<'t>, src: &[u8]) -> Option<Found<'t>> {
     use DefinitionKind as K;
     match lang {
+        Lang::Json | Lang::Yaml => {
+            if !matches!(node.kind(), "pair" | "block_mapping_pair" | "flow_pair") {
+                return None;
+            }
+            let key = node.child_by_field_name("key")?;
+            Some(Found {
+                kind: K::Key,
+                name: unquote(text(key, src)).to_owned(),
+                receiver: None,
+                name_nodes: vec![key],
+                body: node.child_by_field_name("value"),
+                outer: node,
+                comments: vec![],
+                attributes: vec![],
+            })
+        }
         Lang::Rust => match node.kind() {
             "function_item" | "function_signature_item" => named(K::Function, node, src),
             "struct_item" => named(K::Struct, node, src),
@@ -622,6 +644,17 @@ fn recognise<'t>(lang: Lang, node: ts::Node<'t>, src: &[u8]) -> Option<Found<'t>
     }
 }
 
+/// A key's text without surrounding quotes.
+fn unquote(key: &str) -> &str {
+    let key = key.trim();
+    for quote in ['"', '\''] {
+        if let Some(inner) = key.strip_prefix(quote).and_then(|k| k.strip_suffix(quote)) {
+            return inner;
+        }
+    }
+    key
+}
+
 fn first_descendant<'t>(node: ts::Node<'t>, kind: &str) -> Option<ts::Node<'t>> {
     let mut stack = vec![node];
     while let Some(n) = stack.pop() {
@@ -635,12 +668,64 @@ fn first_descendant<'t>(node: ts::Node<'t>, kind: &str) -> Option<ts::Node<'t>> 
     None
 }
 
-/// Pairs the definitions of two versions.
+/// Positions in `pairs` (old index, new index; in old order) of the
+/// heaviest subsequence whose new indices increase. O(n log n), with a
+/// Fenwick tree of best totals over new-index ranks.
+fn heaviest_increasing(pairs: &[(usize, usize)], weight: impl Fn(usize) -> u64) -> HashSet<usize> {
+    let len = pairs.len();
+    let mut ranks: Vec<usize> = pairs.iter().map(|&(_, n)| n).collect();
+    ranks.sort_unstable();
+    let rank = |n: usize| ranks.binary_search(&n).expect("present") + 1;
+
+    // tree[i]: best (total, position) over a range of ranks.
+    let mut tree = vec![(0u64, usize::MAX); len + 1];
+    let mut prev = vec![None; len];
+    let mut best = vec![0u64; len];
+    for (i, &(_, n)) in pairs.iter().enumerate() {
+        let r = rank(n);
+        let mut below = (0u64, usize::MAX);
+        let mut at = r - 1;
+        while at > 0 {
+            below = below.max(tree[at]);
+            at -= at & at.wrapping_neg();
+        }
+        best[i] = below.0 + weight(n);
+        prev[i] = (below.0 > 0).then_some(below.1);
+        let mut at = r;
+        while at <= len {
+            tree[at] = tree[at].max((best[i], i));
+            at += at & at.wrapping_neg();
+        }
+    }
+    let mut kept = HashSet::new();
+    let mut at = (0..len).max_by_key(|&i| (best[i], std::cmp::Reverse(i)));
+    while let Some(i) = at {
+        kept.insert(i);
+        at = prev[i];
+    }
+    kept
+}
+
+/// Pairs the definitions of two versions. Every pass is linear or
+/// O(n log n) in the number of definitions, so large data files with
+/// thousands of keys stay fast.
 struct Matcher<'a> {
     old: &'a [Def],
     new: &'a [Def],
     old_pair: Vec<Option<usize>>,
     new_pair: Vec<Option<usize>>,
+    old_children: HashMap<Option<usize>, Vec<usize>>,
+    new_children: HashMap<Option<usize>, Vec<usize>>,
+}
+
+type FullKey = (DefinitionKind, u64);
+
+fn children_of(defs: &[Def]) -> HashMap<Option<usize>, Vec<usize>> {
+    let mut children: HashMap<Option<usize>, Vec<usize>> = HashMap::new();
+    for (i, d) in defs.iter().enumerate() {
+        children.entry(d.parent).or_default().push(i);
+    }
+    children
 }
 
 impl<'a> Matcher<'a> {
@@ -650,6 +735,8 @@ impl<'a> Matcher<'a> {
             new: &new.defs,
             old_pair: vec![None; old.defs.len()],
             new_pair: vec![None; new.defs.len()],
+            old_children: children_of(&old.defs),
+            new_children: children_of(&new.defs),
         };
         m.match_children(None, None);
         while m.match_moves() {}
@@ -670,106 +757,99 @@ impl<'a> Matcher<'a> {
         (0..self.new.len()).filter(|&i| self.new_pair[i].is_none())
     }
 
+    fn full_key(d: &Def) -> FullKey {
+        (d.kind.family(), d.full_fp)
+    }
+
     /// Pairs the children of two paired containers (or the top levels),
-    /// then recurses into each new pair.
+    /// then recurses into each new pair. Iterative, so deeply nested data
+    /// can't overflow the call stack.
     fn match_children(&mut self, old_parent: Option<usize>, new_parent: Option<usize>) {
-        let olds: Vec<usize> = self
-            .unmatched_old()
-            .filter(|&i| self.old[i].parent == old_parent)
-            .collect();
-        let news: Vec<usize> = self
-            .unmatched_new()
-            .filter(|&i| self.new[i].parent == new_parent)
-            .collect();
-        let mut made = vec![];
+        let mut work = vec![(old_parent, new_parent)];
+        while let Some((op, np)) = work.pop() {
+            let unmatched =
+                |children: &HashMap<Option<usize>, Vec<usize>>, parent, pairs: &[Option<usize>]| {
+                    children
+                        .get(&parent)
+                        .map(|c| c.iter().copied().filter(|&i| pairs[i].is_none()).collect())
+                        .unwrap_or_default()
+                };
+            let olds: Vec<usize> = unmatched(&self.old_children, op, &self.old_pair);
+            let news: Vec<usize> = unmatched(&self.new_children, np, &self.new_pair);
+            let mut made = vec![];
 
-        // Same name: group by key, keeping source order.
-        let mut groups: Vec<(Vec<usize>, Vec<usize>)> = vec![];
-        let mut group_of: HashMap<(&str, Option<&str>, DefinitionKind), usize> = HashMap::new();
-        for &o in &olds {
-            let g = *group_of.entry(self.old[o].key()).or_insert_with(|| {
-                groups.push((vec![], vec![]));
-                groups.len() - 1
-            });
-            groups[g].0.push(o);
-        }
-        for &n in &news {
-            if let Some(&g) = group_of.get(&self.new[n].key()) {
-                groups[g].1.push(n);
-            }
-        }
-        for (os, ns) in groups {
-            made.extend(self.pair_group(&os, &ns));
-        }
+            // Same name. Several with one name (overloads, repeated keys):
+            // identical ones first, then the same signature, then in order.
+            made.extend(self.pair_in_order(&olds, &news, |d| (d.key(), d.full_fp)));
+            made.extend(self.pair_in_order(&olds, &news, |d| (d.key(), d.header_fp)));
+            made.extend(self.pair_in_order(&olds, &news, |d| d.key()));
 
-        // Renamed: identical content apart from the name, unambiguous.
-        let olds: Vec<usize> = olds
-            .into_iter()
-            .filter(|&o| self.old_pair[o].is_none())
-            .collect();
-        let news: Vec<usize> = news
-            .into_iter()
-            .filter(|&n| self.new_pair[n].is_none())
-            .collect();
-        made.extend(self.pair_unique(&olds, &news, |o, n| {
-            o.kind.family() == n.kind.family() && o.full_fp == n.full_fp
-        }));
+            // Renamed: identical content apart from the name, unambiguous.
+            made.extend(self.pair_unique(&olds, &news, Self::full_key));
 
-        for (o, n) in made {
-            self.match_children(Some(o), Some(n));
+            work.extend(made.into_iter().rev().map(|(o, n)| (Some(o), Some(n))));
         }
     }
 
-    /// Pairs same-named definitions, such as overloads: identical ones
-    /// first, then ones with the same signature, then the rest in order.
-    fn pair_group(&mut self, olds: &[usize], news: &[usize]) -> Vec<(usize, usize)> {
+    /// Pairs each unmatched old definition, in order, with the first
+    /// unmatched new one that has the same key.
+    fn pair_in_order<K: Hash + Eq>(
+        &mut self,
+        olds: &[usize],
+        news: &[usize],
+        key: impl Fn(&'a Def) -> K,
+    ) -> Vec<(usize, usize)> {
+        let mut queues: HashMap<K, std::collections::VecDeque<usize>> = HashMap::new();
+        for &n in news {
+            if self.new_pair[n].is_none() {
+                queues.entry(key(&self.new[n])).or_default().push_back(n);
+            }
+        }
         let mut made = vec![];
-        let tests: [fn(&Def, &Def) -> bool; 3] = [
-            |o, n| o.full_fp == n.full_fp,
-            |o, n| o.header_fp == n.header_fp,
-            |_, _| true,
-        ];
-        for test in tests {
-            for &o in olds {
-                if self.old_pair[o].is_some() {
-                    continue;
-                }
-                let found = news
-                    .iter()
-                    .copied()
-                    .find(|&n| self.new_pair[n].is_none() && test(&self.old[o], &self.new[n]));
-                if let Some(n) = found {
-                    self.pair(o, n);
-                    made.push((o, n));
-                }
+        for &o in olds {
+            if self.old_pair[o].is_some() {
+                continue;
+            }
+            if let Some(n) = queues
+                .get_mut(&key(&self.old[o]))
+                .and_then(|q| q.pop_front())
+            {
+                self.pair(o, n);
+                made.push((o, n));
             }
         }
         made
     }
 
-    /// Pairs definitions that match `test` exactly once on each side.
-    fn pair_unique(
+    /// Pairs unmatched definitions whose key occurs exactly once on each
+    /// side.
+    fn pair_unique<K: Hash + Eq>(
         &mut self,
         olds: &[usize],
         news: &[usize],
-        test: impl Fn(&Def, &Def) -> bool,
+        key: impl Fn(&'a Def) -> K,
     ) -> Vec<(usize, usize)> {
-        let mut made = vec![];
-        for &o in olds {
-            let candidates: Vec<usize> = news
-                .iter()
-                .copied()
-                .filter(|&n| self.new_pair[n].is_none() && test(&self.old[o], &self.new[n]))
-                .collect();
-            let [n] = candidates[..] else { continue };
-            let rivals = olds
-                .iter()
-                .filter(|&&o2| self.old_pair[o2].is_none() && test(&self.old[o2], &self.new[n]))
-                .count();
-            if rivals == 1 {
-                self.pair(o, n);
-                made.push((o, n));
-            }
+        // key -> (count, last index) per side
+        let mut old_keys: HashMap<K, (usize, usize)> = HashMap::new();
+        for &o in olds.iter().filter(|&&o| self.old_pair[o].is_none()) {
+            let e = old_keys.entry(key(&self.old[o])).or_insert((0, o));
+            *e = (e.0 + 1, o);
+        }
+        let mut new_keys: HashMap<K, (usize, usize)> = HashMap::new();
+        for &n in news.iter().filter(|&&n| self.new_pair[n].is_none()) {
+            let e = new_keys.entry(key(&self.new[n])).or_insert((0, n));
+            *e = (e.0 + 1, n);
+        }
+        let mut made: Vec<(usize, usize)> = old_keys
+            .iter()
+            .filter_map(|(k, &(count, o))| match new_keys.get(k) {
+                Some(&(1, n)) if count == 1 => Some((o, n)),
+                _ => None,
+            })
+            .collect();
+        made.sort_unstable();
+        for &(o, n) in &made {
+            self.pair(o, n);
         }
         made
     }
@@ -779,12 +859,8 @@ impl<'a> Matcher<'a> {
     fn match_moves(&mut self) -> bool {
         let olds: Vec<usize> = self.unmatched_old().collect();
         let news: Vec<usize> = self.unmatched_new().collect();
-        let mut made = self.pair_unique(&olds, &news, |o, n| o.key() == n.key());
-        let olds: Vec<usize> = self.unmatched_old().collect();
-        let news: Vec<usize> = self.unmatched_new().collect();
-        made.extend(self.pair_unique(&olds, &news, |o, n| {
-            o.kind.family() == n.kind.family() && o.full_fp == n.full_fp
-        }));
+        let mut made = self.pair_unique(&olds, &news, Def::key);
+        made.extend(self.pair_unique(&olds, &news, Self::full_key));
         for &(o, n) in &made {
             self.match_children(Some(o), Some(n));
         }
@@ -819,49 +895,32 @@ impl<'a> Matcher<'a> {
         }
         let mut moved = HashSet::new();
         for pairs in by_parent.values() {
-            // `pairs` is in old order; find the heaviest increasing run of
-            // new indices.
-            let len = pairs.len();
-            let weight = |i: usize| self.new[pairs[i].1].size as u64 + 1;
-            let mut best = vec![0u64; len];
-            let mut prev = vec![None; len];
-            for i in 0..len {
-                best[i] = weight(i);
-                for j in 0..i {
-                    if pairs[j].1 < pairs[i].1 && best[j] + weight(i) > best[i] {
-                        best[i] = best[j] + weight(i);
-                        prev[i] = Some(j);
-                    }
-                }
-            }
-            let Some(mut at) = (0..len).max_by_key(|&i| (best[i], std::cmp::Reverse(i))) else {
-                continue;
-            };
-            let mut kept = HashSet::new();
-            loop {
-                kept.insert(at);
-                match prev[at] {
-                    Some(p) => at = p,
-                    None => break,
-                }
-            }
-            for (i, &(_, n)) in pairs.iter().enumerate() {
-                if !kept.contains(&i) {
-                    moved.insert(n);
-                }
-            }
+            let kept = heaviest_increasing(pairs, |n| self.new[n].size as u64 + 1);
+            moved.extend(
+                pairs
+                    .iter()
+                    .enumerate()
+                    .filter(|(i, _)| !kept.contains(i))
+                    .map(|(_, &(_, n))| n),
+            );
         }
         moved
     }
 
+    /// The name with its containers' names, such as `Parser::parse`.
+    /// A key containing the separator is quoted: `"a.b".c`.
     fn qualified(defs: &[Def], i: usize, sep: &str) -> String {
-        let mut parts = vec![defs[i].name.as_str()];
+        let part = |d: &Def| match d.kind {
+            DefinitionKind::Key if d.name.contains(sep) => format!("{:?}", d.name),
+            _ => d.name.clone(),
+        };
+        let mut parts = vec![part(&defs[i])];
         if let Some(receiver) = &defs[i].receiver {
-            parts.push(receiver);
+            parts.push(receiver.clone());
         }
         let mut at = defs[i].parent;
         while let Some(p) = at {
-            parts.push(&defs[p].name);
+            parts.push(part(&defs[p]));
             at = defs[p].parent;
         }
         parts.reverse();
@@ -1310,6 +1369,113 @@ function f(s: Shape): number { return s.area(); }
             ),
             ["function A body_changed"]
         );
+    }
+
+    #[test]
+    fn json_keys_by_path() {
+        let old = r#"{
+  "name": "app",
+  "scripts": { "build": "tsc", "test": "jest" },
+  "dependencies": { "react": "^18.0.0", "lodash": "^4.0.0" }
+}
+"#;
+        let new = r#"{
+  "name": "app",
+  "scripts": { "build": "tsc -p .", "lint": "eslint ." },
+  "dependencies": { "react": "^19.0.0", "lodash": "^4.0.0" },
+  "private": true
+}
+"#;
+        assert_eq!(
+            summary("package.json", old, new),
+            [
+                "key scripts.build body_changed",
+                "key scripts.lint added",
+                "key dependencies.react body_changed",
+                "key private added",
+                "key scripts.test removed",
+            ]
+        );
+        assert_eq!(
+            summary(
+                "a.json",
+                "{\"a.b\": {\"c\": 1}}\n",
+                "{\"a.b\": {\"c\": 2}}\n"
+            ),
+            ["key \"a.b\".c body_changed"]
+        );
+    }
+
+    #[test]
+    fn json_formatting_is_not_a_change() {
+        assert!(
+            summary(
+                "a.json",
+                "{\"a\": [1, 2]}\n",
+                "{\n  \"a\": [\n    1,\n    2\n  ]\n}\n"
+            )
+            .is_empty()
+        );
+    }
+
+    #[test]
+    fn yaml_keys_lists_and_renames() {
+        let old = "\
+name: ci
+on:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test
+";
+        let new = "\
+name: ci
+on:
+  push:
+    branches: [main, release]
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test
+";
+        assert_eq!(
+            summary("ci.yml", old, new),
+            [
+                "key on.push.branches body_changed",
+                "key jobs.check (was jobs.test) renamed",
+            ]
+        );
+    }
+
+    #[test]
+    fn large_data_files_stay_fast() {
+        let old: String = (0..20_000).map(|i| format!("k{i}: {i}\n")).collect();
+        // Reverse the order and change one value.
+        let new: String = (0..20_000)
+            .rev()
+            .map(|i| format!("k{i}: {}\n", if i == 7 { 8 } else { i }))
+            .collect();
+        let start = std::time::Instant::now();
+        let changes = function_changes(Path::new("a.yaml"), &new, Some(&old), Some(&new)).unwrap();
+        assert!(
+            changes
+                .iter()
+                .any(|c| c.name == "k7" && c.changes.contains(&FunctionChangeKind::BodyChanged))
+        );
+        // Reversed: one key stays in place and every other one moved, so
+        // 19,999 changes, or 20,000 if the one left in place is k7.
+        assert!(
+            (19_999..=20_000).contains(&changes.len()),
+            "{}",
+            changes.len()
+        );
+        assert!(start.elapsed().as_secs() < 30, "took {:?}", start.elapsed());
     }
 
     #[test]

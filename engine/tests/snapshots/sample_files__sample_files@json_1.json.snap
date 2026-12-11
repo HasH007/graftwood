@@ -34,7 +34,51 @@ expression: "Report::new(vec![comparison])"
           ]
         }
       ],
-      "functions": null,
+      "functions": [
+        {
+          "kind": "key",
+          "name": "foo",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 2,
+            "end": 2
+          },
+          "new_lines": {
+            "start": 2,
+            "end": 2
+          }
+        },
+        {
+          "kind": "key",
+          "name": "zab",
+          "old_name": "bar",
+          "changes": [
+            "renamed"
+          ],
+          "old_lines": {
+            "start": 3,
+            "end": 3
+          },
+          "new_lines": {
+            "start": 3,
+            "end": 3
+          }
+        },
+        {
+          "kind": "key",
+          "name": "woo",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 4,
+            "end": 4
+          }
+        }
+      ],
       "structural": {
         "hunks": [
           {

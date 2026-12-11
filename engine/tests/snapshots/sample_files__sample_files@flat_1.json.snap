@@ -451,7 +451,2369 @@ expression: "Report::new(vec![comparison])"
           ]
         }
       ],
-      "functions": null,
+      "functions": [
+        {
+          "kind": "key",
+          "name": "\"admin.monitor.queue.exemplar\"",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 143,
+            "end": 143
+          },
+          "new_lines": {
+            "start": 143,
+            "end": 143
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"counters.n_commits\".other",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 221,
+            "end": 221
+          },
+          "new_lines": {
+            "start": 221,
+            "end": 221
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"counters.n_branches\".other",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 226,
+            "end": 226
+          },
+          "new_lines": {
+            "start": 226,
+            "end": 226
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"counters.n_tags\".other",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 231,
+            "end": 231
+          },
+          "new_lines": {
+            "start": 231,
+            "end": 231
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"counters.n_releases\".other",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 236,
+            "end": 236
+          },
+          "new_lines": {
+            "start": 236,
+            "end": 236
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.task_list.no_tasks\"",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 262,
+            "end": 262
+          },
+          "new_lines": {
+            "start": 262,
+            "end": 262
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.update_runner.success\"",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 268,
+            "end": 268
+          },
+          "new_lines": {
+            "start": 268,
+            "end": 268
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.update_runner.failed\"",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 269,
+            "end": 269
+          },
+          "new_lines": {
+            "start": 269,
+            "end": 269
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"notification.no_subscriptions\"",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 306,
+            "end": 306
+          },
+          "new_lines": {
+            "start": 306,
+            "end": 306
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"dropzone.invalid_input_type\"",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 308,
+            "end": 308
+          },
+          "new_lines": {
+            "start": 308,
+            "end": 308
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"fork.n_forks\".other",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 470,
+            "end": 470
+          },
+          "new_lines": {
+            "start": 470,
+            "end": 470
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"stars.n_stars\".other",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 475,
+            "end": 475
+          },
+          "new_lines": {
+            "start": 475,
+            "end": 475
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"release.n_downloads\".other",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 480,
+            "end": 480
+          },
+          "new_lines": {
+            "start": 480,
+            "end": 480
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"pulse.n_active_issues\".other",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 615,
+            "end": 615
+          },
+          "new_lines": {
+            "start": 615,
+            "end": 615
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"pulse.n_active_prs\".other",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 620,
+            "end": 620
+          },
+          "new_lines": {
+            "start": 620,
+            "end": 620
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"repo.packages.visibility_warning\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 792,
+            "end": 792
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"migrate.in_progress.issues.progress\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 793,
+            "end": 797
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"migrate.in_progress.issues.progress\".one",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 794,
+            "end": 794
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"migrate.in_progress.issues.progress\".many",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 795,
+            "end": 795
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"migrate.in_progress.issues.progress\".other",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 796,
+            "end": 796
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"migrate.in_progress.pulls.progress\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 798,
+            "end": 802
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"migrate.in_progress.pulls.progress\".one",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 799,
+            "end": 799
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"migrate.in_progress.pulls.progress\".many",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 800,
+            "end": 800
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"migrate.in_progress.pulls.progress\".other",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 801,
+            "end": 801
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"repo.settings.units.more_units_disable_hint\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 803,
+            "end": 803
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.field.description.placeholder\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 804,
+            "end": 804
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.ephemeral.yes\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 805,
+            "end": 805
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.ephemeral.no\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 806,
+            "end": 806
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.task_list_repo\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 807,
+            "end": 807
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.task_list_org\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 808,
+            "end": 808
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.task_list_admin\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 809,
+            "end": 809
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.task_list_user\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 810,
+            "end": 810
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.edit_runner_button\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 811,
+            "end": 811
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.create_runner.page_title\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 812,
+            "end": 812
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.create_runner.title\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 813,
+            "end": 813
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.create_runner.create_button\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 814,
+            "end": 814
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.edit_runner.page_title\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 815,
+            "end": 815
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.edit_runner.title\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 816,
+            "end": 816
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.edit_runner.properties_fieldset\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 817,
+            "end": 817
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.edit_runner.properties_options\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 818,
+            "end": 818
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.edit_runner.name_label\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 819,
+            "end": 819
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.edit_runner.description_label\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 820,
+            "end": 820
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.edit_runner.regenerate_token_label\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 821,
+            "end": 821
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.edit_runner.regenerate_token_help\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 822,
+            "end": 822
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.edit_runner.save_button\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 823,
+            "end": 823
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.edit_runner.cancel_button\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 824,
+            "end": 824
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.show_registration_token\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 825,
+            "end": 825
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_details.page_title\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 826,
+            "end": 826
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_setup.list_of_runners_link\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 827,
+            "end": 827
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_setup.last_chance_copying_token\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 828,
+            "end": 828
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_setup.button_copy_uuid_aria\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 829,
+            "end": 829
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_setup.button_copy_token_aria\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 830,
+            "end": 830
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_setup.heading_using_configuration\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 831,
+            "end": 831
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_setup.instruction_replace_connection_name\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 832,
+            "end": 832
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.viewing_out_of_date_run\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 833,
+            "end": 833
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.view_most_recent_run\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 834,
+            "end": 834
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integrations\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 835,
+            "end": 835
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.manage_authorized_integrations\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 836,
+            "end": 836
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"members.add_member\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 837,
+            "end": 837
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"members.user\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 838,
+            "end": 838
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"members.user_already_member\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 839,
+            "end": 839
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"members.no_team_selected\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 840,
+            "end": 840
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"pulls.manual_merge.helper\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 841,
+            "end": 841
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"pulls.manual_merge.helpder.description\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 842,
+            "end": 842
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"pulls.manual_merge.commit.title\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 843,
+            "end": 843
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"pulls.manual_merge.commit.body\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 844,
+            "end": 844
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"pulls.manual_merge.copy.button\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 845,
+            "end": 845
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"admin.auths.oauth2_dyn_group_maps\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 846,
+            "end": 846
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"admin.auths.oauth2_dyn_group_maps_removal\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 847,
+            "end": 847
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.desc\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 848,
+            "end": 848
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.ui.generic\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 849,
+            "end": 849
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.ui.forgejo_actions_local\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 850,
+            "end": 850
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.none\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 851,
+            "end": 851
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.edit\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 852,
+            "end": 852
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.edit_page_title\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 853,
+            "end": 853
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.create_page_title\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 854,
+            "end": 854
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.save\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 855,
+            "end": 855
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.create\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 856,
+            "end": 856
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.create_success\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 857,
+            "end": 857
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.field.name\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 858,
+            "end": 858
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.field.description\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 859,
+            "end": 859
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.field.audience\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 860,
+            "end": 860
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.field.claim_rules\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 861,
+            "end": 861
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.claims.generic\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 862,
+            "end": 862
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.perms.title\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 863,
+            "end": 863
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.copy_audience\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 864,
+            "end": 864
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.name.required\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 865,
+            "end": 865
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"search.match_inside_quotes\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 866,
+            "end": 866
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"search.docs\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 867,
+            "end": 867
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.field.issuer\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 868,
+            "end": 868
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.issuer.invalid\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 869,
+            "end": 869
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.claim_rules.invalid\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 870,
+            "end": 870
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.specified_repos_none\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 871,
+            "end": 871
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.specified_repos_and_public_only\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 872,
+            "end": 872
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.specified_repos_and_invalid_scope\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 873,
+            "end": 873
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.add\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 874,
+            "end": 874
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.delete.header\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 875,
+            "end": 875
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.delete.body\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 876,
+            "end": 876
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.deleted\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 877,
+            "end": 877
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.forgejo_actions_local.select_repo\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 878,
+            "end": 878
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.forgejo_actions_local.select_repository\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 879,
+            "end": 879
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.forgejo_actions_local.description\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 880,
+            "end": 880
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.forgejo_actions_local.repo.required\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 881,
+            "end": 881
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.forgejo_actions_local.workflow_file.label\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 882,
+            "end": 882
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.forgejo_actions_local.workflow_file.help\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 883,
+            "end": 883
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.forgejo_actions_local.workflow_file.error\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 884,
+            "end": 884
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.forgejo_actions_local.git_ref.label\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 885,
+            "end": 885
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"access_token.error.specified_repos_none\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 886,
+            "end": 886
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"access_token.error.specified_repos_and_public_only\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 887,
+            "end": 887
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"access_token.error.specified_repos_and_invalid_scope\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 888,
+            "end": 888
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.list_runners.edit_button\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 889,
+            "end": 889
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.list_runners.edit_button_aria\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 890,
+            "end": 890
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_setup.title\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 891,
+            "end": 891
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_details.labels_note\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 892,
+            "end": 892
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_setup.page_title\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 893,
+            "end": 893
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_setup.configuration_snippet_aria\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 894,
+            "end": 894
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_setup.program_options_snippet_aria\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 895,
+            "end": 895
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_setup.heading_using_options\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 896,
+            "end": 896
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.runner_setup.instruction_advanced_configurations\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 897,
+            "end": 897
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runners.reset_registration_token.token\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 898,
+            "end": 898
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.run_attempt_label\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 899,
+            "end": 899
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.scheduled_description\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 900,
+            "end": 900
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.workflow_dispatch_description\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 901,
+            "end": 901
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.on_push_description\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 902,
+            "end": 902
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.forgejo_actions_local.git_ref.help\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 903,
+            "end": 903
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.forgejo_actions_local.git_ref.error\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 904,
+            "end": 904
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.forgejo_actions_local.event.label\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 905,
+            "end": 905
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"settings.authorized_integration.forgejo_actions_local.event.help\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 906,
+            "end": 906
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"user.activitypub_feed.feed\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 907,
+            "end": 907
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"user.activitypub_feed.no_activity\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 908,
+            "end": 908
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"user.activitypub_feed.is_empty\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 909,
+            "end": 909
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"user.activitypub_feed.hint\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 910,
+            "end": 910
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"migrate.pagure.private_issues.description\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 911,
+            "end": 911
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"migrate.pagure.private_issues.warning\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 912,
+            "end": 912
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"migrate.pagure.token.placeholder\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 913,
+            "end": 913
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.no_matching_online_runner.helper\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 914,
+            "end": 914
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.no_job_without_needs\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 915,
+            "end": 915
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.no_job\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 916,
+            "end": 916
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.all_runs_link\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 917,
+            "end": 917
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.delete.error_could_not_load_run\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 918,
+            "end": 918
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.delete.error_could_not_delete_run\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 919,
+            "end": 919
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.delete.button\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 920,
+            "end": 920
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.delete.error\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 921,
+            "end": 921
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.delete.confirm_action\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 922,
+            "end": 922
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.jobs.not_started\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 923,
+            "end": 923
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.job_parsing_error\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 924,
+            "end": 924
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.event_detection_error\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 925,
+            "end": 925
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.persistent_incomplete_matrix\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 926,
+            "end": 926
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.incomplete_matrix_missing_job\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 927,
+            "end": 927
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.incomplete_matrix_missing_output\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 928,
+            "end": 928
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.incomplete_matrix_unknown_cause\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 929,
+            "end": 929
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.incomplete_runson_missing_job\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 930,
+            "end": 930
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.incomplete_runson_missing_output\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 931,
+            "end": 931
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.incomplete_runson_missing_matrix_dimension\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 932,
+            "end": 932
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.incomplete_runson_unknown_cause\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 933,
+            "end": 933
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.incomplete_with_missing_job\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 934,
+            "end": 934
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.incomplete_with_missing_output\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 935,
+            "end": 935
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.incomplete_with_missing_matrix_dimension\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 936,
+            "end": 936
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.incomplete_with_unknown_cause\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 937,
+            "end": 937
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.unknown_job_in_needs\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 938,
+            "end": 938
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.pre_execution_error\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 939,
+            "end": 939
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.rerun_impossible\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 940,
+            "end": 940
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.workflow.job_rerun_impossible\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 941,
+            "end": 941
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.secrets.creation.value_description\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 942,
+            "end": 942
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.variables.mutation.name_description\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 943,
+            "end": 943
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.variables.mutation.value_description\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 944,
+            "end": 944
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.secrets.edit_button\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 945,
+            "end": 945
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.secrets.mutation.header\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 946,
+            "end": 946
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.secrets.mutation.success_message\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 947,
+            "end": 947
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.secrets.mutation.failure_message\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 948,
+            "end": 948
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.secrets.mutation.name_description\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 949,
+            "end": 949
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.secrets.mutation.value_description\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 950,
+            "end": 950
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"teams.add_all_repos.modal.header\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 951,
+            "end": 951
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"members.invite_member\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 952,
+            "end": 952
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"members.invite_team_member\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 953,
+            "end": 953
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"pulls.status_checks.skipped\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 954,
+            "end": 954
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"admin.auths.oauth2_quota_group_claim_name\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 955,
+            "end": 955
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"admin.auths.oauth2_quota_group_map\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 956,
+            "end": 956
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"editor.search\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 957,
+            "end": 957
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"editor.find_previous\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 958,
+            "end": 958
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"editor.find_next\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 959,
+            "end": 959
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"editor.replace\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 960,
+            "end": 960
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"editor.replace_all\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 961,
+            "end": 961
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"editor.toggle_case\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 962,
+            "end": 962
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"editor.toggle_regex\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 963,
+            "end": 963
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"editor.toggle_whole_word\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 964,
+            "end": 964
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"form.website.valid_url_schemes\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 965,
+            "end": 965
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.prioritized_run\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 966,
+            "end": 966
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.prioritize_run\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 967,
+            "end": 967
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.deprioritize_run\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 968,
+            "end": 968
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.options\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 969,
+            "end": 969
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.prioritization_success\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 970,
+            "end": 970
+          }
+        },
+        {
+          "kind": "key",
+          "name": "\"actions.runs.deprioritization_success\"",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 971,
+            "end": 971
+          }
+        }
+      ],
       "structural": {
         "hunks": [
           {
