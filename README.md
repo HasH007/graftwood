@@ -1,0 +1,49 @@
+# Graftwood
+
+`graftwood-diff` compares two files twice over: a classic line diff you
+can apply hunk by hunk, and a structural diff that understands syntax,
+built on [difftastic](https://github.com/Wilfred/difftastic). Both come
+out as versioned JSON for agents and tools.
+
+Early development: the CLI compares single files. Folder comparison,
+per-function change lists and the MCP server are next.
+
+## Install
+
+Linux and macOS:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/OWNER/graftwood/main/install/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/OWNER/graftwood/main/install/install.ps1 | iex
+```
+
+Builds are for x64 and ARM64 on each OS. They are not code-signed yet.
+Set `GRAFTWOOD_VERSION` to install a specific release.
+
+## Use
+
+```sh
+graftwood-diff old.rs new.rs           # unified diff, with hunk IDs
+graftwood-diff old.rs new.rs --json    # the full result as JSON
+graftwood-diff old.rs new.rs --exit-code   # exit 1 when the files differ
+```
+
+The JSON holds, for each file:
+
+- `status`, `language` and `mode` (`structural`, `text`,
+  `text_fallback` or `binary`);
+- `syntactic_changes`: false when only formatting changed;
+- `line_hunks`: the line diff, each hunk with a stable `id`;
+- `structural`: difftastic's changed tokens and aligned hunks.
+
+`schema_version` changes whenever a field is removed or changes meaning.
+
+## License
+
+MIT OR Apache-2.0, at your option. Includes difftastic (MIT); see
+`NOTICE`.
