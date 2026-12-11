@@ -1,0 +1,142 @@
+# Builds graftwood-diff for six targets and publishes a GitHub release.
+#
+# Push a tag like v0.1.0 (or v0.1.0-alpha.1 for a pre-release). The
+# release is unsigned; signing starts when the desktop app ships.
+# After publishing, every target installs the release with the install
+# scripts and runs it.
+
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Linux builds on Ubuntu 22.04 so the binaries run on older
+          # glibc (Debian 12 and later).
+          - target: x86_64-unknown-linux-gnu
+            os: ubuntu-22.04
+          - target: aarch64-unknown-linux-gnu
+            os: ubuntu-22.04-arm
+          - target: x86_64-apple-darwin
+            os: macos-latest
+          - target: aarch64-apple-darwin
+            os: macos-latest
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
+          - target: aarch64-pc-windows-msvc
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check out symlinks as symlinks (difftastic stores some)
+        if: runner.os == 'Windows'
+        run: git config --global core.symlinks true
+      - uses: actions/checkout@v4
+      - name: Install the toolchain and target
+        shell: bash
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustup target add ${{ matrix.target }}
+      - name: Build
+        run: cargo build --release --locked -p graftwood-cli --target ${{ matrix.target }}
+      - name: Package
+        shell: bash
+        run: |
+          name="graftwood-diff-${GITHUB_REF_NAME}-${{ matrix.target }}"
+          mkdir -p "dist/$name"
+          cp LICENSE-MIT LICENSE-APACHE NOTICE README.md "dist/$name/"
+          cd dist
+          if [[ "${{ matrix.target }}" == *windows* ]]; then
+            cp "../target/${{ matrix.target }}/release/graftwood-diff.exe" "$name/"
+            7z a -tzip "$name.zip" "$name" > /dev/null
+            archive="$name.zip"
+          else
+            cp "../target/${{ matrix.target }}/release/graftwood-diff" "$name/"
+            tar czf "$name.tar.gz" "$name"
+            archive="$name.tar.gz"
+          fi
+          if command -v sha256sum > /dev/null; then
+            sha256sum "$archive" > "$archive.sha256"
+          else
+            shasum -a 256 "$archive" > "$archive.sha256"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/*.sha256
+
+  publish:
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=""
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then prerelease="--prerelease"; fi
+          gh release create "$GITHUB_REF_NAME" $prerelease \
+            --title "graftwood-diff $GITHUB_REF_NAME" \
+            --notes "Unsigned build. Install instructions: see README.md." \
+            dist/* install/install.sh install/install.ps1
+
+  install-test:
+    needs: publish
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+          - os: ubuntu-22.04-arm
+          - os: macos-latest
+          - os: macos-15-intel
+          - os: windows-latest
+          - os: windows-11-arm
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install with install.sh and run
+        if: runner.os != 'Windows'
+        env:
+          GRAFTWOOD_VERSION: ${{ github.ref_name }}
+          GRAFTWOOD_REPO: ${{ github.repository }}
+        run: |
+          sh install/install.sh
+          "$HOME/.local/bin/graftwood-diff" --version
+          printf 'x = 1\n' > a.py; printf 'x = 2\n' > b.py
+          "$HOME/.local/bin/graftwood-diff" a.py b.py --json | grep '"schema_version": 1'
+      - name: Install with install.ps1 and run
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          GRAFTWOOD_VERSION: ${{ github.ref_name }}
+          GRAFTWOOD_REPO: ${{ github.repository }}
+        run: |
+          ./install/install.ps1
+          $exe = "$env:LOCALAPPDATA\Programs\graftwood\bin\graftwood-diff.exe"
+          & $exe --version
+          Set-Content a.py 'x = 1'; Set-Content b.py 'x = 2'
+          $json = & $exe a.py b.py --json | ConvertFrom-Json
+          if ($json.schema_version -ne 1) { throw "unexpected output" }
