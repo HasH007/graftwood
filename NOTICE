@@ -11,7 +11,7 @@ Licensed under the MIT License.
 https://github.com/Wilfred/difftastic
 
 Graftwood builds difftastic's unmodified sources as a library through
-the graftwood-difft package in its fork (https://github.com/OWNER/difftastic),
+the graftwood-difft package in its fork (https://github.com/HasH007/difftastic),
 which adds files and changes none of difftastic's own.
 
 The binaries also include tree-sitter grammars and other Rust crates,

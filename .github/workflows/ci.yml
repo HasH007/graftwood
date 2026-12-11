@@ -10,9 +10,6 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
-  # Fetch the difftastic fork with the git CLI, which honours
-  # core.symlinks (set below on Windows).
-  CARGO_NET_GIT_FETCH_WITH_CLI: "true"
 
 jobs:
   lint:
@@ -30,9 +27,6 @@ jobs:
         os: [ubuntu-22.04, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Check out symlinks as symlinks (difftastic stores some)
-        if: runner.os == 'Windows'
-        run: git config --global core.symlinks true
       - uses: actions/checkout@v4
       - run: rustup show active-toolchain || rustup toolchain install
       - uses: Swatinem/rust-cache@v2

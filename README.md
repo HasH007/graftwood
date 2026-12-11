@@ -13,13 +13,13 @@ per-function change lists and the MCP server are next.
 Linux and macOS:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/OWNER/graftwood/main/install/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/HasH007/graftwood/main/install/install.sh | sh
 ```
 
 Windows (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/OWNER/graftwood/main/install/install.ps1 | iex
+irm https://raw.githubusercontent.com/HasH007/graftwood/main/install/install.ps1 | iex
 ```
 
 Builds are for x64 and ARM64 on each OS. They are not code-signed yet.

@@ -16,7 +16,6 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
-  CARGO_NET_GIT_FETCH_WITH_CLI: "true"
 
 jobs:
   build:
@@ -40,9 +39,6 @@ jobs:
             os: windows-latest
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Check out symlinks as symlinks (difftastic stores some)
-        if: runner.os == 'Windows'
-        run: git config --global core.symlinks true
       - uses: actions/checkout@v4
       - name: Install the toolchain and target
         shell: bash

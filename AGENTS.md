@@ -56,7 +56,7 @@ explain, not noise to accept. Review each one before accepting it.
 ## The difftastic fork
 
 The engine depends on `graftwood-difft`, a package inside the fork repo
-(`OWNER/difftastic`, branch `graftwood`), pinned by tag in the root
+(`HasH007/difftastic`, branch `graftwood`), pinned by tag in the root
 `Cargo.toml`. The package builds difftastic's own `src/` as a library
 and exposes `api.rs`. Its README covers the layout and the rebase
 procedure.
@@ -91,9 +91,9 @@ Upgrading the pinned tag:
 ## Gotchas
 
 - **Windows symlinks.** difftastic stores a few `vendored_parsers/`
-  paths as git symlinks, which Windows checks out as plain files unless
-  `core.symlinks` is true and symlinks are allowed (Developer Mode). CI
-  sets `core.symlinks`. Without it, diffing Janet files breaks.
+  paths as git symlinks, which Windows checks out as plain files. The
+  fork's `build.rs` works around them (see its README), so builds need
+  no symlink support.
 - **CRLF.** With `core.autocrlf`, sample files check out with CRLF on
   Windows. The snapshot test converts them back to the committed LF.
 - **Slow debug builds.** difftastic is slow unoptimised, so the

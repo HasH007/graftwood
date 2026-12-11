@@ -1,13 +1,13 @@
 # Installs graftwood-diff from GitHub Releases on Windows.
 #
-#   irm https://raw.githubusercontent.com/OWNER/graftwood/main/install/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/HasH007/graftwood/main/install/install.ps1 | iex
 #
 # Environment variables:
 #   GRAFTWOOD_VERSION      release tag to install, such as v0.1.0 (default: newest,
 #                          pre-releases included)
 #   GRAFTWOOD_INSTALL_DIR  where to put the binary
 #                          (default: %LOCALAPPDATA%\Programs\graftwood\bin)
-#   GRAFTWOOD_REPO         GitHub repository (default: OWNER/graftwood)
+#   GRAFTWOOD_REPO         GitHub repository (default: HasH007/graftwood)
 #
 # Works in Windows PowerShell 5.1 and PowerShell 7.
 
@@ -16,7 +16,7 @@ $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $repo = $env:GRAFTWOOD_REPO
-if (-not $repo) { $repo = 'OWNER/graftwood' }
+if (-not $repo) { $repo = 'HasH007/graftwood' }
 $installDir = $env:GRAFTWOOD_INSTALL_DIR
 if (-not $installDir) { $installDir = Join-Path $env:LOCALAPPDATA 'Programs\graftwood\bin' }
 

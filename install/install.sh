@@ -1,17 +1,17 @@
 #!/bin/sh
 # Installs graftwood-diff from GitHub Releases on Linux and macOS.
 #
-#   curl -fsSL https://raw.githubusercontent.com/OWNER/graftwood/main/install/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/HasH007/graftwood/main/install/install.sh | sh
 #
 # Environment variables:
 #   GRAFTWOOD_VERSION      release tag to install, such as v0.1.0 (default: newest,
 #                          pre-releases included)
 #   GRAFTWOOD_INSTALL_DIR  where to put the binary (default: ~/.local/bin)
-#   GRAFTWOOD_REPO         GitHub repository (default: OWNER/graftwood)
+#   GRAFTWOOD_REPO         GitHub repository (default: HasH007/graftwood)
 
 set -eu
 
-repo="${GRAFTWOOD_REPO:-OWNER/graftwood}"
+repo="${GRAFTWOOD_REPO:-HasH007/graftwood}"
 install_dir="${GRAFTWOOD_INSTALL_DIR:-$HOME/.local/bin}"
 
 fail() {
