@@ -64,6 +64,7 @@ expression: "Report::new(vec![comparison])"
           "new_lines": []
         }
       ],
+      "functions": null,
       "structural": {
         "hunks": [
           {

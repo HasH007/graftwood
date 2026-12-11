@@ -91,6 +91,23 @@ expression: "Report::new(vec![comparison])"
           ]
         }
       ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "parse_lines",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 115,
+            "end": 160
+          },
+          "new_lines": {
+            "start": 115,
+            "end": 134
+          }
+        }
+      ],
       "structural": {
         "hunks": [
           {

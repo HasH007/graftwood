@@ -513,6 +513,35 @@ expression: "Report::new(vec![comparison])"
           ]
         }
       ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "createResource",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 45,
+            "end": 58
+          },
+          "new_lines": {
+            "start": 15,
+            "end": 35
+          }
+        },
+        {
+          "kind": "function",
+          "name": "createNodeModuleResource",
+          "changes": [
+            "removed"
+          ],
+          "old_lines": {
+            "start": 22,
+            "end": 43
+          },
+          "new_lines": null
+        }
+      ],
       "structural": {
         "hunks": [
           {

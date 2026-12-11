@@ -39,6 +39,10 @@ The JSON holds, for each file:
   `text_fallback` or `binary`);
 - `syntactic_changes`: false when only formatting changed;
 - `line_hunks`: the line diff, each hunk with a stable `id`;
+- `functions`: each function, method, class or similar definition
+  that was added, removed, renamed, moved, or had its signature or
+  body changed, with its line range on each side. Rust, Python, Go,
+  Java, C#, JavaScript and TypeScript; `null` for other languages;
 - `structural`: difftastic's changed tokens and aligned hunks.
 
 `schema_version` changes whenever a field is removed or changes meaning.

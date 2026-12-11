@@ -5,13 +5,14 @@
 //! - **line hunks** for Standard mode: a classic line diff whose hunks
 //!   have stable IDs and can be copied either way with [`apply_hunk`];
 //! - the **structural** result for Dev mode and agents: difftastic's
-//!   changed tokens and aligned hunks.
+//!   changed tokens and aligned hunks, and the per-function change list.
 //!
 //! Every result serializes to the versioned JSON schema
 //! ([`SCHEMA_VERSION`]) that `graftwood-diff --json` prints. This crate
 //! has no UI code: the CLI, the MCP server and the desktop app all
 //! call it the same way.
 
+mod functions;
 mod line_hunks;
 mod structural;
 
@@ -21,6 +22,7 @@ use std::path::Path;
 use graftwood_difft::api;
 use serde::Serialize;
 
+pub use functions::{DefinitionKind, FunctionChange, FunctionChangeKind, LineSpan};
 pub use line_hunks::{ApplyError, CopyDirection, LineHunk, LineRange, apply_hunk};
 pub use structural::{AlignedHunk, Structural, TokenChange, TokenKind};
 
@@ -87,6 +89,11 @@ pub struct FileComparison {
     /// The line diff for Standard mode. Empty for binary files and for
     /// text that is not UTF-8.
     pub line_hunks: Vec<LineHunk>,
+    /// Functions, methods, classes and similar definitions that changed,
+    /// in new-file order, then removed ones in old-file order. `null` when
+    /// the language has no per-function support, or for binary or
+    /// non-UTF-8 files.
+    pub functions: Option<Vec<FunctionChange>>,
     pub structural: Structural,
 }
 
@@ -148,16 +155,24 @@ pub fn compare(old: Input<'_>, new: Input<'_>, options: &Options) -> FileCompari
         api::Mode::Binary => (Mode::Binary, None),
     };
 
-    let line_hunks = match mode {
-        Mode::Binary => vec![],
+    let texts = match mode {
+        Mode::Binary => None,
         _ => match (
-            std::str::from_utf8(old.content.unwrap_or_default()),
-            std::str::from_utf8(new.content.unwrap_or_default()),
+            old.content.map(std::str::from_utf8).transpose(),
+            new.content.map(std::str::from_utf8).transpose(),
         ) {
-            (Ok(o), Ok(n)) => line_hunks::line_hunks(o, n),
-            _ => vec![],
+            (Ok(o), Ok(n)) => Some((o, n)),
+            _ => None,
         },
     };
+    let line_hunks = match texts {
+        Some((o, n)) => line_hunks::line_hunks(o.unwrap_or_default(), n.unwrap_or_default()),
+        None => vec![],
+    };
+    let functions = texts.and_then(|(o, n)| {
+        let detect_src = n.or(o).unwrap_or_default();
+        functions::function_changes(detect_path, detect_src, o, n)
+    });
 
     FileComparison {
         old_path: old.content.map(|_| display_path(old.path)),
@@ -168,6 +183,7 @@ pub fn compare(old: Input<'_>, new: Input<'_>, options: &Options) -> FileCompari
         fallback_reason,
         syntactic_changes: diff.has_syntactic_changes,
         line_hunks,
+        functions,
         structural: Structural::from_diff(&diff),
     }
 }

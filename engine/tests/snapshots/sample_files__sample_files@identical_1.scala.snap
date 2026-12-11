@@ -13,6 +13,7 @@ expression: "Report::new(vec![comparison])"
       "mode": "structural",
       "syntactic_changes": false,
       "line_hunks": [],
+      "functions": null,
       "structural": {
         "hunks": [],
         "old_changes": [],

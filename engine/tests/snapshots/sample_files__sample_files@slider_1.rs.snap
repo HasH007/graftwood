@@ -91,6 +91,35 @@ expression: "Report::new(vec![comparison])"
           ]
         }
       ],
+      "functions": [
+        {
+          "kind": "method",
+          "name": "Context::container_sequence_header",
+          "changes": [
+            "added"
+          ],
+          "old_lines": null,
+          "new_lines": {
+            "start": 96,
+            "end": 101
+          }
+        },
+        {
+          "kind": "method",
+          "name": "<Rav1Enc as VideoEncoderImpl>::set_format",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 618,
+            "end": 870
+          },
+          "new_lines": {
+            "start": 625,
+            "end": 883
+          }
+        }
+      ],
       "structural": {
         "hunks": [
           {

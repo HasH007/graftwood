@@ -64,6 +64,23 @@ expression: "Report::new(vec![comparison])"
           "new_lines": []
         }
       ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "print_diff_result",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 1,
+            "end": 15
+          },
+          "new_lines": {
+            "start": 1,
+            "end": 14
+          }
+        }
+      ],
       "structural": {
         "hunks": [
           {

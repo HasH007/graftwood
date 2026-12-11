@@ -310,8 +310,8 @@ dependencies = [
 
 [[package]]
 name = "graftwood-difft"
-version = "0.72.0-gw.2"
-source = "git+https://github.com/HasH007/difftastic?tag=0.72.0-gw.2#96071b87090199a203e30813d0865281eda256ea"
+version = "0.72.0-gw.3"
+source = "git+https://github.com/HasH007/difftastic?tag=0.72.0-gw.3#24865d1ef9e21b9bbe692c647dfebe4165c974bb"
 dependencies = [
  "bumpalo",
  "cc",

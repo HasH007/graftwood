@@ -31,6 +31,23 @@ expression: stdout(&output)
           ]
         }
       ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "main",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 1,
+            "end": 4
+          },
+          "new_lines": {
+            "start": 1,
+            "end": 4
+          }
+        }
+      ],
       "structural": {
         "hunks": [
           {

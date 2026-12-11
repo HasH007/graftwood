@@ -501,6 +501,123 @@ expression: "Report::new(vec![comparison])"
           ]
         }
       ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "mark_syntax",
+          "changes": [
+            "signature_changed",
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 279,
+            "end": 283
+          },
+          "new_lines": {
+            "start": 261,
+            "end": 268
+          }
+        },
+        {
+          "kind": "function",
+          "name": "tests::identical_atoms",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 349,
+            "end": 377
+          },
+          "new_lines": {
+            "start": 334,
+            "end": 365
+          }
+        },
+        {
+          "kind": "function",
+          "name": "tests::extra_atom_lhs",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 379,
+            "end": 420
+          },
+          "new_lines": {
+            "start": 367,
+            "end": 411
+          }
+        },
+        {
+          "kind": "function",
+          "name": "tests::repeated_atoms",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 422,
+            "end": 462
+          },
+          "new_lines": {
+            "start": 413,
+            "end": 456
+          }
+        },
+        {
+          "kind": "function",
+          "name": "tests::atom_after_empty_list",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 464,
+            "end": 522
+          },
+          "new_lines": {
+            "start": 458,
+            "end": 519
+          }
+        },
+        {
+          "kind": "function",
+          "name": "tests::prefer_atoms_same_line",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 523,
+            "end": 570
+          },
+          "new_lines": {
+            "start": 520,
+            "end": 555
+          }
+        },
+        {
+          "kind": "method",
+          "name": "Vertex<'a>::new",
+          "changes": [
+            "removed"
+          ],
+          "old_lines": {
+            "start": 16,
+            "end": 21
+          },
+          "new_lines": null
+        },
+        {
+          "kind": "function",
+          "name": "toplevel_list",
+          "changes": [
+            "removed"
+          ],
+          "old_lines": {
+            "start": 269,
+            "end": 277
+          },
+          "new_lines": null
+        }
+      ],
       "structural": {
         "hunks": [
           {

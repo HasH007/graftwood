@@ -124,6 +124,7 @@ expression: "Report::new(vec![comparison])"
           ]
         }
       ],
+      "functions": [],
       "structural": {
         "hunks": [
           {

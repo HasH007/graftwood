@@ -110,6 +110,23 @@ expression: "Report::new(vec![comparison])"
           ]
         }
       ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "AttachmentInput",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 1,
+            "end": 48
+          },
+          "new_lines": {
+            "start": 1,
+            "end": 53
+          }
+        }
+      ],
       "structural": {
         "hunks": [
           {

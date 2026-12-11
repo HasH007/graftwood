@@ -29,6 +29,23 @@ expression: "Report::new(vec![comparison])"
           ]
         }
       ],
+      "functions": [
+        {
+          "kind": "type",
+          "name": "Symbol",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 1,
+            "end": 4
+          },
+          "new_lines": {
+            "start": 1,
+            "end": 5
+          }
+        }
+      ],
       "structural": {
         "hunks": [
           {

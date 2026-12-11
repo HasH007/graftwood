@@ -55,6 +55,24 @@ expression: "Report::new(vec![comparison])"
           ]
         }
       ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "arrayIncludesWith",
+          "changes": [
+            "signature_changed",
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 4,
+            "end": 23
+          },
+          "new_lines": {
+            "start": 4,
+            "end": 24
+          }
+        }
+      ],
       "structural": {
         "hunks": [
           {

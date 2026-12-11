@@ -43,6 +43,10 @@ for the app cheap.
 - Each result carries two views: `line_hunks` for Standard mode (a
   classic line diff, stable content-based IDs, copyable either way with
   `apply_hunk`) and `structural` for Dev mode and agents.
+- `functions.rs` finds definitions with its own tree-sitter pass, using
+  the grammar `graftwood_difft::api::grammar` returns, so the fork's
+  algorithm stays untouched. Supporting a language means adding its
+  node kinds to `recognise` and a test.
 - Read git data with the `gix` library, in process. The tool must work
   with no `git` installed.
 

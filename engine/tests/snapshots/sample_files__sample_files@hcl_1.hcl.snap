@@ -155,6 +155,7 @@ expression: "Report::new(vec![comparison])"
           ]
         }
       ],
+      "functions": null,
       "structural": {
         "hunks": [
           {

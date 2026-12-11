@@ -50,6 +50,38 @@ expression: "Report::new(vec![comparison])"
           ]
         }
       ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "split_string_by_codepoint_brace",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 1,
+            "end": 5
+          },
+          "new_lines": {
+            "start": 1,
+            "end": 7
+          }
+        },
+        {
+          "kind": "function",
+          "name": "split_string_by_codepoint_paren",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 7,
+            "end": 9
+          },
+          "new_lines": {
+            "start": 9,
+            "end": 11
+          }
+        }
+      ],
       "structural": {
         "hunks": [
           {

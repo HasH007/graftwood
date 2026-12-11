@@ -72,6 +72,35 @@ expression: "Report::new(vec![comparison])"
           ]
         }
       ],
+      "functions": [
+        {
+          "kind": "function",
+          "name": "display_line_nums",
+          "changes": [
+            "body_changed"
+          ],
+          "old_lines": {
+            "start": 11,
+            "end": 29
+          },
+          "new_lines": {
+            "start": 1,
+            "end": 19
+          }
+        },
+        {
+          "kind": "function",
+          "name": "column_widths",
+          "changes": [
+            "removed"
+          ],
+          "old_lines": {
+            "start": 2,
+            "end": 9
+          },
+          "new_lines": null
+        }
+      ],
       "structural": {
         "hunks": [
           {
