@@ -1,0 +1,208 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "string_subwords_1.el",
+      "new_path": "string_subwords_2.el",
+      "status": "modified",
+      "language": "Emacs Lisp",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "4c9374e111",
+          "old": {
+            "start": 1,
+            "count": 1
+          },
+          "new": {
+            "start": 1,
+            "count": 1
+          },
+          "old_lines": [
+            "(format \"SoloWiki Viewing: %s\" name)"
+          ],
+          "new_lines": [
+            "(format \"%s: %s\" (site-name) name)"
+          ]
+        },
+        {
+          "id": "edf40535b2",
+          "old": {
+            "start": 5,
+            "count": 2
+          },
+          "new": {
+            "start": 5,
+            "count": 5
+          },
+          "old_lines": [
+            "  \"Deadgrep will kill the least recently used results buffer",
+            "if there are more than this many."
+          ],
+          "new_lines": [
+            "  \"The maximum number of deadgrep results buffers.",
+            "",
+            "If the number of results buffers exceeds this value, deadgrep",
+            "will kill results buffers. The least recently used buffers are",
+            "killed first."
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                1,
+                1
+              ],
+              [
+                5,
+                null
+              ],
+              [
+                6,
+                null
+              ],
+              [
+                7,
+                null
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                null,
+                5
+              ],
+              [
+                null,
+                6
+              ],
+              [
+                null,
+                7
+              ],
+              [
+                null,
+                8
+              ],
+              [
+                null,
+                9
+              ],
+              [
+                null,
+                10
+              ],
+              [
+                null,
+                11
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 1,
+            "start_col": 9,
+            "end_col": 17,
+            "kind": "string"
+          },
+          {
+            "line": 1,
+            "start_col": 18,
+            "end_col": 25,
+            "kind": "string"
+          },
+          {
+            "line": 5,
+            "start_col": 2,
+            "end_col": 60,
+            "kind": "string"
+          },
+          {
+            "line": 6,
+            "start_col": 0,
+            "end_col": 33,
+            "kind": "string"
+          },
+          {
+            "line": 8,
+            "start_col": 0,
+            "end_col": 55,
+            "kind": "string"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 1,
+            "start_col": 9,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 1,
+            "start_col": 10,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 1,
+            "start_col": 17,
+            "end_col": 18,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1,
+            "start_col": 18,
+            "end_col": 27,
+            "kind": "normal"
+          },
+          {
+            "line": 1,
+            "start_col": 27,
+            "end_col": 28,
+            "kind": "delimiter"
+          },
+          {
+            "line": 5,
+            "start_col": 2,
+            "end_col": 50,
+            "kind": "string"
+          },
+          {
+            "line": 7,
+            "start_col": 0,
+            "end_col": 61,
+            "kind": "string"
+          },
+          {
+            "line": 8,
+            "start_col": 0,
+            "end_col": 62,
+            "kind": "string"
+          },
+          {
+            "line": 9,
+            "start_col": 0,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 11,
+            "start_col": 0,
+            "end_col": 55,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

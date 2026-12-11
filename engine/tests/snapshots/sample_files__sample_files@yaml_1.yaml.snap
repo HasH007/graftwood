@@ -1,0 +1,155 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "yaml_1.yaml",
+      "new_path": "yaml_2.yaml",
+      "status": "modified",
+      "language": "YAML",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "de4af7061e",
+          "old": {
+            "start": 2,
+            "count": 1
+          },
+          "new": {
+            "start": 2,
+            "count": 1
+          },
+          "old_lines": [
+            "foo: [foobar]"
+          ],
+          "new_lines": [
+            "foo: [bar, foobar]"
+          ]
+        },
+        {
+          "id": "0c80c1e6c0",
+          "old": {
+            "start": 5,
+            "count": 0
+          },
+          "new": {
+            "start": 5,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            "  - 'item'"
+          ]
+        },
+        {
+          "id": "6cdd8163d2",
+          "old": {
+            "start": 6,
+            "count": 4
+          },
+          "new": {
+            "start": 7,
+            "count": 0
+          },
+          "old_lines": [
+            "",
+            "stuff: |",
+            "  a",
+            "  b"
+          ],
+          "new_lines": []
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                2
+              ],
+              [
+                null,
+                5
+              ],
+              [
+                7,
+                null
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                9,
+                null
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 7,
+            "start_col": 0,
+            "end_col": 5,
+            "kind": "string"
+          },
+          {
+            "line": 7,
+            "start_col": 5,
+            "end_col": 6,
+            "kind": "normal"
+          },
+          {
+            "line": 7,
+            "start_col": 7,
+            "end_col": 8,
+            "kind": "string"
+          },
+          {
+            "line": 8,
+            "start_col": 0,
+            "end_col": 3,
+            "kind": "string"
+          },
+          {
+            "line": 9,
+            "start_col": 0,
+            "end_col": 3,
+            "kind": "string"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 6,
+            "end_col": 9,
+            "kind": "string"
+          },
+          {
+            "line": 2,
+            "start_col": 9,
+            "end_col": 10,
+            "kind": "normal"
+          },
+          {
+            "line": 5,
+            "start_col": 2,
+            "end_col": 3,
+            "kind": "normal"
+          },
+          {
+            "line": 5,
+            "start_col": 4,
+            "end_col": 10,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

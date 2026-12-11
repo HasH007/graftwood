@@ -1,0 +1,209 @@
+//! Graftwood's diff engine.
+//!
+//! [`compare`] diffs two versions of a file and returns both views the
+//! product needs:
+//! - **line hunks** for Standard mode: a classic line diff whose hunks
+//!   have stable IDs and can be copied either way with [`apply_hunk`];
+//! - the **structural** result for Dev mode and agents: difftastic's
+//!   changed tokens and aligned hunks.
+//!
+//! Every result serializes to the versioned JSON schema
+//! ([`SCHEMA_VERSION`]) that `graftwood-diff --json` prints. This crate
+//! has no UI code: the CLI, the MCP server and the desktop app all
+//! call it the same way.
+
+mod line_hunks;
+mod structural;
+
+use std::io;
+use std::path::Path;
+
+use graftwood_difft::api;
+use serde::Serialize;
+
+pub use line_hunks::{ApplyError, CopyDirection, LineHunk, LineRange, apply_hunk};
+pub use structural::{AlignedHunk, Structural, TokenChange, TokenKind};
+
+/// Version of the JSON schema. Bumped on any change that could break a
+/// reader: a removed or renamed field, or a changed meaning.
+pub const SCHEMA_VERSION: u32 = 1;
+
+/// Settings for a comparison.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Options {
+    /// Treat comment changes as unchanged in the structural result.
+    pub ignore_comments: bool,
+}
+
+/// One version of a file: where it is (used for display and language
+/// detection) and its bytes, or `None` if it does not exist.
+#[derive(Debug, Clone, Copy)]
+pub struct Input<'a> {
+    pub path: &'a Path,
+    pub content: Option<&'a [u8]>,
+}
+
+/// How the file changed.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Status {
+    Added,
+    Removed,
+    Modified,
+    Unchanged,
+}
+
+/// How the structural result was computed.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Mode {
+    /// Parsed and diffed as syntax trees.
+    Structural,
+    /// No parser for this file type: a line and word diff.
+    Text,
+    /// A parser exists but a limit was hit: a line and word diff.
+    /// `fallback_reason` says which limit.
+    TextFallback,
+    /// At least one side is binary: no line or token changes.
+    Binary,
+}
+
+/// The comparison of one file.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct FileComparison {
+    /// Path of the old version; `null` when the file was added.
+    pub old_path: Option<String>,
+    /// Path of the new version; `null` when the file was removed.
+    pub new_path: Option<String>,
+    pub status: Status,
+    /// Detected language, such as "Rust"; `null` for plain text.
+    pub language: Option<String>,
+    pub mode: Mode,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fallback_reason: Option<String>,
+    /// False when the bytes changed but difftastic sees no change in
+    /// the syntax, such as a reformat.
+    pub syntactic_changes: bool,
+    /// The line diff for Standard mode. Empty for binary files and for
+    /// text that is not UTF-8.
+    pub line_hunks: Vec<LineHunk>,
+    pub structural: Structural,
+}
+
+/// The output of one run: a versioned list of file comparisons.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Report {
+    pub schema_version: u32,
+    pub files: Vec<FileComparison>,
+}
+
+impl Report {
+    pub fn new(files: Vec<FileComparison>) -> Self {
+        Self {
+            schema_version: SCHEMA_VERSION,
+            files,
+        }
+    }
+}
+
+/// Paths in results use `/` on every platform, so output is the same
+/// everywhere.
+fn display_path(path: &Path) -> String {
+    path.to_string_lossy().replace('\\', "/")
+}
+
+/// Compares two versions of a file.
+///
+/// # Panics
+///
+/// If both inputs have no content: there is nothing to compare.
+pub fn compare(old: Input<'_>, new: Input<'_>, options: &Options) -> FileComparison {
+    assert!(
+        old.content.is_some() || new.content.is_some(),
+        "compare needs at least one side to exist"
+    );
+
+    let detect_path = if new.content.is_some() {
+        new.path
+    } else {
+        old.path
+    };
+    let difft_options = api::Options {
+        ignore_comments: options.ignore_comments,
+        ..api::Options::default()
+    };
+    let diff = api::diff_bytes(detect_path, old.content, new.content, &difft_options);
+
+    let status = match (old.content, new.content) {
+        (None, _) => Status::Added,
+        (_, None) => Status::Removed,
+        (Some(o), Some(n)) if o == n => Status::Unchanged,
+        _ => Status::Modified,
+    };
+
+    let (mode, fallback_reason) = match &diff.mode {
+        api::Mode::Structural => (Mode::Structural, None),
+        api::Mode::Text => (Mode::Text, None),
+        api::Mode::TextFallback { reason } => (Mode::TextFallback, Some(reason.clone())),
+        api::Mode::Binary => (Mode::Binary, None),
+    };
+
+    let line_hunks = match mode {
+        Mode::Binary => vec![],
+        _ => match (
+            std::str::from_utf8(old.content.unwrap_or_default()),
+            std::str::from_utf8(new.content.unwrap_or_default()),
+        ) {
+            (Ok(o), Ok(n)) => line_hunks::line_hunks(o, n),
+            _ => vec![],
+        },
+    };
+
+    FileComparison {
+        old_path: old.content.map(|_| display_path(old.path)),
+        new_path: new.content.map(|_| display_path(new.path)),
+        status,
+        language: diff.language.map(str::to_owned),
+        mode,
+        fallback_reason,
+        syntactic_changes: diff.has_syntactic_changes,
+        line_hunks,
+        structural: Structural::from_diff(&diff),
+    }
+}
+
+/// Reads and compares two files.
+///
+/// Directories are not supported yet.
+pub fn compare_files(old: &Path, new: &Path, options: &Options) -> io::Result<Report> {
+    for path in [old, new] {
+        if path.is_dir() {
+            return Err(io::Error::new(
+                io::ErrorKind::Unsupported,
+                format!(
+                    "{} is a directory; comparing directories is not supported yet",
+                    path.display()
+                ),
+            ));
+        }
+    }
+    let read = |path: &Path| {
+        std::fs::read(path)
+            .map_err(|e| io::Error::new(e.kind(), format!("{}: {e}", path.display())))
+    };
+    let old_bytes = read(old)?;
+    let new_bytes = read(new)?;
+
+    let comparison = compare(
+        Input {
+            path: old,
+            content: Some(&old_bytes),
+        },
+        Input {
+            path: new,
+            content: Some(&new_bytes),
+        },
+        options,
+    );
+    Ok(Report::new(vec![comparison]))
+}

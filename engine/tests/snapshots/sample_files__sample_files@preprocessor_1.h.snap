@@ -1,0 +1,61 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "preprocessor_1.h",
+      "new_path": "preprocessor_2.h",
+      "status": "modified",
+      "language": "C++",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "782e595595",
+          "old": {
+            "start": 2,
+            "count": 0
+          },
+          "new": {
+            "start": 2,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            "#include \"novel.h\""
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                2
+              ]
+            ]
+          }
+        ],
+        "old_changes": [],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 0,
+            "end_col": 8,
+            "kind": "keyword"
+          },
+          {
+            "line": 2,
+            "start_col": 9,
+            "end_col": 18,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

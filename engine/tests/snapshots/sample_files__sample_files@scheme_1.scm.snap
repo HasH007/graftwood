@@ -1,0 +1,116 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "scheme_1.scm",
+      "new_path": "scheme_2.scm",
+      "status": "modified",
+      "language": "Scheme",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "1dcdea56ad",
+          "old": {
+            "start": 1,
+            "count": 3
+          },
+          "new": {
+            "start": 1,
+            "count": 3
+          },
+          "old_lines": [
+            "|# A block comment before a very simple function. #|",
+            "(define (add x y)                       ; This function returns the sum of its arguments",
+            "  (+ x y))"
+          ],
+          "new_lines": [
+            "|# A block comment before a simple function, but changed. #|",
+            "(define (sub x y)                       ; This function returns the difference of its arguments",
+            "  (- x y))"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                1,
+                null
+              ],
+              [
+                null,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 1,
+            "start_col": 0,
+            "end_col": 52,
+            "kind": "normal"
+          },
+          {
+            "line": 2,
+            "start_col": 9,
+            "end_col": 12,
+            "kind": "normal"
+          },
+          {
+            "line": 2,
+            "start_col": 68,
+            "end_col": 71,
+            "kind": "comment"
+          },
+          {
+            "line": 3,
+            "start_col": 3,
+            "end_col": 4,
+            "kind": "keyword"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 1,
+            "start_col": 0,
+            "end_col": 60,
+            "kind": "normal"
+          },
+          {
+            "line": 2,
+            "start_col": 9,
+            "end_col": 12,
+            "kind": "normal"
+          },
+          {
+            "line": 2,
+            "start_col": 68,
+            "end_col": 78,
+            "kind": "comment"
+          },
+          {
+            "line": 3,
+            "start_col": 3,
+            "end_col": 4,
+            "kind": "keyword"
+          }
+        ]
+      }
+    }
+  ]
+}

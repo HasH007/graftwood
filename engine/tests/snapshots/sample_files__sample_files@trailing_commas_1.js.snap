@@ -1,0 +1,54 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "trailing_commas_1.js",
+      "new_path": "trailing_commas_2.js",
+      "status": "modified",
+      "language": "JavaScript",
+      "mode": "structural",
+      "syntactic_changes": false,
+      "line_hunks": [
+        {
+          "id": "39425ca3ca",
+          "old": {
+            "start": 1,
+            "count": 3
+          },
+          "new": {
+            "start": 1,
+            "count": 12
+          },
+          "old_lines": [
+            "function foo(x, y) {",
+            "  var z = [1, 2];",
+            "  var zz = {a: 1, b: 2};"
+          ],
+          "new_lines": [
+            "function foo(",
+            "  x,",
+            "  y,",
+            ") {",
+            "  var z = [",
+            "    1,",
+            "    2,",
+            "  ];",
+            "  var zz = {",
+            "    a: 1,",
+            "    b: 2,",
+            "  };"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [],
+        "old_changes": [],
+        "new_changes": []
+      }
+    }
+  ]
+}

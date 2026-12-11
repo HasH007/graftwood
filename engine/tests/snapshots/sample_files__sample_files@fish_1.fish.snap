@@ -1,0 +1,212 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "fish_1.fish",
+      "new_path": "fish_2.fish",
+      "status": "modified",
+      "language": "Fish",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "457ea8839e",
+          "old": {
+            "start": 3,
+            "count": 0
+          },
+          "new": {
+            "start": 3,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            "    set -l remote (git -C $repo remote get-url origin)"
+          ]
+        },
+        {
+          "id": "b09405dafa",
+          "old": {
+            "start": 5,
+            "count": 1
+          },
+          "new": {
+            "start": 6,
+            "count": 1
+          },
+          "old_lines": [
+            "        printf \"%s:%s\\n\" \"$repo\" \"$branch\" | string upper"
+          ],
+          "new_lines": [
+            "        printf \"%s:%s:%s\\n\" \"$repo\" \"$branch\" \"$remote\" | string lower"
+          ]
+        },
+        {
+          "id": "c0dcc884ab",
+          "old": {
+            "start": 7,
+            "count": 1
+          },
+          "new": {
+            "start": 8,
+            "count": 1
+          },
+          "old_lines": [
+            "        echo \"missing branch for $repo\""
+          ],
+          "new_lines": [
+            "        echo \"missing remote for $repo\""
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                3
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                7,
+                8
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 5,
+            "start_col": 52,
+            "end_col": 57,
+            "kind": "normal"
+          },
+          {
+            "line": 7,
+            "start_col": 22,
+            "end_col": 28,
+            "kind": "string"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 3,
+            "start_col": 4,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 8,
+            "end_col": 10,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 11,
+            "end_col": 17,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 18,
+            "end_col": 19,
+            "kind": "delimiter"
+          },
+          {
+            "line": 3,
+            "start_col": 19,
+            "end_col": 22,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 23,
+            "end_col": 25,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 26,
+            "end_col": 27,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 27,
+            "end_col": 31,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 32,
+            "end_col": 38,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 39,
+            "end_col": 46,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 47,
+            "end_col": 53,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 53,
+            "end_col": 54,
+            "kind": "delimiter"
+          },
+          {
+            "line": 6,
+            "start_col": 21,
+            "end_col": 22,
+            "kind": "string"
+          },
+          {
+            "line": 6,
+            "start_col": 22,
+            "end_col": 23,
+            "kind": "string"
+          },
+          {
+            "line": 6,
+            "start_col": 23,
+            "end_col": 24,
+            "kind": "string"
+          },
+          {
+            "line": 6,
+            "start_col": 46,
+            "end_col": 55,
+            "kind": "string"
+          },
+          {
+            "line": 6,
+            "start_col": 65,
+            "end_col": 70,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 22,
+            "end_col": 28,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

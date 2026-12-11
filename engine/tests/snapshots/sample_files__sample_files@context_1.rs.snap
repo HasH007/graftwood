@@ -1,0 +1,219 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "context_1.rs",
+      "new_path": "context_2.rs",
+      "status": "modified",
+      "language": "Rust",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "66fe9359f2",
+          "old": {
+            "start": 2,
+            "count": 2
+          },
+          "new": {
+            "start": 2,
+            "count": 10
+          },
+          "old_lines": [
+            "    if summary {",
+            "        if print_unchanged {"
+          ],
+          "new_lines": [
+            "    match () {",
+            "        x => {",
+            "            let opposite_to_lhs = opposite_positions(&summary.lhs_positions);",
+            "",
+            "            let hunks = merge_adjacent(",
+            "                hunks,",
+            "                opposite_to_lhs,",
+            "            );",
+            "",
+            "            let lang_name;"
+          ]
+        },
+        {
+          "id": "5754d838f9",
+          "old": {
+            "start": 6,
+            "count": 9
+          },
+          "new": {
+            "start": 14,
+            "count": 0
+          },
+          "old_lines": [
+            "",
+            "    let opposite_to_lhs = opposite_positions(&summary.lhs_positions);",
+            "",
+            "    let hunks = merge_adjacent(",
+            "        hunks,",
+            "        opposite_to_lhs,",
+            "    );",
+            "",
+            "    let lang_name;"
+          ],
+          "new_lines": []
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                null
+              ],
+              [
+                3,
+                null
+              ],
+              [
+                4,
+                null
+              ],
+              [
+                5,
+                null
+              ],
+              [
+                null,
+                2
+              ],
+              [
+                null,
+                3
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                null,
+                12
+              ],
+              [
+                null,
+                13
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 2,
+            "start_col": 4,
+            "end_col": 6,
+            "kind": "keyword"
+          },
+          {
+            "line": 2,
+            "start_col": 7,
+            "end_col": 14,
+            "kind": "normal"
+          },
+          {
+            "line": 2,
+            "start_col": 15,
+            "end_col": 16,
+            "kind": "delimiter"
+          },
+          {
+            "line": 3,
+            "start_col": 8,
+            "end_col": 10,
+            "kind": "keyword"
+          },
+          {
+            "line": 3,
+            "start_col": 11,
+            "end_col": 26,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 27,
+            "end_col": 28,
+            "kind": "delimiter"
+          },
+          {
+            "line": 4,
+            "start_col": 8,
+            "end_col": 9,
+            "kind": "delimiter"
+          },
+          {
+            "line": 5,
+            "start_col": 4,
+            "end_col": 5,
+            "kind": "delimiter"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 4,
+            "end_col": 9,
+            "kind": "keyword"
+          },
+          {
+            "line": 2,
+            "start_col": 10,
+            "end_col": 11,
+            "kind": "delimiter"
+          },
+          {
+            "line": 2,
+            "start_col": 11,
+            "end_col": 12,
+            "kind": "delimiter"
+          },
+          {
+            "line": 2,
+            "start_col": 13,
+            "end_col": 14,
+            "kind": "delimiter"
+          },
+          {
+            "line": 3,
+            "start_col": 8,
+            "end_col": 9,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 10,
+            "end_col": 12,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 13,
+            "end_col": 14,
+            "kind": "delimiter"
+          },
+          {
+            "line": 12,
+            "start_col": 8,
+            "end_col": 9,
+            "kind": "delimiter"
+          },
+          {
+            "line": 13,
+            "start_col": 4,
+            "end_col": 5,
+            "kind": "delimiter"
+          }
+        ]
+      }
+    }
+  ]
+}

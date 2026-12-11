@@ -1,0 +1,93 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "elisp_contiguous_1.el",
+      "new_path": "elisp_contiguous_2.el",
+      "status": "modified",
+      "language": "Emacs Lisp",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "9aa7340c41",
+          "old": {
+            "start": 2,
+            "count": 0
+          },
+          "new": {
+            "start": 2,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            "A B"
+          ]
+        },
+        {
+          "id": "11f8edfa30",
+          "old": {
+            "start": 5,
+            "count": 1
+          },
+          "new": {
+            "start": 6,
+            "count": 0
+          },
+          "old_lines": [
+            "X Novel"
+          ],
+          "new_lines": []
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                2
+              ],
+              [
+                5,
+                null
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 5,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "normal"
+          },
+          {
+            "line": 5,
+            "start_col": 2,
+            "end_col": 7,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "normal"
+          },
+          {
+            "line": 2,
+            "start_col": 2,
+            "end_col": 3,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

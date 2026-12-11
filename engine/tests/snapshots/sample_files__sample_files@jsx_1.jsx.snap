@@ -1,0 +1,210 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "jsx_1.jsx",
+      "new_path": "jsx_2.jsx",
+      "status": "modified",
+      "language": "JavaScript JSX",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "ea1fc97ea3",
+          "old": {
+            "start": 2,
+            "count": 2
+          },
+          "new": {
+            "start": 2,
+            "count": 5
+          },
+          "old_lines": [
+            "  <h1>Hello, world!</h1>,",
+            "  document.getElementById(\"root\"));"
+          ],
+          "new_lines": [
+            "  <h1 className=\"title\">",
+            "      <span>Hello</span>, world!",
+            "  </h1>,",
+            "  document.getElementById(\"root\")",
+            ");"
+          ]
+        },
+        {
+          "id": "24a9fee018",
+          "old": {
+            "start": 6,
+            "count": 5
+          },
+          "new": {
+            "start": 9,
+            "count": 3
+          },
+          "old_lines": [
+            "  <div>",
+            "      <p>",
+            "          foo",
+            "      </p>",
+            "  </div>);"
+          ],
+          "new_lines": [
+            "  <p>",
+            "      foo",
+            "  </p>);"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                2
+              ],
+              [
+                null,
+                3
+              ],
+              [
+                null,
+                4
+              ],
+              [
+                6,
+                null
+              ],
+              [
+                10,
+                11
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 2,
+            "start_col": 6,
+            "end_col": 19,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 2,
+            "end_col": 3,
+            "kind": "delimiter"
+          },
+          {
+            "line": 6,
+            "start_col": 3,
+            "end_col": 6,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "delimiter"
+          },
+          {
+            "line": 10,
+            "start_col": 2,
+            "end_col": 4,
+            "kind": "normal"
+          },
+          {
+            "line": 10,
+            "start_col": 4,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 10,
+            "start_col": 7,
+            "end_col": 8,
+            "kind": "keyword"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 6,
+            "end_col": 15,
+            "kind": "normal"
+          },
+          {
+            "line": 2,
+            "start_col": 15,
+            "end_col": 16,
+            "kind": "keyword"
+          },
+          {
+            "line": 2,
+            "start_col": 16,
+            "end_col": 23,
+            "kind": "string"
+          },
+          {
+            "line": 3,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "delimiter"
+          },
+          {
+            "line": 3,
+            "start_col": 7,
+            "end_col": 11,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 11,
+            "end_col": 12,
+            "kind": "delimiter"
+          },
+          {
+            "line": 3,
+            "start_col": 12,
+            "end_col": 17,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 17,
+            "end_col": 19,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 19,
+            "end_col": 23,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 23,
+            "end_col": 24,
+            "kind": "keyword"
+          },
+          {
+            "line": 3,
+            "start_col": 24,
+            "end_col": 32,
+            "kind": "normal"
+          },
+          {
+            "line": 4,
+            "start_col": 0,
+            "end_col": 2,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

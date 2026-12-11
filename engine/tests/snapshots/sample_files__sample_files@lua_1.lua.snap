@@ -1,0 +1,184 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "lua_1.lua",
+      "new_path": "lua_2.lua",
+      "status": "modified",
+      "language": "Lua",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "64ead043e1",
+          "old": {
+            "start": 1,
+            "count": 2
+          },
+          "new": {
+            "start": 1,
+            "count": 2
+          },
+          "old_lines": [
+            "function test()",
+            "  print(\"testing\")"
+          ],
+          "new_lines": [
+            "function test(name)",
+            "  print(\"testing\"..name)"
+          ]
+        },
+        {
+          "id": "456d057805",
+          "old": {
+            "start": 6,
+            "count": 2
+          },
+          "new": {
+            "start": 6,
+            "count": 2
+          },
+          "old_lines": [
+            "if test() == 20 then",
+            "  print(\"30\")"
+          ],
+          "new_lines": [
+            "if test(\"myname\") == 20 then",
+            "  print(\"20\")"
+          ]
+        },
+        {
+          "id": "91f19c82b5",
+          "old": {
+            "start": 10,
+            "count": 2
+          },
+          "new": {
+            "start": 10,
+            "count": 2
+          },
+          "old_lines": [
+            "local list = { \"A\", \"B\", \"D\" }",
+            "local table = { a = \"A\", b = \"B\", d = \"D\" }"
+          ],
+          "new_lines": [
+            "local list = { \"A\", \"B\", \"C\", \"D\" }",
+            "local table = { a = \"A\", b = \"B\", c = \"C\", d = \"D\" }"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                11,
+                11
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 7,
+            "start_col": 8,
+            "end_col": 12,
+            "kind": "string"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 1,
+            "start_col": 14,
+            "end_col": 18,
+            "kind": "normal"
+          },
+          {
+            "line": 2,
+            "start_col": 17,
+            "end_col": 19,
+            "kind": "keyword"
+          },
+          {
+            "line": 2,
+            "start_col": 19,
+            "end_col": 23,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 8,
+            "end_col": 16,
+            "kind": "string"
+          },
+          {
+            "line": 7,
+            "start_col": 8,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 10,
+            "start_col": 25,
+            "end_col": 28,
+            "kind": "string"
+          },
+          {
+            "line": 10,
+            "start_col": 28,
+            "end_col": 29,
+            "kind": "normal"
+          },
+          {
+            "line": 11,
+            "start_col": 34,
+            "end_col": 35,
+            "kind": "normal"
+          },
+          {
+            "line": 11,
+            "start_col": 36,
+            "end_col": 37,
+            "kind": "keyword"
+          },
+          {
+            "line": 11,
+            "start_col": 38,
+            "end_col": 41,
+            "kind": "string"
+          },
+          {
+            "line": 11,
+            "start_col": 41,
+            "end_col": 42,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

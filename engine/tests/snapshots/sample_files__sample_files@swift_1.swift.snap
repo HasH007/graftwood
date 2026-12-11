@@ -1,0 +1,97 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "swift_1.swift",
+      "new_path": "swift_2.swift",
+      "status": "modified",
+      "language": "Swift",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "6d7b834672",
+          "old": {
+            "start": 2,
+            "count": 1
+          },
+          "new": {
+            "start": 2,
+            "count": 1
+          },
+          "old_lines": [
+            "  x * 2"
+          ],
+          "new_lines": [
+            "  x * 3"
+          ]
+        },
+        {
+          "id": "1238f280dd",
+          "old": {
+            "start": 6,
+            "count": 1
+          },
+          "new": {
+            "start": 6,
+            "count": 1
+          },
+          "old_lines": [
+            "  public func stuff() {}"
+          ],
+          "new_lines": [
+            "  private func stuff() {}"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                2
+              ],
+              [
+                6,
+                6
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 2,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 2,
+            "end_col": 8,
+            "kind": "keyword"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 2,
+            "end_col": 9,
+            "kind": "keyword"
+          }
+        ]
+      }
+    }
+  ]
+}

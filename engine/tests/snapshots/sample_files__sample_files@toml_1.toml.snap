@@ -1,0 +1,260 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "toml_1.toml",
+      "new_path": "toml_2.toml",
+      "status": "modified",
+      "language": "TOML",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "799ca6073d",
+          "old": {
+            "start": 3,
+            "count": 1
+          },
+          "new": {
+            "start": 3,
+            "count": 1
+          },
+          "old_lines": [
+            "title = \"TOML Example\""
+          ],
+          "new_lines": [
+            "title = \"TOML Example Changed\""
+          ]
+        },
+        {
+          "id": "75e66e66cc",
+          "old": {
+            "start": 7,
+            "count": 1
+          },
+          "new": {
+            "start": 7,
+            "count": 1
+          },
+          "old_lines": [
+            "dob = 1979-05-27T07:32:00-08:00"
+          ],
+          "new_lines": [
+            "dob = 2000-01-31T07:32:00-08:00"
+          ]
+        },
+        {
+          "id": "2cb627ecc4",
+          "old": {
+            "start": 11,
+            "count": 2
+          },
+          "new": {
+            "start": 11,
+            "count": 2
+          },
+          "old_lines": [
+            "ports = [ 8000, 8001, 8002 ]",
+            "data = [ [\"delta\", \"phi\"], [3.14] ]"
+          ],
+          "new_lines": [
+            "ports = [ 8000, 8002 ]",
+            "data = [ [\"delta\", \"phi\"], [3.14], ]"
+          ]
+        },
+        {
+          "id": "9c70d86355",
+          "old": {
+            "start": 28,
+            "count": 8
+          },
+          "new": {
+            "start": 28,
+            "count": 0
+          },
+          "old_lines": [
+            "",
+            "str2 = \"\"\"\\",
+            "  The quick brown \\",
+            "  fox jumps over \\",
+            "  the lazy dog.\\",
+            "  \"\"\"",
+            "",
+            "path = 'C:\\Users\\nodejs\\templates'"
+          ],
+          "new_lines": []
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                3,
+                3
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                11,
+                11
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                29,
+                null
+              ],
+              [
+                30,
+                null
+              ],
+              [
+                31,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                33,
+                null
+              ],
+              [
+                35,
+                null
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 7,
+            "start_col": 6,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 7,
+            "start_col": 11,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 7,
+            "start_col": 14,
+            "end_col": 16,
+            "kind": "string"
+          },
+          {
+            "line": 11,
+            "start_col": 16,
+            "end_col": 20,
+            "kind": "normal"
+          },
+          {
+            "line": 11,
+            "start_col": 20,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 29,
+            "start_col": 0,
+            "end_col": 4,
+            "kind": "type"
+          },
+          {
+            "line": 29,
+            "start_col": 5,
+            "end_col": 6,
+            "kind": "keyword"
+          },
+          {
+            "line": 29,
+            "start_col": 7,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 30,
+            "start_col": 0,
+            "end_col": 19,
+            "kind": "string"
+          },
+          {
+            "line": 31,
+            "start_col": 0,
+            "end_col": 18,
+            "kind": "string"
+          },
+          {
+            "line": 32,
+            "start_col": 0,
+            "end_col": 16,
+            "kind": "string"
+          },
+          {
+            "line": 33,
+            "start_col": 0,
+            "end_col": 5,
+            "kind": "string"
+          },
+          {
+            "line": 35,
+            "start_col": 0,
+            "end_col": 4,
+            "kind": "type"
+          },
+          {
+            "line": 35,
+            "start_col": 5,
+            "end_col": 6,
+            "kind": "keyword"
+          },
+          {
+            "line": 35,
+            "start_col": 7,
+            "end_col": 34,
+            "kind": "string"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 3,
+            "start_col": 22,
+            "end_col": 29,
+            "kind": "string"
+          },
+          {
+            "line": 7,
+            "start_col": 6,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 7,
+            "start_col": 11,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 7,
+            "start_col": 14,
+            "end_col": 16,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

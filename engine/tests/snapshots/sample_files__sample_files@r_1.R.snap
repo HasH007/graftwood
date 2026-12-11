@@ -1,0 +1,819 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "r_1.R",
+      "new_path": "r_2.R",
+      "status": "modified",
+      "language": "R",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "7889ade422",
+          "old": {
+            "start": 799,
+            "count": 1
+          },
+          "new": {
+            "start": 799,
+            "count": 1
+          },
+          "old_lines": [
+            "                        inline = FALSE) {"
+          ],
+          "new_lines": [
+            "                        inline = FALSE, fill = FALSE) {"
+          ]
+        },
+        {
+          "id": "c46600df2b",
+          "old": {
+            "start": 855,
+            "count": 1
+          },
+          "new": {
+            "start": 855,
+            "count": 2
+          },
+          "old_lines": [
+            "  do.call(container, args)"
+          ],
+          "new_lines": [
+            "  res <- do.call(container, args)",
+            "  bindFillRole(res, item = fill)"
+          ]
+        },
+        {
+          "id": "e711fd0bd5",
+          "old": {
+            "start": 923,
+            "count": 0
+          },
+          "new": {
+            "start": 924,
+            "count": 5
+          },
+          "old_lines": [],
+          "new_lines": [
+            "#' @param fill Whether or not the returned tag should be treated as a fill item,",
+            "#'   meaning that its `height` is allowed to grow/shrink to fit a fill container",
+            "#'   with an opinionated height (see [htmltools::bindFillRole()]) with an",
+            "#'   opinionated height. Examples of fill containers include `bslib::card()` and",
+            "#'   `bslib::card_body_fill()`."
+          ]
+        },
+        {
+          "id": "f9a8c529c1",
+          "old": {
+            "start": 1093,
+            "count": 1
+          },
+          "new": {
+            "start": 1099,
+            "count": 1
+          },
+          "old_lines": [
+            "                       inline = FALSE) {"
+          ],
+          "new_lines": [
+            "                       inline = FALSE, fill = !inline) {"
+          ]
+        },
+        {
+          "id": "40b3bf0598",
+          "old": {
+            "start": 1097,
+            "count": 1
+          },
+          "new": {
+            "start": 1103,
+            "count": 1
+          },
+          "old_lines": [
+            "                     hover, brush, inline)"
+          ],
+          "new_lines": [
+            "                     hover, brush, inline, fill)"
+          ]
+        },
+        {
+          "id": "ed05e94535",
+          "old": {
+            "start": 1140,
+            "count": 2
+          },
+          "new": {
+            "start": 1146,
+            "count": 2
+          },
+          "old_lines": [
+            "#' text will be included within an HTML `div` tag, and is presumed to",
+            "#' contain HTML content which should not be escaped."
+          ],
+          "new_lines": [
+            "#' text will be included within an HTML `div` tag, and is presumed to contain",
+            "#' HTML content which should not be escaped."
+          ]
+        },
+        {
+          "id": "231896cf99",
+          "old": {
+            "start": 1143,
+            "count": 2
+          },
+          "new": {
+            "start": 1149,
+            "count": 2
+          },
+          "old_lines": [
+            "#' `uiOutput` is intended to be used with `renderUI` on the server",
+            "#' side. It is currently just an alias for `htmlOutput`."
+          ],
+          "new_lines": [
+            "#' `uiOutput` is intended to be used with `renderUI` on the server side. It is",
+            "#' currently just an alias for `htmlOutput`."
+          ]
+        },
+        {
+          "id": "bad164a7e6",
+          "old": {
+            "start": 1149,
+            "count": 0
+          },
+          "new": {
+            "start": 1155,
+            "count": 6
+          },
+          "old_lines": [],
+          "new_lines": [
+            "#' @param fill If `TRUE`, the result of `container` is treated as _both_ a fill",
+            "#'   item and container (see [htmltools::bindFillRole()]), which means both the",
+            "#'   `container` as well as its immediate children (i.e., the result of",
+            "#'   `renderUI()`) are allowed to grow/shrink to fit a fill container with an",
+            "#'   opinionated height. Set `fill = \"item\"` or `fill = \"container\"` to treat",
+            "#'   `container` as just a fill item or a fill container."
+          ]
+        },
+        {
+          "id": "86cdc5fcb8",
+          "old": {
+            "start": 1160,
+            "count": 1
+          },
+          "new": {
+            "start": 1172,
+            "count": 1
+          },
+          "old_lines": [
+            "  container = if (inline) span else div, ...)"
+          ],
+          "new_lines": [
+            "  container = if (inline) span else div, fill = FALSE, ...)"
+          ]
+        },
+        {
+          "id": "33e9e3ed25",
+          "old": {
+            "start": 1165,
+            "count": 1
+          },
+          "new": {
+            "start": 1177,
+            "count": 5
+          },
+          "old_lines": [
+            "  container(id = outputId, class=\"shiny-html-output\", ...)"
+          ],
+          "new_lines": [
+            "  res <- container(id = outputId, class = \"shiny-html-output\", ...)",
+            "  bindFillRole(",
+            "    res, item = isTRUE(fill) || isTRUE(\"item\" == fill),",
+            "    container = isTRUE(fill) || isTRUE(\"container\" == fill)",
+            "  )"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                799,
+                799
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                855,
+                855
+              ],
+              [
+                null,
+                856
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                null,
+                924
+              ],
+              [
+                null,
+                925
+              ],
+              [
+                null,
+                926
+              ],
+              [
+                null,
+                927
+              ],
+              [
+                null,
+                928
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                1093,
+                1099
+              ],
+              [
+                1097,
+                1103
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                1140,
+                1146
+              ],
+              [
+                1141,
+                1147
+              ],
+              [
+                1143,
+                1149
+              ],
+              [
+                1144,
+                1150
+              ],
+              [
+                null,
+                1155
+              ],
+              [
+                null,
+                1156
+              ],
+              [
+                null,
+                1157
+              ],
+              [
+                null,
+                1158
+              ],
+              [
+                null,
+                1159
+              ],
+              [
+                null,
+                1160
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                1160,
+                1172
+              ],
+              [
+                1165,
+                1177
+              ],
+              [
+                null,
+                1178
+              ],
+              [
+                null,
+                1179
+              ],
+              [
+                null,
+                1180
+              ],
+              [
+                null,
+                1181
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 1141,
+            "start_col": 3,
+            "end_col": 10,
+            "kind": "comment"
+          },
+          {
+            "line": 1144,
+            "start_col": 3,
+            "end_col": 7,
+            "kind": "comment"
+          },
+          {
+            "line": 1144,
+            "start_col": 7,
+            "end_col": 8,
+            "kind": "comment"
+          },
+          {
+            "line": 1144,
+            "start_col": 9,
+            "end_col": 11,
+            "kind": "comment"
+          },
+          {
+            "line": 1144,
+            "start_col": 12,
+            "end_col": 14,
+            "kind": "comment"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 799,
+            "start_col": 38,
+            "end_col": 39,
+            "kind": "normal"
+          },
+          {
+            "line": 799,
+            "start_col": 40,
+            "end_col": 44,
+            "kind": "normal"
+          },
+          {
+            "line": 799,
+            "start_col": 45,
+            "end_col": 46,
+            "kind": "keyword"
+          },
+          {
+            "line": 799,
+            "start_col": 47,
+            "end_col": 52,
+            "kind": "keyword"
+          },
+          {
+            "line": 855,
+            "start_col": 2,
+            "end_col": 5,
+            "kind": "normal"
+          },
+          {
+            "line": 855,
+            "start_col": 6,
+            "end_col": 8,
+            "kind": "keyword"
+          },
+          {
+            "line": 856,
+            "start_col": 2,
+            "end_col": 14,
+            "kind": "normal"
+          },
+          {
+            "line": 856,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "delimiter"
+          },
+          {
+            "line": 856,
+            "start_col": 15,
+            "end_col": 18,
+            "kind": "normal"
+          },
+          {
+            "line": 856,
+            "start_col": 18,
+            "end_col": 19,
+            "kind": "normal"
+          },
+          {
+            "line": 856,
+            "start_col": 20,
+            "end_col": 24,
+            "kind": "normal"
+          },
+          {
+            "line": 856,
+            "start_col": 25,
+            "end_col": 26,
+            "kind": "keyword"
+          },
+          {
+            "line": 856,
+            "start_col": 27,
+            "end_col": 31,
+            "kind": "normal"
+          },
+          {
+            "line": 856,
+            "start_col": 31,
+            "end_col": 32,
+            "kind": "delimiter"
+          },
+          {
+            "line": 924,
+            "start_col": 0,
+            "end_col": 80,
+            "kind": "comment"
+          },
+          {
+            "line": 925,
+            "start_col": 0,
+            "end_col": 80,
+            "kind": "comment"
+          },
+          {
+            "line": 926,
+            "start_col": 0,
+            "end_col": 73,
+            "kind": "comment"
+          },
+          {
+            "line": 927,
+            "start_col": 0,
+            "end_col": 80,
+            "kind": "comment"
+          },
+          {
+            "line": 928,
+            "start_col": 0,
+            "end_col": 31,
+            "kind": "comment"
+          },
+          {
+            "line": 1099,
+            "start_col": 37,
+            "end_col": 38,
+            "kind": "normal"
+          },
+          {
+            "line": 1099,
+            "start_col": 39,
+            "end_col": 43,
+            "kind": "normal"
+          },
+          {
+            "line": 1099,
+            "start_col": 44,
+            "end_col": 45,
+            "kind": "keyword"
+          },
+          {
+            "line": 1099,
+            "start_col": 46,
+            "end_col": 47,
+            "kind": "keyword"
+          },
+          {
+            "line": 1099,
+            "start_col": 47,
+            "end_col": 53,
+            "kind": "normal"
+          },
+          {
+            "line": 1103,
+            "start_col": 41,
+            "end_col": 42,
+            "kind": "normal"
+          },
+          {
+            "line": 1103,
+            "start_col": 43,
+            "end_col": 47,
+            "kind": "normal"
+          },
+          {
+            "line": 1146,
+            "start_col": 70,
+            "end_col": 77,
+            "kind": "comment"
+          },
+          {
+            "line": 1149,
+            "start_col": 67,
+            "end_col": 71,
+            "kind": "comment"
+          },
+          {
+            "line": 1149,
+            "start_col": 71,
+            "end_col": 72,
+            "kind": "comment"
+          },
+          {
+            "line": 1149,
+            "start_col": 73,
+            "end_col": 75,
+            "kind": "comment"
+          },
+          {
+            "line": 1149,
+            "start_col": 76,
+            "end_col": 78,
+            "kind": "comment"
+          },
+          {
+            "line": 1155,
+            "start_col": 0,
+            "end_col": 79,
+            "kind": "comment"
+          },
+          {
+            "line": 1156,
+            "start_col": 0,
+            "end_col": 79,
+            "kind": "comment"
+          },
+          {
+            "line": 1157,
+            "start_col": 0,
+            "end_col": 71,
+            "kind": "comment"
+          },
+          {
+            "line": 1158,
+            "start_col": 0,
+            "end_col": 77,
+            "kind": "comment"
+          },
+          {
+            "line": 1159,
+            "start_col": 0,
+            "end_col": 77,
+            "kind": "comment"
+          },
+          {
+            "line": 1160,
+            "start_col": 0,
+            "end_col": 57,
+            "kind": "comment"
+          },
+          {
+            "line": 1172,
+            "start_col": 41,
+            "end_col": 45,
+            "kind": "normal"
+          },
+          {
+            "line": 1172,
+            "start_col": 46,
+            "end_col": 47,
+            "kind": "keyword"
+          },
+          {
+            "line": 1172,
+            "start_col": 48,
+            "end_col": 53,
+            "kind": "keyword"
+          },
+          {
+            "line": 1172,
+            "start_col": 53,
+            "end_col": 54,
+            "kind": "normal"
+          },
+          {
+            "line": 1177,
+            "start_col": 2,
+            "end_col": 5,
+            "kind": "normal"
+          },
+          {
+            "line": 1177,
+            "start_col": 6,
+            "end_col": 8,
+            "kind": "keyword"
+          },
+          {
+            "line": 1178,
+            "start_col": 2,
+            "end_col": 14,
+            "kind": "normal"
+          },
+          {
+            "line": 1178,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1179,
+            "start_col": 4,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 1179,
+            "start_col": 7,
+            "end_col": 8,
+            "kind": "normal"
+          },
+          {
+            "line": 1179,
+            "start_col": 9,
+            "end_col": 13,
+            "kind": "normal"
+          },
+          {
+            "line": 1179,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "keyword"
+          },
+          {
+            "line": 1179,
+            "start_col": 16,
+            "end_col": 22,
+            "kind": "normal"
+          },
+          {
+            "line": 1179,
+            "start_col": 22,
+            "end_col": 23,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1179,
+            "start_col": 23,
+            "end_col": 27,
+            "kind": "normal"
+          },
+          {
+            "line": 1179,
+            "start_col": 27,
+            "end_col": 28,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1179,
+            "start_col": 29,
+            "end_col": 31,
+            "kind": "keyword"
+          },
+          {
+            "line": 1179,
+            "start_col": 32,
+            "end_col": 38,
+            "kind": "normal"
+          },
+          {
+            "line": 1179,
+            "start_col": 38,
+            "end_col": 39,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1179,
+            "start_col": 39,
+            "end_col": 45,
+            "kind": "string"
+          },
+          {
+            "line": 1179,
+            "start_col": 46,
+            "end_col": 48,
+            "kind": "keyword"
+          },
+          {
+            "line": 1179,
+            "start_col": 49,
+            "end_col": 53,
+            "kind": "normal"
+          },
+          {
+            "line": 1179,
+            "start_col": 53,
+            "end_col": 54,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1179,
+            "start_col": 54,
+            "end_col": 55,
+            "kind": "normal"
+          },
+          {
+            "line": 1180,
+            "start_col": 4,
+            "end_col": 13,
+            "kind": "normal"
+          },
+          {
+            "line": 1180,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "keyword"
+          },
+          {
+            "line": 1180,
+            "start_col": 16,
+            "end_col": 22,
+            "kind": "normal"
+          },
+          {
+            "line": 1180,
+            "start_col": 22,
+            "end_col": 23,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1180,
+            "start_col": 23,
+            "end_col": 27,
+            "kind": "normal"
+          },
+          {
+            "line": 1180,
+            "start_col": 27,
+            "end_col": 28,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1180,
+            "start_col": 29,
+            "end_col": 31,
+            "kind": "keyword"
+          },
+          {
+            "line": 1180,
+            "start_col": 32,
+            "end_col": 38,
+            "kind": "normal"
+          },
+          {
+            "line": 1180,
+            "start_col": 38,
+            "end_col": 39,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1180,
+            "start_col": 39,
+            "end_col": 50,
+            "kind": "string"
+          },
+          {
+            "line": 1180,
+            "start_col": 51,
+            "end_col": 53,
+            "kind": "keyword"
+          },
+          {
+            "line": 1180,
+            "start_col": 54,
+            "end_col": 58,
+            "kind": "normal"
+          },
+          {
+            "line": 1180,
+            "start_col": 58,
+            "end_col": 59,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1181,
+            "start_col": 2,
+            "end_col": 3,
+            "kind": "delimiter"
+          }
+        ]
+      }
+    }
+  ]
+}

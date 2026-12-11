@@ -1,0 +1,431 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "erlang_1.erl",
+      "new_path": "erlang_2.erl",
+      "status": "modified",
+      "language": "Erlang",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "0747107543",
+          "old": {
+            "start": 1310,
+            "count": 1
+          },
+          "new": {
+            "start": 1310,
+            "count": 1
+          },
+          "old_lines": [
+            "stream_next(State=#state{out_streamid=OutStreamID, streams=Streams}) ->"
+          ],
+          "new_lines": [
+            "stream_next(State0=#state{opts=Opts, active=Active, out_streamid=OutStreamID, streams=Streams}) ->"
+          ]
+        },
+        {
+          "id": "35bb0135c5",
+          "old": {
+            "start": 1314,
+            "count": 1
+          },
+          "new": {
+            "start": 1314,
+            "count": 1
+          },
+          "old_lines": [
+            "\t\t\tState#state{out_streamid=NextOutStreamID, out_state=wait};"
+          ],
+          "new_lines": [
+            "\t\t\tState0#state{out_streamid=NextOutStreamID, out_state=wait};"
+          ]
+        },
+        {
+          "id": "d38bda3e46",
+          "old": {
+            "start": 1316,
+            "count": 0
+          },
+          "new": {
+            "start": 1316,
+            "count": 4
+          },
+          "old_lines": [],
+          "new_lines": [
+            "\t\t\tState = case Active of",
+            "\t\t\t\ttrue -> State0;",
+            "\t\t\t\tfalse -> active(State0)",
+            "\t\t\tend,"
+          ]
+        },
+        {
+          "id": "e69dc132aa",
+          "old": {
+            "start": 1317,
+            "count": 1
+          },
+          "new": {
+            "start": 1321,
+            "count": 4
+          },
+          "old_lines": [
+            "\t\t\tcommands(State#state{out_streamid=NextOutStreamID, out_state=wait},"
+          ],
+          "new_lines": [
+            "\t\t\t%% We set the flow to the initial flow size even though",
+            "\t\t\t%% we might have sent some data through already due to pipelining.",
+            "\t\t\tFlow = maps:get(initial_stream_flow_size, Opts, 65535),",
+            "\t\t\tcommands(State#state{flow=Flow, out_streamid=NextOutStreamID, out_state=wait},"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                1310,
+                1310
+              ],
+              [
+                1314,
+                1314
+              ],
+              [
+                null,
+                1316
+              ],
+              [
+                null,
+                1317
+              ],
+              [
+                null,
+                1318
+              ],
+              [
+                null,
+                1319
+              ],
+              [
+                null,
+                1321
+              ],
+              [
+                null,
+                1322
+              ],
+              [
+                null,
+                1323
+              ],
+              [
+                1317,
+                1324
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 1310,
+            "start_col": 12,
+            "end_col": 17,
+            "kind": "normal"
+          },
+          {
+            "line": 1314,
+            "start_col": 3,
+            "end_col": 8,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 1310,
+            "start_col": 12,
+            "end_col": 18,
+            "kind": "normal"
+          },
+          {
+            "line": 1310,
+            "start_col": 26,
+            "end_col": 30,
+            "kind": "string"
+          },
+          {
+            "line": 1310,
+            "start_col": 30,
+            "end_col": 31,
+            "kind": "keyword"
+          },
+          {
+            "line": 1310,
+            "start_col": 31,
+            "end_col": 35,
+            "kind": "normal"
+          },
+          {
+            "line": 1310,
+            "start_col": 35,
+            "end_col": 36,
+            "kind": "normal"
+          },
+          {
+            "line": 1310,
+            "start_col": 37,
+            "end_col": 43,
+            "kind": "string"
+          },
+          {
+            "line": 1310,
+            "start_col": 43,
+            "end_col": 44,
+            "kind": "keyword"
+          },
+          {
+            "line": 1310,
+            "start_col": 44,
+            "end_col": 50,
+            "kind": "normal"
+          },
+          {
+            "line": 1310,
+            "start_col": 50,
+            "end_col": 51,
+            "kind": "normal"
+          },
+          {
+            "line": 1314,
+            "start_col": 3,
+            "end_col": 9,
+            "kind": "normal"
+          },
+          {
+            "line": 1316,
+            "start_col": 3,
+            "end_col": 8,
+            "kind": "normal"
+          },
+          {
+            "line": 1316,
+            "start_col": 9,
+            "end_col": 10,
+            "kind": "keyword"
+          },
+          {
+            "line": 1316,
+            "start_col": 11,
+            "end_col": 15,
+            "kind": "keyword"
+          },
+          {
+            "line": 1316,
+            "start_col": 16,
+            "end_col": 22,
+            "kind": "normal"
+          },
+          {
+            "line": 1316,
+            "start_col": 23,
+            "end_col": 25,
+            "kind": "keyword"
+          },
+          {
+            "line": 1317,
+            "start_col": 4,
+            "end_col": 8,
+            "kind": "string"
+          },
+          {
+            "line": 1317,
+            "start_col": 9,
+            "end_col": 11,
+            "kind": "keyword"
+          },
+          {
+            "line": 1317,
+            "start_col": 12,
+            "end_col": 18,
+            "kind": "normal"
+          },
+          {
+            "line": 1317,
+            "start_col": 18,
+            "end_col": 19,
+            "kind": "normal"
+          },
+          {
+            "line": 1318,
+            "start_col": 4,
+            "end_col": 9,
+            "kind": "string"
+          },
+          {
+            "line": 1318,
+            "start_col": 10,
+            "end_col": 12,
+            "kind": "keyword"
+          },
+          {
+            "line": 1318,
+            "start_col": 13,
+            "end_col": 19,
+            "kind": "string"
+          },
+          {
+            "line": 1318,
+            "start_col": 19,
+            "end_col": 20,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1318,
+            "start_col": 20,
+            "end_col": 26,
+            "kind": "normal"
+          },
+          {
+            "line": 1318,
+            "start_col": 26,
+            "end_col": 27,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1319,
+            "start_col": 3,
+            "end_col": 6,
+            "kind": "keyword"
+          },
+          {
+            "line": 1319,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 1321,
+            "start_col": 3,
+            "end_col": 58,
+            "kind": "comment"
+          },
+          {
+            "line": 1322,
+            "start_col": 3,
+            "end_col": 69,
+            "kind": "comment"
+          },
+          {
+            "line": 1323,
+            "start_col": 3,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 1323,
+            "start_col": 8,
+            "end_col": 9,
+            "kind": "keyword"
+          },
+          {
+            "line": 1323,
+            "start_col": 10,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 1323,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "keyword"
+          },
+          {
+            "line": 1323,
+            "start_col": 15,
+            "end_col": 18,
+            "kind": "string"
+          },
+          {
+            "line": 1323,
+            "start_col": 18,
+            "end_col": 19,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1323,
+            "start_col": 19,
+            "end_col": 43,
+            "kind": "string"
+          },
+          {
+            "line": 1323,
+            "start_col": 43,
+            "end_col": 44,
+            "kind": "normal"
+          },
+          {
+            "line": 1323,
+            "start_col": 45,
+            "end_col": 49,
+            "kind": "normal"
+          },
+          {
+            "line": 1323,
+            "start_col": 49,
+            "end_col": 50,
+            "kind": "normal"
+          },
+          {
+            "line": 1323,
+            "start_col": 51,
+            "end_col": 56,
+            "kind": "normal"
+          },
+          {
+            "line": 1323,
+            "start_col": 56,
+            "end_col": 57,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1323,
+            "start_col": 57,
+            "end_col": 58,
+            "kind": "normal"
+          },
+          {
+            "line": 1324,
+            "start_col": 24,
+            "end_col": 28,
+            "kind": "string"
+          },
+          {
+            "line": 1324,
+            "start_col": 28,
+            "end_col": 29,
+            "kind": "keyword"
+          },
+          {
+            "line": 1324,
+            "start_col": 29,
+            "end_col": 33,
+            "kind": "normal"
+          },
+          {
+            "line": 1324,
+            "start_col": 33,
+            "end_col": 34,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "big_text_hunk_1.txt",
+      "new_path": "big_text_hunk_2.txt",
+      "status": "modified",
+      "language": null,
+      "mode": "text",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "8ea9bd49a9",
+          "old": {
+            "start": 8,
+            "count": 0
+          },
+          "new": {
+            "start": 8,
+            "count": 42
+          },
+          "old_lines": [],
+          "new_lines": [
+            "github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=",
+            "github.com/stretchr/objx v0.4.0/go.mod h1:YvHI0jy2hoMjB+UWwv71VJQ9isScKT/TqJzVSSt89Yw=",
+            "github.com/stretchr/objx v0.5.0/go.mod h1:Yh+to48EsGEfYuaHDzXPcE3xhTkx73EhmCGUpEOglKo=",
+            "github.com/stretchr/testify v1.7.1/go.mod h1:6Fq8oRcR53rry900zMqJjRRixrwX3KX962/h/Wwjteg=",
+            "github.com/stretchr/testify v1.8.0/go.mod h1:yNjHg4UonilssWZ8iaSj1OCr/vHnekPRkoO+kdMU+MU=",
+            "github.com/stretchr/testify v1.8.1/go.mod h1:w2LPCIKwWwSfY2zedu0+kehJoqGctiVI29o6fzry7u4=",
+            "go.opencensus.io v0.24.0 h1:y73uSU6J157QMP2kn2r30vwW1A2W2WFwSCGnAVxeaD0=",
+            "go.opencensus.io v0.24.0/go.mod h1:vNK8G9p7aAivkbmorf4v+7Hgx+Zs0yY+0fOtgBfjQKo=",
+            "golang.org/x/crypto v0.0.0-20190308221718-c2843e01d9a2/go.mod h1:djNgcEr1/C05ACkg1iLfiJU5Ep61QUkGW8qpdssI0+w=",
+            "golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=",
+            "golang.org/x/exp v0.0.0-20190121172915-509febef88a4/go.mod h1:CJ0aWSM057203Lf6IL+f9T1iT9GByDxfZKAQTCR3kQA=",
+            "golang.org/x/lint v0.0.0-20181026193005-c67002cb31c3/go.mod h1:UVdnD1Gm6xHRNCYTkRU2/jEulfH38KcIWyp/GAMgvoE=",
+            "golang.org/x/lint v0.0.0-20190227174305-5b3e6a55c961/go.mod h1:wehouNa3lNwaWXcvxsM5YxQ5yQlVC4a0KAMCusXpPoU=",
+            "golang.org/x/lint v0.0.0-20190313153728-d0100b6bd8b3/go.mod h1:6SW0HCj/g11FgYtHlgUYUwCkIfeOF89ocIRzGO/8vkc=",
+            "golang.org/x/net v0.0.0-20180724234803-3673e40ba225/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=",
+            "golang.org/x/net v0.0.0-20180826012351-8a410e7b638d/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=",
+            "golang.org/x/net v0.0.0-20190213061140-3a22650c66bd/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=",
+            "golang.org/x/net v0.0.0-20190311183353-d8887717615a/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=",
+            "golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=",
+            "golang.org/x/net v0.0.0-20190603091049-60506f45cf65/go.mod h1:HSz+uSET+XFnRR8LxR5pz3Of3rY3CfYBVs4xY44aLks=",
+            "golang.org/x/net v0.0.0-20201110031124-69a78807bb2b/go.mod h1:sp8m0HH+o8qH0wwXwYZr8TS3Oi6o0r6Gce1SSxlDquU=",
+            "golang.org/x/net v0.0.0-20220708220712-1185a9018129/go.mod h1:XRhObCWvk6IyKnWLug+ECip1KBveYUHfp+8e9klMJ9c=",
+            "golang.org/x/net v0.17.0 h1:pVaXccu2ozPjCXewfr1S7xza/zcXTity9cCdXQYSjIM=",
+            "golang.org/x/net v0.17.0/go.mod h1:NxSsAGuq816PNPmqtQdLE42eU2Fs7NoRIZrHJAlaCOE=",
+            "golang.org/x/oauth2 v0.0.0-20180821212333-d2e6202438be/go.mod h1:N/0e6XlmueqKjAGxoOufVs8QHGRruUQn6yWY3a++T0U=",
+            "golang.org/x/oauth2 v0.7.0 h1:qe6s0zUXlPX80/dITx3440hWZ7GwMwgDDyrSGTPJG/g=",
+            "golang.org/x/oauth2 v0.7.0/go.mod h1:hPLQkd9LyjfXTiRohC/41GhcFqxisoUQ99sCUOHO9x4=",
+            "golang.org/x/sync v0.0.0-20180314180146-1d60e4601c6f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=",
+            "golang.org/x/sync v0.0.0-20181108010431-42b317875d0f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=",
+            "golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=",
+            "golang.org/x/sync v0.1.0 h1:wsuoTGHzEhffawBOhz5CYhcrV4IdKZbEyZjBMuTp12o=",
+            "golang.org/x/sync v0.1.0/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=",
+            "golang.org/x/sys v0.0.0-20180830151530-49385e6e1522/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=",
+            "golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=",
+            "golang.org/x/sys v0.0.0-20190412213103-97732733099d/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=",
+            "golang.org/x/sys v0.0.0-20200930185726-fdedc70b468f/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=",
+            "golang.org/x/sys v0.0.0-20210615035016-665e8c7367d1/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=",
+            "golang.org/x/sys v0.0.0-20220520151302-bc2c85ada10a/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=",
+            "golang.org/x/sys v0.13.0 h1:Af8nKPmuFypiUBjVoU9V20FiaFXOcuZI21p0ycVYYGE=",
+            "golang.org/x/sys v0.13.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=",
+            "golang.org/x/term v0.0.0-20210927222741-03fcf44c2211/go.mod h1:jbD1KX2456YbFQfuXm/mYQcufACuNUgVhRMnK/tPxf8=",
+            "golang.org/x/text v0.3.0/go.mod h1:NqM8EUOU14njkJ3fqMW+pc6Ldnwhi/IjpwHt7yyuwOQ="
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                8
+              ],
+              [
+                null,
+                9
+              ],
+              [
+                null,
+                10
+              ],
+              [
+                null,
+                11
+              ],
+              [
+                null,
+                12
+              ],
+              [
+                null,
+                13
+              ],
+              [
+                null,
+                14
+              ],
+              [
+                null,
+                15
+              ],
+              [
+                null,
+                16
+              ],
+              [
+                null,
+                17
+              ],
+              [
+                null,
+                18
+              ],
+              [
+                null,
+                19
+              ],
+              [
+                null,
+                20
+              ],
+              [
+                null,
+                21
+              ],
+              [
+                null,
+                22
+              ],
+              [
+                null,
+                23
+              ],
+              [
+                null,
+                24
+              ],
+              [
+                null,
+                25
+              ],
+              [
+                null,
+                26
+              ],
+              [
+                null,
+                27
+              ],
+              [
+                null,
+                28
+              ],
+              [
+                null,
+                29
+              ],
+              [
+                null,
+                30
+              ],
+              [
+                null,
+                31
+              ],
+              [
+                null,
+                32
+              ],
+              [
+                null,
+                33
+              ],
+              [
+                null,
+                34
+              ],
+              [
+                null,
+                35
+              ],
+              [
+                null,
+                36
+              ],
+              [
+                null,
+                37
+              ],
+              [
+                null,
+                38
+              ],
+              [
+                null,
+                39
+              ],
+              [
+                null,
+                40
+              ],
+              [
+                null,
+                41
+              ],
+              [
+                null,
+                42
+              ],
+              [
+                null,
+                43
+              ],
+              [
+                null,
+                44
+              ],
+              [
+                null,
+                45
+              ],
+              [
+                null,
+                46
+              ],
+              [
+                null,
+                47
+              ],
+              [
+                null,
+                48
+              ],
+              [
+                null,
+                49
+              ]
+            ]
+          }
+        ],
+        "old_changes": [],
+        "new_changes": [
+          {
+            "line": 8,
+            "start_col": 0,
+            "end_col": 86,
+            "kind": "normal"
+          },
+          {
+            "line": 9,
+            "start_col": 0,
+            "end_col": 86,
+            "kind": "normal"
+          },
+          {
+            "line": 10,
+            "start_col": 0,
+            "end_col": 86,
+            "kind": "normal"
+          },
+          {
+            "line": 11,
+            "start_col": 0,
+            "end_col": 89,
+            "kind": "normal"
+          },
+          {
+            "line": 12,
+            "start_col": 0,
+            "end_col": 89,
+            "kind": "normal"
+          },
+          {
+            "line": 13,
+            "start_col": 0,
+            "end_col": 89,
+            "kind": "normal"
+          },
+          {
+            "line": 14,
+            "start_col": 0,
+            "end_col": 72,
+            "kind": "normal"
+          },
+          {
+            "line": 15,
+            "start_col": 0,
+            "end_col": 79,
+            "kind": "normal"
+          },
+          {
+            "line": 16,
+            "start_col": 0,
+            "end_col": 109,
+            "kind": "normal"
+          },
+          {
+            "line": 17,
+            "start_col": 0,
+            "end_col": 109,
+            "kind": "normal"
+          },
+          {
+            "line": 18,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 19,
+            "start_col": 0,
+            "end_col": 107,
+            "kind": "normal"
+          },
+          {
+            "line": 20,
+            "start_col": 0,
+            "end_col": 107,
+            "kind": "normal"
+          },
+          {
+            "line": 21,
+            "start_col": 0,
+            "end_col": 107,
+            "kind": "normal"
+          },
+          {
+            "line": 22,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 23,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 25,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 26,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 27,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 28,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 29,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 30,
+            "start_col": 0,
+            "end_col": 72,
+            "kind": "normal"
+          },
+          {
+            "line": 31,
+            "start_col": 0,
+            "end_col": 79,
+            "kind": "normal"
+          },
+          {
+            "line": 32,
+            "start_col": 0,
+            "end_col": 109,
+            "kind": "normal"
+          },
+          {
+            "line": 33,
+            "start_col": 0,
+            "end_col": 74,
+            "kind": "normal"
+          },
+          {
+            "line": 34,
+            "start_col": 0,
+            "end_col": 81,
+            "kind": "normal"
+          },
+          {
+            "line": 35,
+            "start_col": 0,
+            "end_col": 107,
+            "kind": "normal"
+          },
+          {
+            "line": 36,
+            "start_col": 0,
+            "end_col": 107,
+            "kind": "normal"
+          },
+          {
+            "line": 37,
+            "start_col": 0,
+            "end_col": 107,
+            "kind": "normal"
+          },
+          {
+            "line": 38,
+            "start_col": 0,
+            "end_col": 72,
+            "kind": "normal"
+          },
+          {
+            "line": 39,
+            "start_col": 0,
+            "end_col": 79,
+            "kind": "normal"
+          },
+          {
+            "line": 40,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 41,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 42,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 43,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 44,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 45,
+            "start_col": 0,
+            "end_col": 106,
+            "kind": "normal"
+          },
+          {
+            "line": 46,
+            "start_col": 0,
+            "end_col": 72,
+            "kind": "normal"
+          },
+          {
+            "line": 47,
+            "start_col": 0,
+            "end_col": 79,
+            "kind": "normal"
+          },
+          {
+            "line": 48,
+            "start_col": 0,
+            "end_col": 107,
+            "kind": "normal"
+          },
+          {
+            "line": 49,
+            "start_col": 0,
+            "end_col": 79,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

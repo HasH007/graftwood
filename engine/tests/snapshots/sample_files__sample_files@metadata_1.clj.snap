@@ -1,0 +1,363 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "metadata_1.clj",
+      "new_path": "metadata_2.clj",
+      "status": "modified",
+      "language": "Clojure",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "e2a89364a7",
+          "old": {
+            "start": 4,
+            "count": 1
+          },
+          "new": {
+            "start": 4,
+            "count": 2
+          },
+          "old_lines": [
+            "            [io.aviso.columns :as c]))"
+          ],
+          "new_lines": [
+            "            [io.aviso.columns :as c])",
+            "  (:import (java.nio ByteBuffer)))"
+          ]
+        },
+        {
+          "id": "fbb4486968",
+          "old": {
+            "start": 20,
+            "count": 0
+          },
+          "new": {
+            "start": 21,
+            "count": 5
+          },
+          "old_lines": [],
+          "new_lines": [
+            "(extend-type ByteBuffer",
+            "  BinaryData",
+            "  (data-length [b] (.remaining b))",
+            "  (byte-at [b index] (.get ^ByteBuffer b (int index))))",
+            ""
+          ]
+        },
+        {
+          "id": "73d9511324",
+          "old": {
+            "start": 37,
+            "count": 1
+          },
+          "new": {
+            "start": 43,
+            "count": 1
+          },
+          "old_lines": [
+            "  (byte-at [_ index] (throw (IndexOutOfBoundsException. \"Can't use byte-at with nil.\"))))"
+          ],
+          "new_lines": [
+            "  (byte-at [_ _index] (throw (IndexOutOfBoundsException. \"Can't use byte-at with nil.\"))))"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                null,
+                21
+              ],
+              [
+                null,
+                22
+              ],
+              [
+                null,
+                23
+              ],
+              [
+                null,
+                24
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                37,
+                43
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 37,
+            "start_col": 14,
+            "end_col": 19,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 5,
+            "start_col": 2,
+            "end_col": 3,
+            "kind": "delimiter"
+          },
+          {
+            "line": 5,
+            "start_col": 3,
+            "end_col": 10,
+            "kind": "keyword"
+          },
+          {
+            "line": 5,
+            "start_col": 11,
+            "end_col": 12,
+            "kind": "delimiter"
+          },
+          {
+            "line": 5,
+            "start_col": 12,
+            "end_col": 20,
+            "kind": "normal"
+          },
+          {
+            "line": 5,
+            "start_col": 21,
+            "end_col": 31,
+            "kind": "normal"
+          },
+          {
+            "line": 5,
+            "start_col": 31,
+            "end_col": 32,
+            "kind": "delimiter"
+          },
+          {
+            "line": 5,
+            "start_col": 32,
+            "end_col": 33,
+            "kind": "delimiter"
+          },
+          {
+            "line": 21,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "delimiter"
+          },
+          {
+            "line": 21,
+            "start_col": 1,
+            "end_col": 12,
+            "kind": "normal"
+          },
+          {
+            "line": 21,
+            "start_col": 13,
+            "end_col": 23,
+            "kind": "normal"
+          },
+          {
+            "line": 22,
+            "start_col": 2,
+            "end_col": 12,
+            "kind": "normal"
+          },
+          {
+            "line": 23,
+            "start_col": 2,
+            "end_col": 3,
+            "kind": "delimiter"
+          },
+          {
+            "line": 23,
+            "start_col": 3,
+            "end_col": 14,
+            "kind": "normal"
+          },
+          {
+            "line": 23,
+            "start_col": 15,
+            "end_col": 16,
+            "kind": "delimiter"
+          },
+          {
+            "line": 23,
+            "start_col": 16,
+            "end_col": 17,
+            "kind": "normal"
+          },
+          {
+            "line": 23,
+            "start_col": 17,
+            "end_col": 18,
+            "kind": "delimiter"
+          },
+          {
+            "line": 23,
+            "start_col": 19,
+            "end_col": 20,
+            "kind": "delimiter"
+          },
+          {
+            "line": 23,
+            "start_col": 20,
+            "end_col": 30,
+            "kind": "normal"
+          },
+          {
+            "line": 23,
+            "start_col": 31,
+            "end_col": 32,
+            "kind": "normal"
+          },
+          {
+            "line": 23,
+            "start_col": 32,
+            "end_col": 33,
+            "kind": "delimiter"
+          },
+          {
+            "line": 23,
+            "start_col": 33,
+            "end_col": 34,
+            "kind": "delimiter"
+          },
+          {
+            "line": 24,
+            "start_col": 2,
+            "end_col": 3,
+            "kind": "delimiter"
+          },
+          {
+            "line": 24,
+            "start_col": 3,
+            "end_col": 10,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 11,
+            "end_col": 12,
+            "kind": "delimiter"
+          },
+          {
+            "line": 24,
+            "start_col": 12,
+            "end_col": 13,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 14,
+            "end_col": 19,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 19,
+            "end_col": 20,
+            "kind": "delimiter"
+          },
+          {
+            "line": 24,
+            "start_col": 21,
+            "end_col": 22,
+            "kind": "delimiter"
+          },
+          {
+            "line": 24,
+            "start_col": 22,
+            "end_col": 26,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 27,
+            "end_col": 28,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 28,
+            "end_col": 38,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 39,
+            "end_col": 40,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 41,
+            "end_col": 42,
+            "kind": "delimiter"
+          },
+          {
+            "line": 24,
+            "start_col": 42,
+            "end_col": 45,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 46,
+            "end_col": 51,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 51,
+            "end_col": 52,
+            "kind": "delimiter"
+          },
+          {
+            "line": 24,
+            "start_col": 52,
+            "end_col": 53,
+            "kind": "delimiter"
+          },
+          {
+            "line": 24,
+            "start_col": 53,
+            "end_col": 54,
+            "kind": "delimiter"
+          },
+          {
+            "line": 24,
+            "start_col": 54,
+            "end_col": 55,
+            "kind": "delimiter"
+          },
+          {
+            "line": 43,
+            "start_col": 14,
+            "end_col": 20,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

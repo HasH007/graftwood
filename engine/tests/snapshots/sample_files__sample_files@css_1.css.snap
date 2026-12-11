@@ -1,0 +1,394 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "css_1.css",
+      "new_path": "css_2.css",
+      "status": "modified",
+      "language": "CSS",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "8314207bdb",
+          "old": {
+            "start": 3,
+            "count": 4
+          },
+          "new": {
+            "start": 3,
+            "count": 0
+          },
+          "old_lines": [
+            ".foo1 {",
+            "  margin: 0 0 20px 0;",
+            "}",
+            ""
+          ],
+          "new_lines": []
+        },
+        {
+          "id": "d42c7e2a6d",
+          "old": {
+            "start": 11,
+            "count": 0
+          },
+          "new": {
+            "start": 7,
+            "count": 5
+          },
+          "old_lines": [],
+          "new_lines": [
+            ".foo1 {",
+            "  margin: 0 0 20px 0;",
+            "  color: green;",
+            "}",
+            ""
+          ]
+        },
+        {
+          "id": "dab023c8ac",
+          "old": {
+            "start": 12,
+            "count": 2
+          },
+          "new": {
+            "start": 13,
+            "count": 2
+          },
+          "old_lines": [
+            "  color: yellow;",
+            "  font-family: \"Before\";"
+          ],
+          "new_lines": [
+            "  color: blue;",
+            "  font-family: \"After\";"
+          ]
+        },
+        {
+          "id": "0336d70970",
+          "old": {
+            "start": 17,
+            "count": 1
+          },
+          "new": {
+            "start": 18,
+            "count": 5
+          },
+          "old_lines": [
+            "  margin-left: 0.5em;"
+          ],
+          "new_lines": [
+            "  margin-left: 1em;",
+            "}",
+            "",
+            "p {",
+            "  color: #000;"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                3,
+                null
+              ],
+              [
+                4,
+                null
+              ],
+              [
+                5,
+                null
+              ],
+              [
+                null,
+                7
+              ],
+              [
+                null,
+                8
+              ],
+              [
+                null,
+                9
+              ],
+              [
+                null,
+                10
+              ],
+              [
+                12,
+                13
+              ],
+              [
+                13,
+                14
+              ],
+              [
+                17,
+                18
+              ],
+              [
+                null,
+                21
+              ],
+              [
+                null,
+                22
+              ],
+              [
+                null,
+                23
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 3,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 1,
+            "end_col": 5,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "delimiter"
+          },
+          {
+            "line": 4,
+            "start_col": 2,
+            "end_col": 8,
+            "kind": "normal"
+          },
+          {
+            "line": 4,
+            "start_col": 8,
+            "end_col": 9,
+            "kind": "normal"
+          },
+          {
+            "line": 4,
+            "start_col": 10,
+            "end_col": 11,
+            "kind": "normal"
+          },
+          {
+            "line": 4,
+            "start_col": 12,
+            "end_col": 13,
+            "kind": "normal"
+          },
+          {
+            "line": 4,
+            "start_col": 14,
+            "end_col": 18,
+            "kind": "normal"
+          },
+          {
+            "line": 4,
+            "start_col": 19,
+            "end_col": 20,
+            "kind": "normal"
+          },
+          {
+            "line": 4,
+            "start_col": 20,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 5,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "delimiter"
+          },
+          {
+            "line": 12,
+            "start_col": 9,
+            "end_col": 15,
+            "kind": "normal"
+          },
+          {
+            "line": 13,
+            "start_col": 15,
+            "end_col": 23,
+            "kind": "string"
+          },
+          {
+            "line": 17,
+            "start_col": 15,
+            "end_col": 20,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 7,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "normal"
+          },
+          {
+            "line": 7,
+            "start_col": 1,
+            "end_col": 5,
+            "kind": "normal"
+          },
+          {
+            "line": 7,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "delimiter"
+          },
+          {
+            "line": 8,
+            "start_col": 2,
+            "end_col": 8,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 8,
+            "end_col": 9,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 10,
+            "end_col": 11,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 12,
+            "end_col": 13,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 14,
+            "end_col": 18,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 19,
+            "end_col": 20,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 20,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 9,
+            "start_col": 2,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 9,
+            "start_col": 7,
+            "end_col": 8,
+            "kind": "normal"
+          },
+          {
+            "line": 9,
+            "start_col": 9,
+            "end_col": 14,
+            "kind": "normal"
+          },
+          {
+            "line": 9,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "normal"
+          },
+          {
+            "line": 10,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "delimiter"
+          },
+          {
+            "line": 13,
+            "start_col": 9,
+            "end_col": 13,
+            "kind": "normal"
+          },
+          {
+            "line": 14,
+            "start_col": 15,
+            "end_col": 22,
+            "kind": "string"
+          },
+          {
+            "line": 18,
+            "start_col": 15,
+            "end_col": 18,
+            "kind": "normal"
+          },
+          {
+            "line": 21,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "type"
+          },
+          {
+            "line": 21,
+            "start_col": 2,
+            "end_col": 3,
+            "kind": "delimiter"
+          },
+          {
+            "line": 22,
+            "start_col": 2,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 22,
+            "start_col": 7,
+            "end_col": 8,
+            "kind": "normal"
+          },
+          {
+            "line": 22,
+            "start_col": 9,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 22,
+            "start_col": 13,
+            "end_col": 14,
+            "kind": "normal"
+          },
+          {
+            "line": 23,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "delimiter"
+          }
+        ]
+      }
+    }
+  ]
+}

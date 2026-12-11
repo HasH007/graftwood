@@ -1,0 +1,120 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "nested_slider_1.rs",
+      "new_path": "nested_slider_2.rs",
+      "status": "modified",
+      "language": "Rust",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "cb8f2c4a8e",
+          "old": {
+            "start": 3,
+            "count": 1
+          },
+          "new": {
+            "start": 3,
+            "count": 3
+          },
+          "old_lines": [
+            "        x;"
+          ],
+          "new_lines": [
+            "        if pad_last {",
+            "            x;",
+            "        }"
+          ]
+        },
+        {
+          "id": "3efcd6c17f",
+          "old": {
+            "start": 8,
+            "count": 1
+          },
+          "new": {
+            "start": 10,
+            "count": 1
+          },
+          "old_lines": [
+            "    foo(x)"
+          ],
+          "new_lines": [
+            "    foo(bar(x))"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                3
+              ],
+              [
+                null,
+                5
+              ],
+              [
+                8,
+                10
+              ]
+            ]
+          }
+        ],
+        "old_changes": [],
+        "new_changes": [
+          {
+            "line": 3,
+            "start_col": 8,
+            "end_col": 10,
+            "kind": "keyword"
+          },
+          {
+            "line": 3,
+            "start_col": 11,
+            "end_col": 19,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 20,
+            "end_col": 21,
+            "kind": "delimiter"
+          },
+          {
+            "line": 5,
+            "start_col": 8,
+            "end_col": 9,
+            "kind": "delimiter"
+          },
+          {
+            "line": 10,
+            "start_col": 8,
+            "end_col": 11,
+            "kind": "normal"
+          },
+          {
+            "line": 10,
+            "start_col": 11,
+            "end_col": 12,
+            "kind": "delimiter"
+          },
+          {
+            "line": 10,
+            "start_col": 13,
+            "end_col": 14,
+            "kind": "delimiter"
+          }
+        ]
+      }
+    }
+  ]
+}

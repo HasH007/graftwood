@@ -1,0 +1,55 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "added_line_1.txt",
+      "new_path": "added_line_2.txt",
+      "status": "modified",
+      "language": null,
+      "mode": "text",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "6618bcf914",
+          "old": {
+            "start": 3,
+            "count": 0
+          },
+          "new": {
+            "start": 3,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            "legato"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                3
+              ]
+            ]
+          }
+        ],
+        "old_changes": [],
+        "new_changes": [
+          {
+            "line": 3,
+            "start_col": 0,
+            "end_col": 6,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

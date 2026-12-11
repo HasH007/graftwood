@@ -1,0 +1,80 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "multiline_string_1.ml",
+      "new_path": "multiline_string_2.ml",
+      "status": "modified",
+      "language": "OCaml",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "3e11bc72ea",
+          "old": {
+            "start": 5,
+            "count": 1
+          },
+          "new": {
+            "start": 5,
+            "count": 1
+          },
+          "old_lines": [
+            "bar"
+          ],
+          "new_lines": [
+            "novel"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                6
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 5,
+            "start_col": 0,
+            "end_col": 3,
+            "kind": "string"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 5,
+            "start_col": 0,
+            "end_col": 5,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

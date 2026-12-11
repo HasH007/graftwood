@@ -1,0 +1,160 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "clojure_1.clj",
+      "new_path": "clojure_2.clj",
+      "status": "modified",
+      "language": "Clojure",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "4250f6ff10",
+          "old": {
+            "start": 6,
+            "count": 3
+          },
+          "new": {
+            "start": 6,
+            "count": 3
+          },
+          "old_lines": [
+            "  (println \"hello!\")",
+            "  {:more (inc x)",
+            "   :less (dec x)})"
+          ],
+          "new_lines": [
+            "  (-> {:more (inc x)",
+            "       :less (dec x)}",
+            "      (assoc :twice (+ x x))))"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                6,
+                null
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                8,
+                8
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 6,
+            "start_col": 2,
+            "end_col": 3,
+            "kind": "delimiter"
+          },
+          {
+            "line": 6,
+            "start_col": 3,
+            "end_col": 10,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 11,
+            "end_col": 19,
+            "kind": "string"
+          },
+          {
+            "line": 6,
+            "start_col": 19,
+            "end_col": 20,
+            "kind": "delimiter"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 6,
+            "start_col": 2,
+            "end_col": 3,
+            "kind": "delimiter"
+          },
+          {
+            "line": 6,
+            "start_col": 3,
+            "end_col": 5,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "delimiter"
+          },
+          {
+            "line": 8,
+            "start_col": 7,
+            "end_col": 12,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 13,
+            "end_col": 19,
+            "kind": "keyword"
+          },
+          {
+            "line": 8,
+            "start_col": 20,
+            "end_col": 21,
+            "kind": "delimiter"
+          },
+          {
+            "line": 8,
+            "start_col": 21,
+            "end_col": 22,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 23,
+            "end_col": 24,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 25,
+            "end_col": 26,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 26,
+            "end_col": 27,
+            "kind": "delimiter"
+          },
+          {
+            "line": 8,
+            "start_col": 27,
+            "end_col": 28,
+            "kind": "delimiter"
+          },
+          {
+            "line": 8,
+            "start_col": 28,
+            "end_col": 29,
+            "kind": "delimiter"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "nested_slider_1.el",
+      "new_path": "nested_slider_2.el",
+      "status": "modified",
+      "language": "Emacs Lisp",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "0a9e3ecaff",
+          "old": {
+            "start": 6,
+            "count": 2
+          },
+          "new": {
+            "start": 6,
+            "count": 1
+          },
+          "old_lines": [
+            "      (-when-let (roots (project-roots project))",
+            "        (setq root (car roots))))"
+          ],
+          "new_lines": [
+            "      (setq root (project-root project)))"
+          ]
+        },
+        {
+          "id": "189b024228",
+          "old": {
+            "start": 10,
+            "count": 1
+          },
+          "new": {
+            "start": 9,
+            "count": 0
+          },
+          "old_lines": [
+            ""
+          ],
+          "new_lines": []
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                6,
+                null
+              ],
+              [
+                7,
+                6
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 6,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "delimiter"
+          },
+          {
+            "line": 6,
+            "start_col": 7,
+            "end_col": 16,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 17,
+            "end_col": 18,
+            "kind": "delimiter"
+          },
+          {
+            "line": 6,
+            "start_col": 18,
+            "end_col": 23,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 24,
+            "end_col": 25,
+            "kind": "delimiter"
+          },
+          {
+            "line": 6,
+            "start_col": 25,
+            "end_col": 38,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 39,
+            "end_col": 46,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 46,
+            "end_col": 47,
+            "kind": "delimiter"
+          },
+          {
+            "line": 6,
+            "start_col": 47,
+            "end_col": 48,
+            "kind": "delimiter"
+          },
+          {
+            "line": 7,
+            "start_col": 20,
+            "end_col": 23,
+            "kind": "normal"
+          },
+          {
+            "line": 7,
+            "start_col": 24,
+            "end_col": 29,
+            "kind": "normal"
+          },
+          {
+            "line": 7,
+            "start_col": 31,
+            "end_col": 32,
+            "kind": "delimiter"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 6,
+            "start_col": 18,
+            "end_col": 30,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 31,
+            "end_col": 38,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

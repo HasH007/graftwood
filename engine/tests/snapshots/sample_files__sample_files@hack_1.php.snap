@@ -1,0 +1,96 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "hack_1.php",
+      "new_path": "hack_2.php",
+      "status": "modified",
+      "language": null,
+      "mode": "text",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "55c16210a4",
+          "old": {
+            "start": 6,
+            "count": 1
+          },
+          "new": {
+            "start": 6,
+            "count": 1
+          },
+          "old_lines": [
+            "function foo(): vec<int> {"
+          ],
+          "new_lines": [
+            "function foo(): vec<?int> {"
+          ]
+        },
+        {
+          "id": "952205747e",
+          "old": {
+            "start": 8,
+            "count": 1
+          },
+          "new": {
+            "start": 8,
+            "count": 1
+          },
+          "old_lines": [
+            "  return vec[1];"
+          ],
+          "new_lines": [
+            "  return vec[1, null];"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                6,
+                6
+              ],
+              [
+                8,
+                8
+              ]
+            ]
+          }
+        ],
+        "old_changes": [],
+        "new_changes": [
+          {
+            "line": 6,
+            "start_col": 20,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 15,
+            "end_col": 16,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 16,
+            "end_col": 20,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

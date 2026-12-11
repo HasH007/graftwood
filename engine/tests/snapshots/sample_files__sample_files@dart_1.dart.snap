@@ -1,0 +1,167 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "dart_1.dart",
+      "new_path": "dart_2.dart",
+      "status": "modified",
+      "language": "Dart",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "d1bc161b9b",
+          "old": {
+            "start": 2,
+            "count": 3
+          },
+          "new": {
+            "start": 2,
+            "count": 1
+          },
+          "old_lines": [
+            "    if (x) {",
+            "        Object().a().b();",
+            "    }"
+          ],
+          "new_lines": [
+            "    Object()..a()..b();"
+          ]
+        },
+        {
+          "id": "0025231cff",
+          "old": {
+            "start": 6,
+            "count": 1
+          },
+          "new": {
+            "start": 4,
+            "count": 1
+          },
+          "old_lines": [
+            "    expect(a.b(c.d()).x);"
+          ],
+          "new_lines": [
+            "    expect(a.b.c.d()!.x);"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                null
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                null
+              ],
+              [
+                6,
+                4
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 2,
+            "start_col": 4,
+            "end_col": 6,
+            "kind": "keyword"
+          },
+          {
+            "line": 2,
+            "start_col": 7,
+            "end_col": 8,
+            "kind": "delimiter"
+          },
+          {
+            "line": 2,
+            "start_col": 8,
+            "end_col": 9,
+            "kind": "normal"
+          },
+          {
+            "line": 2,
+            "start_col": 9,
+            "end_col": 10,
+            "kind": "delimiter"
+          },
+          {
+            "line": 2,
+            "start_col": 11,
+            "end_col": 12,
+            "kind": "delimiter"
+          },
+          {
+            "line": 3,
+            "start_col": 16,
+            "end_col": 17,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 20,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 4,
+            "start_col": 4,
+            "end_col": 5,
+            "kind": "delimiter"
+          },
+          {
+            "line": 6,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "delimiter"
+          },
+          {
+            "line": 6,
+            "start_col": 20,
+            "end_col": 21,
+            "kind": "delimiter"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 12,
+            "end_col": 14,
+            "kind": "keyword"
+          },
+          {
+            "line": 2,
+            "start_col": 17,
+            "end_col": 19,
+            "kind": "keyword"
+          },
+          {
+            "line": 4,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "normal"
+          },
+          {
+            "line": 4,
+            "start_col": 20,
+            "end_col": 21,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

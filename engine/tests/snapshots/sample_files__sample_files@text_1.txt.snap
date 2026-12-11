@@ -1,0 +1,111 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "text_1.txt",
+      "new_path": "text_2.txt",
+      "status": "modified",
+      "language": null,
+      "mode": "text",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "b90151a792",
+          "old": {
+            "start": 2,
+            "count": 0
+          },
+          "new": {
+            "start": 2,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            "novel"
+          ]
+        },
+        {
+          "id": "7c493dc4e4",
+          "old": {
+            "start": 4,
+            "count": 2
+          },
+          "new": {
+            "start": 5,
+            "count": 2
+          },
+          "old_lines": [
+            "foo",
+            "c07e640b246c7885cbc3d5c627acbcb2d2ab9c95"
+          ],
+          "new_lines": [
+            "foo bar",
+            "31df1778815171897c907daf454c4419cfaa46f9"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                2
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                null
+              ],
+              [
+                null,
+                6
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 5,
+            "start_col": 0,
+            "end_col": 40,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 0,
+            "end_col": 5,
+            "kind": "normal"
+          },
+          {
+            "line": 5,
+            "start_col": 3,
+            "end_col": 4,
+            "kind": "normal"
+          },
+          {
+            "line": 5,
+            "start_col": 4,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 0,
+            "end_col": 40,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

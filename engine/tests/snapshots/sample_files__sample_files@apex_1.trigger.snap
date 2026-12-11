@@ -1,0 +1,62 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "apex_1.trigger",
+      "new_path": "apex_2.trigger",
+      "status": "modified",
+      "language": "Apex",
+      "mode": "structural",
+      "syntactic_changes": false,
+      "line_hunks": [
+        {
+          "id": "9fc9af9693",
+          "old": {
+            "start": 4,
+            "count": 3
+          },
+          "new": {
+            "start": 4,
+            "count": 1
+          },
+          "old_lines": [
+            "public with sharing class MyClass extends OtherClass",
+            "         implements MyInterface {",
+            ""
+          ],
+          "new_lines": [
+            "public with sharing class MyClass extends OtherClass implements MyInterface {"
+          ]
+        },
+        {
+          "id": "310bd6b2f5",
+          "old": {
+            "start": 9,
+            "count": 3
+          },
+          "new": {
+            "start": 7,
+            "count": 1
+          },
+          "old_lines": [
+            "    public void doSomething(Object param1,",
+            "        Object param2) {",
+            ""
+          ],
+          "new_lines": [
+            "    public void doSomething(Object param1, Object param2) {"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [],
+        "old_changes": [],
+        "new_changes": []
+      }
+    }
+  ]
+}

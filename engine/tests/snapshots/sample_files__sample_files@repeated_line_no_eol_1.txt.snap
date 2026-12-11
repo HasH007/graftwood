@@ -1,0 +1,55 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "repeated_line_no_eol_1.txt",
+      "new_path": "repeated_line_no_eol_2.txt",
+      "status": "modified",
+      "language": null,
+      "mode": "text",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "59c3cbf830",
+          "old": {
+            "start": 1,
+            "count": 0
+          },
+          "new": {
+            "start": 1,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            "abc"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                2
+              ]
+            ]
+          }
+        ],
+        "old_changes": [],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 0,
+            "end_col": 3,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "objc_header_1.h",
+      "new_path": "objc_header_2.h",
+      "status": "modified",
+      "language": "Objective-C",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "39e8b05e71",
+          "old": {
+            "start": 2,
+            "count": 1
+          },
+          "new": {
+            "start": 2,
+            "count": 1
+          },
+          "old_lines": [
+            "//  HttpServer.h"
+          ],
+          "new_lines": [
+            "//  HttpServer.h after file"
+          ]
+        },
+        {
+          "id": "43c2fb96f6",
+          "old": {
+            "start": 5,
+            "count": 0
+          },
+          "new": {
+            "start": 5,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            "//  A line added to the header."
+          ]
+        },
+        {
+          "id": "2b7d3e05fe",
+          "old": {
+            "start": 13,
+            "count": 1
+          },
+          "new": {
+            "start": 14,
+            "count": 4
+          },
+          "old_lines": [
+            "typedef NSDictionary *_Nullable(^PopHttpRequestHandler)(NSURL *url, NSString *method, NSDictionary *headers, NSData *body);"
+          ],
+          "new_lines": [
+            "typedef NSDictionary *_Nullable (^PopHttpRequestHandler)(NSURL *url,",
+            "                                                         NSString *method,",
+            "                                                         NSDictionary *headers,",
+            "                                                         NSData *body);"
+          ]
+        },
+        {
+          "id": "635918d610",
+          "old": {
+            "start": 15,
+            "count": 4
+          },
+          "new": {
+            "start": 19,
+            "count": 5
+          },
+          "old_lines": [
+            "@interface PopHttpServer : NSObject",
+            "@property (readonly) uint16_t port;",
+            "@property (readonly) NSString *lastError;",
+            "@property (readonly, getter=isListening) BOOL listening;"
+          ],
+          "new_lines": [
+            "@interface PopHttpServer : NSObjectqq",
+            "@property(readonly) uint16_t port; // comment",
+            "@property(readonly) NSString *host;",
+            "@property(readonly) NSString *lastError;",
+            "@property(readonly, getter=isListening) BOOL listening;"
+          ]
+        },
+        {
+          "id": "811138055f",
+          "old": {
+            "start": 22,
+            "count": 1
+          },
+          "new": {
+            "start": 27,
+            "count": 3
+          },
+          "old_lines": [
+            "- (void)registerHandler:(NSString *)pathPrefix block:(PopHttpRequestHandler)myblock;"
+          ],
+          "new_lines": [
+            "- (void)registerHandler:(NSString *_Nonnull)pathPrefix",
+            "                  block:(PopHttpRequestHandler)myblock",
+            "                  added:(BOOL *_Nullable)added;"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                2
+              ],
+              [
+                null,
+                5
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                15,
+                19
+              ],
+              [
+                16,
+                20
+              ],
+              [
+                null,
+                21
+              ],
+              [
+                22,
+                27
+              ],
+              [
+                null,
+                29
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 15,
+            "start_col": 27,
+            "end_col": 35,
+            "kind": "type"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 17,
+            "end_col": 22,
+            "kind": "comment"
+          },
+          {
+            "line": 2,
+            "start_col": 23,
+            "end_col": 27,
+            "kind": "comment"
+          },
+          {
+            "line": 5,
+            "start_col": 0,
+            "end_col": 31,
+            "kind": "comment"
+          },
+          {
+            "line": 19,
+            "start_col": 27,
+            "end_col": 37,
+            "kind": "type"
+          },
+          {
+            "line": 20,
+            "start_col": 35,
+            "end_col": 45,
+            "kind": "comment"
+          },
+          {
+            "line": 21,
+            "start_col": 0,
+            "end_col": 9,
+            "kind": "keyword"
+          },
+          {
+            "line": 21,
+            "start_col": 9,
+            "end_col": 10,
+            "kind": "delimiter"
+          },
+          {
+            "line": 21,
+            "start_col": 10,
+            "end_col": 18,
+            "kind": "keyword"
+          },
+          {
+            "line": 21,
+            "start_col": 18,
+            "end_col": 19,
+            "kind": "delimiter"
+          },
+          {
+            "line": 21,
+            "start_col": 20,
+            "end_col": 28,
+            "kind": "normal"
+          },
+          {
+            "line": 21,
+            "start_col": 29,
+            "end_col": 30,
+            "kind": "normal"
+          },
+          {
+            "line": 21,
+            "start_col": 30,
+            "end_col": 34,
+            "kind": "normal"
+          },
+          {
+            "line": 21,
+            "start_col": 34,
+            "end_col": 35,
+            "kind": "normal"
+          },
+          {
+            "line": 27,
+            "start_col": 35,
+            "end_col": 43,
+            "kind": "normal"
+          },
+          {
+            "line": 29,
+            "start_col": 18,
+            "end_col": 23,
+            "kind": "normal"
+          },
+          {
+            "line": 29,
+            "start_col": 23,
+            "end_col": 24,
+            "kind": "normal"
+          },
+          {
+            "line": 29,
+            "start_col": 24,
+            "end_col": 25,
+            "kind": "delimiter"
+          },
+          {
+            "line": 29,
+            "start_col": 25,
+            "end_col": 29,
+            "kind": "type"
+          },
+          {
+            "line": 29,
+            "start_col": 30,
+            "end_col": 31,
+            "kind": "normal"
+          },
+          {
+            "line": 29,
+            "start_col": 31,
+            "end_col": 40,
+            "kind": "normal"
+          },
+          {
+            "line": 29,
+            "start_col": 40,
+            "end_col": 41,
+            "kind": "delimiter"
+          },
+          {
+            "line": 29,
+            "start_col": 41,
+            "end_col": 46,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

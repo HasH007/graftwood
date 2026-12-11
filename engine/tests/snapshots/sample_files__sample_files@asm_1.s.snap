@@ -1,0 +1,279 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "asm_1.s",
+      "new_path": "asm_2.s",
+      "status": "modified",
+      "language": "Assembly",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "b4cfe0890c",
+          "old": {
+            "start": 3,
+            "count": 1
+          },
+          "new": {
+            "start": 3,
+            "count": 1
+          },
+          "old_lines": [
+            ".global maim"
+          ],
+          "new_lines": [
+            ".global main"
+          ]
+        },
+        {
+          "id": "572f8d5678",
+          "old": {
+            "start": 5,
+            "count": 7
+          },
+          "new": {
+            "start": 5,
+            "count": 7
+          },
+          "old_lines": [
+            "# This is a comment",
+            "maim:",
+            "\tlea rax, [string]",
+            "\tlea rcx, [string + 5]",
+            "\tmov rax, 1",
+            "\tmov rax, 0x12345678",
+            "\tmov rax, rax"
+          ],
+          "new_lines": [
+            "# This comment is different",
+            "main:",
+            "\tlea rax, [string2]",
+            "\tlea rcx, [string + 6]",
+            "\tmov rax, 2",
+            "\tmov rax, 0x123456789",
+            "\txor rax, rax"
+          ]
+        },
+        {
+          "id": "2e87c2185b",
+          "old": {
+            "start": 15,
+            "count": 1
+          },
+          "new": {
+            "start": 15,
+            "count": 4
+          },
+          "old_lines": [
+            "\t.asciz \"Hello, world\""
+          ],
+          "new_lines": [
+            "\t.asciz \"Hello, world!\"",
+            "",
+            "string2:",
+            "\t.asciz \"Hello\""
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                3,
+                3
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                9,
+                9
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                15,
+                15
+              ],
+              [
+                null,
+                17
+              ],
+              [
+                null,
+                18
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 3,
+            "start_col": 8,
+            "end_col": 12,
+            "kind": "normal"
+          },
+          {
+            "line": 5,
+            "start_col": 10,
+            "end_col": 11,
+            "kind": "comment"
+          },
+          {
+            "line": 5,
+            "start_col": 12,
+            "end_col": 19,
+            "kind": "comment"
+          },
+          {
+            "line": 6,
+            "start_col": 0,
+            "end_col": 4,
+            "kind": "type"
+          },
+          {
+            "line": 7,
+            "start_col": 11,
+            "end_col": 17,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 20,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 9,
+            "start_col": 10,
+            "end_col": 11,
+            "kind": "normal"
+          },
+          {
+            "line": 10,
+            "start_col": 10,
+            "end_col": 20,
+            "kind": "normal"
+          },
+          {
+            "line": 11,
+            "start_col": 1,
+            "end_col": 4,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 3,
+            "start_col": 8,
+            "end_col": 12,
+            "kind": "normal"
+          },
+          {
+            "line": 5,
+            "start_col": 7,
+            "end_col": 14,
+            "kind": "comment"
+          },
+          {
+            "line": 5,
+            "start_col": 18,
+            "end_col": 27,
+            "kind": "comment"
+          },
+          {
+            "line": 6,
+            "start_col": 0,
+            "end_col": 4,
+            "kind": "type"
+          },
+          {
+            "line": 7,
+            "start_col": 11,
+            "end_col": 18,
+            "kind": "normal"
+          },
+          {
+            "line": 8,
+            "start_col": 20,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 9,
+            "start_col": 10,
+            "end_col": 11,
+            "kind": "normal"
+          },
+          {
+            "line": 10,
+            "start_col": 10,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 11,
+            "start_col": 1,
+            "end_col": 4,
+            "kind": "normal"
+          },
+          {
+            "line": 15,
+            "start_col": 21,
+            "end_col": 22,
+            "kind": "string"
+          },
+          {
+            "line": 17,
+            "start_col": 0,
+            "end_col": 7,
+            "kind": "type"
+          },
+          {
+            "line": 17,
+            "start_col": 7,
+            "end_col": 8,
+            "kind": "normal"
+          },
+          {
+            "line": 18,
+            "start_col": 1,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 18,
+            "start_col": 8,
+            "end_col": 15,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "ocaml_1.ml",
+      "new_path": "ocaml_2.ml",
+      "status": "modified",
+      "language": "OCaml",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "d6f08c8106",
+          "old": {
+            "start": 6,
+            "count": 1
+          },
+          "new": {
+            "start": 6,
+            "count": 0
+          },
+          "old_lines": [
+            "  | Baz of int * ('ex, 'en) list"
+          ],
+          "new_lines": []
+        },
+        {
+          "id": "cd73c35078",
+          "old": {
+            "start": 12,
+            "count": 1
+          },
+          "new": {
+            "start": 11,
+            "count": 0
+          },
+          "old_lines": [
+            "  | `Bar -> 2"
+          ],
+          "new_lines": []
+        },
+        {
+          "id": "5b0d64bf26",
+          "old": {
+            "start": 19,
+            "count": 1
+          },
+          "new": {
+            "start": 17,
+            "count": 1
+          },
+          "old_lines": [
+            "  | X"
+          ],
+          "new_lines": [
+            "  | X [@visitor.opaque]"
+          ]
+        },
+        {
+          "id": "bb3f198634",
+          "old": {
+            "start": 21,
+            "count": 0
+          },
+          "new": {
+            "start": 19,
+            "count": 2
+          },
+          "old_lines": [],
+          "new_lines": [
+            "[@@visitor.opaque]",
+            ""
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                6,
+                null
+              ],
+              [
+                12,
+                null
+              ],
+              [
+                19,
+                17
+              ],
+              [
+                null,
+                19
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 6,
+            "start_col": 2,
+            "end_col": 3,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 4,
+            "end_col": 7,
+            "kind": "type"
+          },
+          {
+            "line": 6,
+            "start_col": 8,
+            "end_col": 10,
+            "kind": "keyword"
+          },
+          {
+            "line": 6,
+            "start_col": 11,
+            "end_col": 14,
+            "kind": "type"
+          },
+          {
+            "line": 6,
+            "start_col": 15,
+            "end_col": 16,
+            "kind": "keyword"
+          },
+          {
+            "line": 6,
+            "start_col": 17,
+            "end_col": 18,
+            "kind": "delimiter"
+          },
+          {
+            "line": 6,
+            "start_col": 18,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 21,
+            "end_col": 22,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 23,
+            "end_col": 26,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 26,
+            "end_col": 27,
+            "kind": "delimiter"
+          },
+          {
+            "line": 6,
+            "start_col": 28,
+            "end_col": 32,
+            "kind": "type"
+          },
+          {
+            "line": 12,
+            "start_col": 2,
+            "end_col": 3,
+            "kind": "normal"
+          },
+          {
+            "line": 12,
+            "start_col": 4,
+            "end_col": 8,
+            "kind": "type"
+          },
+          {
+            "line": 12,
+            "start_col": 9,
+            "end_col": 11,
+            "kind": "normal"
+          },
+          {
+            "line": 12,
+            "start_col": 12,
+            "end_col": 13,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 17,
+            "start_col": 6,
+            "end_col": 8,
+            "kind": "normal"
+          },
+          {
+            "line": 17,
+            "start_col": 8,
+            "end_col": 22,
+            "kind": "type"
+          },
+          {
+            "line": 17,
+            "start_col": 22,
+            "end_col": 23,
+            "kind": "normal"
+          },
+          {
+            "line": 19,
+            "start_col": 0,
+            "end_col": 3,
+            "kind": "normal"
+          },
+          {
+            "line": 19,
+            "start_col": 3,
+            "end_col": 17,
+            "kind": "type"
+          },
+          {
+            "line": 19,
+            "start_col": 17,
+            "end_col": 18,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

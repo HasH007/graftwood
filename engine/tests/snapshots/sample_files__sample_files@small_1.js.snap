@@ -1,0 +1,64 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "small_1.js",
+      "new_path": "small_2.js",
+      "status": "modified",
+      "language": "JavaScript",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "73baf02da0",
+          "old": {
+            "start": 10,
+            "count": 1
+          },
+          "new": {
+            "start": 10,
+            "count": 1
+          },
+          "old_lines": [
+            "  test(\"Editing pages\", done => {"
+          ],
+          "new_lines": [
+            "  test(\"/edit GET\", done => {"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                10,
+                10
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 10,
+            "start_col": 7,
+            "end_col": 22,
+            "kind": "string"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 10,
+            "start_col": 7,
+            "end_col": 18,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

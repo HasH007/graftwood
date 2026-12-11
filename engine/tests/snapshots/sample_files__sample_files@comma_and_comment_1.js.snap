@@ -1,0 +1,76 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "comma_and_comment_1.js",
+      "new_path": "comma_and_comment_2.js",
+      "status": "modified",
+      "language": "JavaScript",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "bebc2164bf",
+          "old": {
+            "start": 1,
+            "count": 1
+          },
+          "new": {
+            "start": 1,
+            "count": 1
+          },
+          "old_lines": [
+            "funName(1 /* foo */ , /* bar */)"
+          ],
+          "new_lines": [
+            "funName(1 /* kinda like bar */ , /* foo */)"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 1,
+            "start_col": 20,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 1,
+            "start_col": 22,
+            "end_col": 31,
+            "kind": "comment"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 1,
+            "start_col": 10,
+            "end_col": 30,
+            "kind": "comment"
+          },
+          {
+            "line": 1,
+            "start_col": 31,
+            "end_col": 32,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

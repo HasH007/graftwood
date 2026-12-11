@@ -1,0 +1,83 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "syntax_error_1.js",
+      "new_path": "syntax_error_2.js",
+      "status": "modified",
+      "language": "JavaScript",
+      "mode": "text_fallback",
+      "fallback_reason": "2 JavaScript parse errors, exceeded DFT_PARSE_ERROR_LIMIT, first at 3:1",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "72ade9d773",
+          "old": {
+            "start": 1,
+            "count": 2
+          },
+          "new": {
+            "start": 1,
+            "count": 2
+          },
+          "old_lines": [
+            "if (true) {",
+            "  foo(1);"
+          ],
+          "new_lines": [
+            "if (false) {",
+            "  foo(2);"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 1,
+            "start_col": 4,
+            "end_col": 8,
+            "kind": "normal"
+          },
+          {
+            "line": 2,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 1,
+            "start_col": 4,
+            "end_col": 9,
+            "kind": "normal"
+          },
+          {
+            "line": 2,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

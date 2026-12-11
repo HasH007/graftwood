@@ -1,0 +1,164 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "haskell_1.hs",
+      "new_path": "haskell_2.hs",
+      "status": "modified",
+      "language": "Haskell",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "739e12631d",
+          "old": {
+            "start": 1,
+            "count": 0
+          },
+          "new": {
+            "start": 1,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            "import System.Process"
+          ]
+        },
+        {
+          "id": "840ce6479e",
+          "old": {
+            "start": 2,
+            "count": 1
+          },
+          "new": {
+            "start": 3,
+            "count": 1
+          },
+          "old_lines": [
+            "foo x = x + 1"
+          ],
+          "new_lines": [
+            "foo x y = x + 1 + W.peek y"
+          ]
+        },
+        {
+          "id": "1e4613c680",
+          "old": {
+            "start": 6,
+            "count": 1
+          },
+          "new": {
+            "start": 7,
+            "count": 1
+          },
+          "old_lines": [
+            "-- | Hello world"
+          ],
+          "new_lines": [
+            "-- | Goodbye world"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                6,
+                7
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 6,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "comment"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 1,
+            "start_col": 0,
+            "end_col": 6,
+            "kind": "keyword"
+          },
+          {
+            "line": 1,
+            "start_col": 7,
+            "end_col": 13,
+            "kind": "normal"
+          },
+          {
+            "line": 1,
+            "start_col": 13,
+            "end_col": 14,
+            "kind": "keyword"
+          },
+          {
+            "line": 1,
+            "start_col": 14,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "type"
+          },
+          {
+            "line": 3,
+            "start_col": 16,
+            "end_col": 17,
+            "kind": "keyword"
+          },
+          {
+            "line": 3,
+            "start_col": 18,
+            "end_col": 19,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 19,
+            "end_col": 20,
+            "kind": "keyword"
+          },
+          {
+            "line": 3,
+            "start_col": 20,
+            "end_col": 24,
+            "kind": "type"
+          },
+          {
+            "line": 3,
+            "start_col": 25,
+            "end_col": 26,
+            "kind": "type"
+          },
+          {
+            "line": 7,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "comment"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "trailling_newline_1.yaml",
+      "new_path": "trailling_newline_2.yaml",
+      "status": "modified",
+      "language": "YAML",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "2aebc059b1",
+          "old": {
+            "start": 2,
+            "count": 1
+          },
+          "new": {
+            "start": 2,
+            "count": 1
+          },
+          "old_lines": [
+            "  ${{ BAR }}"
+          ],
+          "new_lines": [
+            "  bar"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                null
+              ],
+              [
+                null,
+                2
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 1,
+            "start_col": 5,
+            "end_col": 6,
+            "kind": "string"
+          },
+          {
+            "line": 2,
+            "start_col": 0,
+            "end_col": 12,
+            "kind": "string"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 1,
+            "start_col": 5,
+            "end_col": 6,
+            "kind": "string"
+          },
+          {
+            "line": 2,
+            "start_col": 0,
+            "end_col": 5,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

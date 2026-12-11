@@ -1,0 +1,118 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "simple_1.js",
+      "new_path": "simple_2.js",
+      "status": "modified",
+      "language": "JavaScript",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "0499188626",
+          "old": {
+            "start": 1,
+            "count": 1
+          },
+          "new": {
+            "start": 1,
+            "count": 1
+          },
+          "old_lines": [
+            "const React = require('react');"
+          ],
+          "new_lines": [
+            "import React, {useState} from 'react';"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 1,
+            "start_col": 0,
+            "end_col": 5,
+            "kind": "keyword"
+          },
+          {
+            "line": 1,
+            "start_col": 12,
+            "end_col": 13,
+            "kind": "keyword"
+          },
+          {
+            "line": 1,
+            "start_col": 14,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 1,
+            "start_col": 21,
+            "end_col": 22,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1,
+            "start_col": 29,
+            "end_col": 30,
+            "kind": "delimiter"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 1,
+            "start_col": 0,
+            "end_col": 6,
+            "kind": "keyword"
+          },
+          {
+            "line": 1,
+            "start_col": 12,
+            "end_col": 13,
+            "kind": "normal"
+          },
+          {
+            "line": 1,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1,
+            "start_col": 15,
+            "end_col": 23,
+            "kind": "normal"
+          },
+          {
+            "line": 1,
+            "start_col": 23,
+            "end_col": 24,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1,
+            "start_col": 25,
+            "end_col": 29,
+            "kind": "keyword"
+          }
+        ]
+      }
+    }
+  ]
+}

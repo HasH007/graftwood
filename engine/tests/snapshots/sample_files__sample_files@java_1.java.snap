@@ -1,0 +1,137 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "java_1.java",
+      "new_path": "java_2.java",
+      "status": "modified",
+      "language": "Java",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "c461af86ac",
+          "old": {
+            "start": 8,
+            "count": 1
+          },
+          "new": {
+            "start": 8,
+            "count": 1
+          },
+          "old_lines": [
+            "   * @returns {@code Other}"
+          ],
+          "new_lines": [
+            "   * @returns {@code int}"
+          ]
+        },
+        {
+          "id": "4cf1b7c7a5",
+          "old": {
+            "start": 10,
+            "count": 1
+          },
+          "new": {
+            "start": 10,
+            "count": 1
+          },
+          "old_lines": [
+            "  public static Other blah() {"
+          ],
+          "new_lines": [
+            "  protected static int blah() {"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                7,
+                7
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                9,
+                9
+              ],
+              [
+                10,
+                10
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 8,
+            "start_col": 21,
+            "end_col": 26,
+            "kind": "comment"
+          },
+          {
+            "line": 10,
+            "start_col": 2,
+            "end_col": 8,
+            "kind": "keyword"
+          },
+          {
+            "line": 10,
+            "start_col": 16,
+            "end_col": 21,
+            "kind": "type"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 8,
+            "start_col": 21,
+            "end_col": 24,
+            "kind": "comment"
+          },
+          {
+            "line": 10,
+            "start_col": 2,
+            "end_col": 11,
+            "kind": "keyword"
+          },
+          {
+            "line": 10,
+            "start_col": 19,
+            "end_col": 22,
+            "kind": "type"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "nix_1.nix",
+      "new_path": "nix_2.nix",
+      "status": "modified",
+      "language": "Nix",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "3b5b7502d4",
+          "old": {
+            "start": 5,
+            "count": 1
+          },
+          "new": {
+            "start": 5,
+            "count": 1
+          },
+          "old_lines": [
+            "  version = \"0.12.0\";"
+          ],
+          "new_lines": [
+            "  version = \"0.24.0\";"
+          ]
+        },
+        {
+          "id": "b1a0e6ba77",
+          "old": {
+            "start": 11,
+            "count": 1
+          },
+          "new": {
+            "start": 11,
+            "count": 1
+          },
+          "old_lines": [
+            "    sha256 = \"sha256-A6Z3g6fbYBynyN4OhRrZNO0ZghvT3XnIahdUQ8SE8tU=\";"
+          ],
+          "new_lines": [
+            "    sha256 = \"sha256-Yp0WwzGo8nuRZuiHdUPxPM1SYBeeVA3SMDfHnQmqUqY=\";"
+          ]
+        },
+        {
+          "id": "3beb8dafb0",
+          "old": {
+            "start": 14,
+            "count": 12
+          },
+          "new": {
+            "start": 14,
+            "count": 1
+          },
+          "old_lines": [
+            "  cargoSha256 = \"sha256-6/JwrPymtpj/CXqx3Pe43v+MJTNONArU2WEo/zgJhT4=\";",
+            "",
+            "  postPatch = ''",
+            "    pushd vendor",
+            "    for grammar in */; do",
+            "      if [ -d \"${tree-sitter.grammars}/$grammar\" ]; then",
+            "        rm -r \"$grammar\"",
+            "        ln -s \"${tree-sitter.grammars}/$grammar\"",
+            "      fi",
+            "    done",
+            "    popd",
+            "  '';"
+          ],
+          "new_lines": [
+            "  cargoSha256 = \"sha256-m80PT2UQYhA5KEh7ax/fhh6vuse0DXhbFsh2x4pwkWY=\";"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                5,
+                5
+              ],
+              [
+                11,
+                11
+              ],
+              [
+                14,
+                14
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                17,
+                null
+              ],
+              [
+                18,
+                null
+              ],
+              [
+                19,
+                null
+              ],
+              [
+                20,
+                null
+              ],
+              [
+                21,
+                null
+              ],
+              [
+                22,
+                null
+              ],
+              [
+                23,
+                null
+              ],
+              [
+                24,
+                null
+              ],
+              [
+                25,
+                null
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 5,
+            "start_col": 15,
+            "end_col": 17,
+            "kind": "string"
+          },
+          {
+            "line": 11,
+            "start_col": 13,
+            "end_col": 66,
+            "kind": "string"
+          },
+          {
+            "line": 14,
+            "start_col": 16,
+            "end_col": 69,
+            "kind": "string"
+          },
+          {
+            "line": 16,
+            "start_col": 2,
+            "end_col": 11,
+            "kind": "normal"
+          },
+          {
+            "line": 16,
+            "start_col": 12,
+            "end_col": 13,
+            "kind": "normal"
+          },
+          {
+            "line": 16,
+            "start_col": 14,
+            "end_col": 16,
+            "kind": "string"
+          },
+          {
+            "line": 17,
+            "start_col": 0,
+            "end_col": 16,
+            "kind": "string"
+          },
+          {
+            "line": 18,
+            "start_col": 0,
+            "end_col": 25,
+            "kind": "string"
+          },
+          {
+            "line": 19,
+            "start_col": 0,
+            "end_col": 56,
+            "kind": "string"
+          },
+          {
+            "line": 20,
+            "start_col": 0,
+            "end_col": 24,
+            "kind": "string"
+          },
+          {
+            "line": 21,
+            "start_col": 0,
+            "end_col": 48,
+            "kind": "string"
+          },
+          {
+            "line": 22,
+            "start_col": 0,
+            "end_col": 8,
+            "kind": "string"
+          },
+          {
+            "line": 23,
+            "start_col": 0,
+            "end_col": 8,
+            "kind": "string"
+          },
+          {
+            "line": 24,
+            "start_col": 0,
+            "end_col": 8,
+            "kind": "string"
+          },
+          {
+            "line": 25,
+            "start_col": 0,
+            "end_col": 4,
+            "kind": "string"
+          },
+          {
+            "line": 25,
+            "start_col": 4,
+            "end_col": 5,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 5,
+            "start_col": 15,
+            "end_col": 17,
+            "kind": "string"
+          },
+          {
+            "line": 11,
+            "start_col": 13,
+            "end_col": 66,
+            "kind": "string"
+          },
+          {
+            "line": 14,
+            "start_col": 16,
+            "end_col": 69,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

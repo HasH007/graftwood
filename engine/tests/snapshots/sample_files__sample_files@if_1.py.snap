@@ -1,0 +1,68 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "if_1.py",
+      "new_path": "if_2.py",
+      "status": "modified",
+      "language": "Python",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "9db8f76961",
+          "old": {
+            "start": 3,
+            "count": 1
+          },
+          "new": {
+            "start": 3,
+            "count": 1
+          },
+          "old_lines": [
+            "    bar"
+          ],
+          "new_lines": [
+            "bar"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                3,
+                null
+              ],
+              [
+                null,
+                3
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 3,
+            "start_col": 4,
+            "end_col": 7,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 3,
+            "start_col": 0,
+            "end_col": 3,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

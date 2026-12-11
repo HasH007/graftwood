@@ -1,0 +1,64 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "all_changed_1.js",
+      "new_path": "all_changed_2.js",
+      "status": "modified",
+      "language": "JavaScript",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "3595bc26a4",
+          "old": {
+            "start": 1,
+            "count": 1
+          },
+          "new": {
+            "start": 1,
+            "count": 1
+          },
+          "old_lines": [
+            "a"
+          ],
+          "new_lines": [
+            "b"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 1,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 1,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

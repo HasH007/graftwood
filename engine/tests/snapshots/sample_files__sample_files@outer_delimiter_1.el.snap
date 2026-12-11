@@ -1,0 +1,75 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "outer_delimiter_1.el",
+      "new_path": "outer_delimiter_2.el",
+      "status": "modified",
+      "language": "Emacs Lisp",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "c0ccd46bd6",
+          "old": {
+            "start": 1,
+            "count": 1
+          },
+          "new": {
+            "start": 1,
+            "count": 3
+          },
+          "old_lines": [
+            "(read)"
+          ],
+          "new_lines": [
+            "(foo",
+            " (read)",
+            " )"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                1
+              ],
+              [
+                null,
+                3
+              ]
+            ]
+          }
+        ],
+        "old_changes": [],
+        "new_changes": [
+          {
+            "line": 1,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1,
+            "start_col": 1,
+            "end_col": 4,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 1,
+            "end_col": 2,
+            "kind": "delimiter"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "align_footer_1.txt",
+      "new_path": "align_footer_2.txt",
+      "status": "modified",
+      "language": null,
+      "mode": "text",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "d4df5c451f",
+          "old": {
+            "start": 2,
+            "count": 2
+          },
+          "new": {
+            "start": 2,
+            "count": 1
+          },
+          "old_lines": [
+            " foo x",
+            "y"
+          ],
+          "new_lines": [
+            " x"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                null
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 2,
+            "start_col": 1,
+            "end_col": 4,
+            "kind": "normal"
+          },
+          {
+            "line": 2,
+            "start_col": 4,
+            "end_col": 5,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "hyphen_subwords_1.json",
+      "new_path": "hyphen_subwords_2.json",
+      "status": "modified",
+      "language": "JSON",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "c6c539f066",
+          "old": {
+            "start": 2,
+            "count": 1
+          },
+          "new": {
+            "start": 2,
+            "count": 1
+          },
+          "old_lines": [
+            "  \"name\": \"foo-d123-pretty-long\""
+          ],
+          "new_lines": [
+            "  \"name\": \"d123-pretty-long\""
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 2,
+            "start_col": 11,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 2,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "string"
+          }
+        ],
+        "new_changes": []
+      }
+    }
+  ]
+}

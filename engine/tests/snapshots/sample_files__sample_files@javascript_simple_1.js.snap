@@ -1,0 +1,149 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "javascript_simple_1.js",
+      "new_path": "javascript_simple_2.js",
+      "status": "modified",
+      "language": "JavaScript",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "6712d499e2",
+          "old": {
+            "start": 2,
+            "count": 3
+          },
+          "new": {
+            "start": 2,
+            "count": 5
+          },
+          "old_lines": [
+            "foo();",
+            "bar(1);",
+            "baz();"
+          ],
+          "new_lines": [
+            "if (true) {",
+            "  foo();",
+            "  bar(2);",
+            "  baz();",
+            "}"
+          ]
+        },
+        {
+          "id": "5d8afb69d6",
+          "old": {
+            "start": 7,
+            "count": 2
+          },
+          "new": {
+            "start": 9,
+            "count": 2
+          },
+          "old_lines": [
+            "  \"john\", \"harry\", \"dick\", \"eric\",",
+            "  \"jenny\", \"alexandra\","
+          ],
+          "new_lines": [
+            "  \"john\", \"harry\", \"dick\", \"yvonne\",",
+            "  \"eric\", \"jenny\", \"alexandra\","
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                null,
+                6
+              ],
+              [
+                7,
+                9
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 3,
+            "start_col": 4,
+            "end_col": 5,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 0,
+            "end_col": 2,
+            "kind": "keyword"
+          },
+          {
+            "line": 2,
+            "start_col": 3,
+            "end_col": 4,
+            "kind": "delimiter"
+          },
+          {
+            "line": 2,
+            "start_col": 4,
+            "end_col": 8,
+            "kind": "keyword"
+          },
+          {
+            "line": 2,
+            "start_col": 8,
+            "end_col": 9,
+            "kind": "delimiter"
+          },
+          {
+            "line": 2,
+            "start_col": 10,
+            "end_col": 11,
+            "kind": "delimiter"
+          },
+          {
+            "line": 4,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "delimiter"
+          },
+          {
+            "line": 9,
+            "start_col": 27,
+            "end_col": 35,
+            "kind": "string"
+          },
+          {
+            "line": 9,
+            "start_col": 35,
+            "end_col": 36,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

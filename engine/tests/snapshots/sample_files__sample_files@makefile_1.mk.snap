@@ -1,0 +1,134 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "makefile_1.mk",
+      "new_path": "makefile_2.mk",
+      "status": "modified",
+      "language": "Make",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "c8371133fa",
+          "old": {
+            "start": 7,
+            "count": 1
+          },
+          "new": {
+            "start": 7,
+            "count": 1
+          },
+          "old_lines": [
+            "config-list.h:"
+          ],
+          "new_lines": [
+            "config-list.h: Documentation/*config.txt Documentation/config/*.txt"
+          ]
+        },
+        {
+          "id": "263fabea78",
+          "old": {
+            "start": 13,
+            "count": 1
+          },
+          "new": {
+            "start": 13,
+            "count": 1
+          },
+          "old_lines": [
+            "command-list.h: $(wildcard Documentation/git*.txt) Documentation/*config.txt Documentation/config/*.txt"
+          ],
+          "new_lines": [
+            "command-list.h: $(wildcard Documentation/git*.txt)"
+          ]
+        },
+        {
+          "id": "60664a87d4",
+          "old": {
+            "start": 249,
+            "count": 1
+          },
+          "new": {
+            "start": 249,
+            "count": 1
+          },
+          "old_lines": [
+            "\t$(QUIET_CC)$(CC) -o $*.o -Wall -c $(dep_args) $(compdb_args) $(ALL_CFLAGS) $(EXTRA_CPPFLAGS) $<"
+          ],
+          "new_lines": [
+            "\t$(QUIET_CC)$(CC) -o $*.o -c $(dep_args) $(compdb_args) $(ALL_CFLAGS) $(EXTRA_CPPFLAGS) $<"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                7,
+                7
+              ],
+              [
+                13,
+                13
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                249,
+                249
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 13,
+            "start_col": 51,
+            "end_col": 76,
+            "kind": "string"
+          },
+          {
+            "line": 13,
+            "start_col": 77,
+            "end_col": 103,
+            "kind": "string"
+          },
+          {
+            "line": 249,
+            "start_col": 27,
+            "end_col": 31,
+            "kind": "text"
+          },
+          {
+            "line": 249,
+            "start_col": 32,
+            "end_col": 33,
+            "kind": "text"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 7,
+            "start_col": 15,
+            "end_col": 40,
+            "kind": "string"
+          },
+          {
+            "line": 7,
+            "start_col": 41,
+            "end_col": 67,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "tailwind_1.css",
+      "new_path": "tailwind_2.css",
+      "status": "modified",
+      "language": "CSS",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "a927e6ae08",
+          "old": {
+            "start": 5,
+            "count": 1
+          },
+          "new": {
+            "start": 5,
+            "count": 1
+          },
+          "old_lines": [
+            "  @apply rounded-md bg-gray-600;"
+          ],
+          "new_lines": [
+            "  @apply rounded-md bg-hss-dark-gray;"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                5,
+                5
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 5,
+            "start_col": 20,
+            "end_col": 31,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 5,
+            "start_col": 20,
+            "end_col": 36,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

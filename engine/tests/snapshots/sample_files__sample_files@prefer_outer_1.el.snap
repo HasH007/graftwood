@@ -1,0 +1,104 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "prefer_outer_1.el",
+      "new_path": "prefer_outer_2.el",
+      "status": "modified",
+      "language": "Emacs Lisp",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "9aad44c6b2",
+          "old": {
+            "start": 2,
+            "count": 6
+          },
+          "new": {
+            "start": 2,
+            "count": 5
+          },
+          "old_lines": [
+            "  (save-match-data",
+            "    (let* ((initial-buffers (buffer-list))",
+            "           (buf (save-match-data (find-file-noselect path))))",
+            "      (unless (-contains-p initial-buffers buf)",
+            "        (setq opened t))",
+            "      (cons buf opened))))"
+          ],
+          "new_lines": [
+            "  (let* ((initial-buffers (buffer-list))",
+            "         (buf (find-file-noselect path)))",
+            "    (unless (-contains-p initial-buffers buf)",
+            "      (setq opened t))",
+            "    (cons buf opened)))"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                null
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                7,
+                6
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 2,
+            "start_col": 2,
+            "end_col": 3,
+            "kind": "delimiter"
+          },
+          {
+            "line": 2,
+            "start_col": 3,
+            "end_col": 18,
+            "kind": "normal"
+          },
+          {
+            "line": 4,
+            "start_col": 16,
+            "end_col": 17,
+            "kind": "delimiter"
+          },
+          {
+            "line": 4,
+            "start_col": 17,
+            "end_col": 32,
+            "kind": "normal"
+          },
+          {
+            "line": 4,
+            "start_col": 58,
+            "end_col": 59,
+            "kind": "delimiter"
+          },
+          {
+            "line": 7,
+            "start_col": 24,
+            "end_col": 25,
+            "kind": "delimiter"
+          }
+        ],
+        "new_changes": []
+      }
+    }
+  ]
+}

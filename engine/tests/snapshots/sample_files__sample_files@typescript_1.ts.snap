@@ -1,0 +1,73 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "typescript_1.ts",
+      "new_path": "typescript_2.ts",
+      "status": "modified",
+      "language": "TypeScript",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "dd2789b7e9",
+          "old": {
+            "start": 3,
+            "count": 0
+          },
+          "new": {
+            "start": 3,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            "  name: string;"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                3
+              ]
+            ]
+          }
+        ],
+        "old_changes": [],
+        "new_changes": [
+          {
+            "line": 3,
+            "start_col": 2,
+            "end_col": 6,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 8,
+            "end_col": 14,
+            "kind": "type"
+          },
+          {
+            "line": 3,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

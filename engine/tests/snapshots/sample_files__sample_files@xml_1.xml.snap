@@ -1,0 +1,80 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "xml_1.xml",
+      "new_path": "xml_2.xml",
+      "status": "modified",
+      "language": "XML",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "67d30ed639",
+          "old": {
+            "start": 2,
+            "count": 1
+          },
+          "new": {
+            "start": 2,
+            "count": 2
+          },
+          "old_lines": [
+            "<b>foo bar baz</b>"
+          ],
+          "new_lines": [
+            "<b>foo bar baz x</b>",
+            "<stuff/>"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                2
+              ],
+              [
+                null,
+                3
+              ]
+            ]
+          }
+        ],
+        "old_changes": [],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 15,
+            "end_col": 16,
+            "kind": "text"
+          },
+          {
+            "line": 3,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "normal"
+          },
+          {
+            "line": 3,
+            "start_col": 1,
+            "end_col": 6,
+            "kind": "type"
+          },
+          {
+            "line": 3,
+            "start_col": 6,
+            "end_col": 8,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

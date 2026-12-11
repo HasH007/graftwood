@@ -1,0 +1,64 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "tab_1.c",
+      "new_path": "tab_2.c",
+      "status": "modified",
+      "language": "C",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "2d0f8362f8",
+          "old": {
+            "start": 4,
+            "count": 1
+          },
+          "new": {
+            "start": 4,
+            "count": 1
+          },
+          "old_lines": [
+            "\tprintf(\"Hello World\");"
+          ],
+          "new_lines": [
+            "\tprintf(\"Goodbye World\");"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                4,
+                4
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 4,
+            "start_col": 9,
+            "end_col": 14,
+            "kind": "string"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 4,
+            "start_col": 9,
+            "end_col": 16,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

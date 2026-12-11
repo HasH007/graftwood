@@ -1,0 +1,199 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "html_simple_1.html",
+      "new_path": "html_simple_2.html",
+      "status": "modified",
+      "language": "HTML",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "c20a98a446",
+          "old": {
+            "start": 3,
+            "count": 1
+          },
+          "new": {
+            "start": 3,
+            "count": 1
+          },
+          "old_lines": [
+            "  <title>Hi!</title>"
+          ],
+          "new_lines": [
+            "  <title>Hi</title>"
+          ]
+        },
+        {
+          "id": "eeedbb5b19",
+          "old": {
+            "start": 5,
+            "count": 3
+          },
+          "new": {
+            "start": 5,
+            "count": 3
+          },
+          "old_lines": [
+            "<body class=\"foo\">",
+            "  <h1>Foo</h1>",
+            "  <p>Story about foo.</p>"
+          ],
+          "new_lines": [
+            "<body class=\"bar\">",
+            "  <h1 id=\"title\">Bar</h1>",
+            "  <p>Story about <strong>bar</strong>.</p>"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                3,
+                3
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                7,
+                7
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 3,
+            "start_col": 9,
+            "end_col": 12,
+            "kind": "text"
+          },
+          {
+            "line": 5,
+            "start_col": 12,
+            "end_col": 17,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 6,
+            "end_col": 9,
+            "kind": "text"
+          },
+          {
+            "line": 7,
+            "start_col": 5,
+            "end_col": 21,
+            "kind": "text"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 3,
+            "start_col": 9,
+            "end_col": 11,
+            "kind": "text"
+          },
+          {
+            "line": 5,
+            "start_col": 12,
+            "end_col": 17,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 6,
+            "end_col": 8,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 8,
+            "end_col": 9,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 9,
+            "end_col": 16,
+            "kind": "normal"
+          },
+          {
+            "line": 6,
+            "start_col": 17,
+            "end_col": 20,
+            "kind": "text"
+          },
+          {
+            "line": 7,
+            "start_col": 5,
+            "end_col": 16,
+            "kind": "text"
+          },
+          {
+            "line": 7,
+            "start_col": 17,
+            "end_col": 18,
+            "kind": "delimiter"
+          },
+          {
+            "line": 7,
+            "start_col": 18,
+            "end_col": 24,
+            "kind": "type"
+          },
+          {
+            "line": 7,
+            "start_col": 24,
+            "end_col": 25,
+            "kind": "delimiter"
+          },
+          {
+            "line": 7,
+            "start_col": 25,
+            "end_col": 28,
+            "kind": "text"
+          },
+          {
+            "line": 7,
+            "start_col": 28,
+            "end_col": 30,
+            "kind": "normal"
+          },
+          {
+            "line": 7,
+            "start_col": 30,
+            "end_col": 36,
+            "kind": "type"
+          },
+          {
+            "line": 7,
+            "start_col": 36,
+            "end_col": 37,
+            "kind": "normal"
+          },
+          {
+            "line": 7,
+            "start_col": 37,
+            "end_col": 38,
+            "kind": "text"
+          }
+        ]
+      }
+    }
+  ]
+}

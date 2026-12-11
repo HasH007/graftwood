@@ -1,0 +1,88 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "change_outer_1.el",
+      "new_path": "change_outer_2.el",
+      "status": "modified",
+      "language": "Emacs Lisp",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "c8b7a032a7",
+          "old": {
+            "start": 1,
+            "count": 1
+          },
+          "new": {
+            "start": 1,
+            "count": 1
+          },
+          "old_lines": [
+            "(lhs comma rhs)"
+          ],
+          "new_lines": [
+            "[(lhs) comma rhs]"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 1,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "delimiter"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 1,
+            "start_col": 0,
+            "end_col": 1,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1,
+            "start_col": 1,
+            "end_col": 2,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1,
+            "start_col": 5,
+            "end_col": 6,
+            "kind": "delimiter"
+          },
+          {
+            "line": 1,
+            "start_col": 16,
+            "end_col": 17,
+            "kind": "delimiter"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "nullable_1.kt",
+      "new_path": "nullable_2.kt",
+      "status": "modified",
+      "language": "Kotlin",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "d06494ca78",
+          "old": {
+            "start": 2,
+            "count": 1
+          },
+          "new": {
+            "start": 2,
+            "count": 1
+          },
+          "old_lines": [
+            "    val str: String?"
+          ],
+          "new_lines": [
+            "    val str: String"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 2,
+            "start_col": 13,
+            "end_col": 20,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 13,
+            "end_col": 19,
+            "kind": "type"
+          }
+        ]
+      }
+    }
+  ]
+}

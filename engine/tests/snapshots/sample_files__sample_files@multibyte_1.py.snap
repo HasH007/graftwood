@@ -1,0 +1,64 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "multibyte_1.py",
+      "new_path": "multibyte_2.py",
+      "status": "modified",
+      "language": "Python",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "aa66963b36",
+          "old": {
+            "start": 1,
+            "count": 1
+          },
+          "new": {
+            "start": 1,
+            "count": 1
+          },
+          "old_lines": [
+            "\"foo€\".format()"
+          ],
+          "new_lines": [
+            "\"bar€\".format()"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                1,
+                1
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 1,
+            "start_col": 1,
+            "end_col": 4,
+            "kind": "string"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 1,
+            "start_col": 1,
+            "end_col": 4,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

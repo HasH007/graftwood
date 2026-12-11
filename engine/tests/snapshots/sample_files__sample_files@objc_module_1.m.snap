@@ -1,0 +1,787 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "objc_module_1.m",
+      "new_path": "objc_module_2.m",
+      "status": "modified",
+      "language": "Objective-C",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "a611e4a41c",
+          "old": {
+            "start": 14,
+            "count": 0
+          },
+          "new": {
+            "start": 14,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            "#include <sys/types.h>"
+          ]
+        },
+        {
+          "id": "4f7584bcd0",
+          "old": {
+            "start": 19,
+            "count": 1
+          },
+          "new": {
+            "start": 20,
+            "count": 1
+          },
+          "old_lines": [
+            "@property (readonly) NSMapTable<NSFileHandle *, id> *httpMessages;"
+          ],
+          "new_lines": [
+            "@property (readonly) NSMapTable<NSFileHandle *, NSObject *> *httpMessages;"
+          ]
+        },
+        {
+          "id": "8c8958aa0c",
+          "old": {
+            "start": 24,
+            "count": 1
+          },
+          "new": {
+            "start": 25,
+            "count": 1
+          },
+          "old_lines": [
+            "const NSArray *expressions=@[@YES, @6, @(NO), @3.14, @(-9), @-10, @\"Hello\"];"
+          ],
+          "new_lines": [
+            "const NSArray *expressions=@[@NO, @7, @(YES), @3.15, @(9), @-11, @\"Goodbye\"];"
+          ]
+        },
+        {
+          "id": "4c17ad67cb",
+          "old": {
+            "start": 39,
+            "count": 1
+          },
+          "new": {
+            "start": 40,
+            "count": 1
+          },
+          "old_lines": [
+            "// warning: handlers will be called on a background thread"
+          ],
+          "new_lines": [
+            "// warning: handlers will be called on a background thread!!"
+          ]
+        },
+        {
+          "id": "6235b98354",
+          "old": {
+            "start": 45,
+            "count": 1
+          },
+          "new": {
+            "start": 46,
+            "count": 1
+          },
+          "old_lines": [
+            "- (void)newHttpMessageForHandle:(NSFileHandle *)connectionHandle"
+          ],
+          "new_lines": [
+            "- (void)newHttpMessageForHandle:(NSFileHandle *const)connectionHandle"
+          ]
+        },
+        {
+          "id": "027f5ee01c",
+          "old": {
+            "start": 47,
+            "count": 1
+          },
+          "new": {
+            "start": 48,
+            "count": 2
+          },
+          "old_lines": [
+            "    [self.httpMessages setObject:CFBridgingRelease(CFHTTPMessageCreateEmpty(kCFAllocatorDefault, TRUE)) forKey:connectionHandle];"
+          ],
+          "new_lines": [
+            "    [self.httpMessages setObject:CFBridgingRelease(CFHTTPMessageCreateEmpty(kCFAllocatorDefault, TRUE))",
+            "                          forKey:connectionHandle];"
+          ]
+        },
+        {
+          "id": "3de07b7dba",
+          "old": {
+            "start": 55,
+            "count": 1
+          },
+          "new": {
+            "start": 57,
+            "count": 3
+          },
+          "old_lines": [
+            "    self->_socket = CFSocketCreate(kCFAllocatorDefault, PF_INET, SOCK_STREAM, IPPROTO_TCP, 0, NULL, NULL);"
+          ],
+          "new_lines": [
+            "    self->_socket = CFSocketCreate(kCFAllocatorDefault,",
+            "        PF_INET, SOCK_STREAM, IPPROTO_TCP, 0, 6, NULL",
+            "    );"
+          ]
+        },
+        {
+          "id": "04ef481d75",
+          "old": {
+            "start": 83,
+            "count": 3
+          },
+          "new": {
+            "start": 87,
+            "count": 2
+          },
+          "old_lines": [
+            "        self.lastError=@\"Unable to bind socket to address.\";",
+            "        [self stop];",
+            "        return NO;"
+          ],
+          "new_lines": [
+            "        self.lastError=@\"Unable to bind socket.\";",
+            "        [self stop]; return NO;"
+          ]
+        },
+        {
+          "id": "ddd401cc7d",
+          "old": {
+            "start": 105,
+            "count": 1
+          },
+          "new": {
+            "start": 108,
+            "count": 1
+          },
+          "old_lines": [
+            "// Undo everything in start"
+          ],
+          "new_lines": [
+            "// Undo everything that was done in start"
+          ]
+        },
+        {
+          "id": "1be91c946a",
+          "old": {
+            "start": 154,
+            "count": 0
+          },
+          "new": {
+            "start": 157,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            ""
+          ]
+        },
+        {
+          "id": "af7812d93a",
+          "old": {
+            "start": 167,
+            "count": 1
+          },
+          "new": {
+            "start": 171,
+            "count": 2
+          },
+          "old_lines": [
+            "        const DataOutcome outcome=[self processHttpDataForMessage:httpMessage connection:connectionHandle];"
+          ],
+          "new_lines": [
+            "        const DataOutcome outcome=[self processHttpDataForMessage:httpMessage",
+            "                                                       connection:connectionHandle];"
+          ]
+        },
+        {
+          "id": "5c3ed23997",
+          "old": {
+            "start": 205,
+            "count": 2
+          },
+          "new": {
+            "start": 210,
+            "count": 1
+          },
+          "old_lines": [
+            "    if (!data.length ||",
+            "        !httpMessage ||"
+          ],
+          "new_lines": [
+            "    if (!data.length || httpMessage ||"
+          ]
+        },
+        {
+          "id": "2c565171ee",
+          "old": {
+            "start": 233,
+            "count": 1
+          },
+          "new": {
+            "start": 237,
+            "count": 1
+          },
+          "old_lines": [
+            "    NSInteger receivedLength=0;"
+          ],
+          "new_lines": [
+            "    NSInteger receivedLength;"
+          ]
+        },
+        {
+          "id": "9ac9e7bba6",
+          "old": {
+            "start": 269,
+            "count": 1
+          },
+          "new": {
+            "start": 273,
+            "count": 1
+          },
+          "old_lines": [
+            "    log(@\"%@ %@\", method, url.absoluteURL);"
+          ],
+          "new_lines": [
+            "    log(@\"%@ value is %@\", method, url.absoluteURL);"
+          ]
+        },
+        {
+          "id": "f67f66ecb2",
+          "old": {
+            "start": 292,
+            "count": 1
+          },
+          "new": {
+            "start": 296,
+            "count": 1
+          },
+          "old_lines": [
+            "        [self respondWithBody:@\"Not found\\n\" status:@(404) contentType:@\"text/plain\" headers:@{} handle:connectionHandle];"
+          ],
+          "new_lines": [
+            "        // redo"
+          ]
+        },
+        {
+          "id": "4e84ce3743",
+          "old": {
+            "start": 316,
+            "count": 2
+          },
+          "new": {
+            "start": 320,
+            "count": 2
+          },
+          "old_lines": [
+            "    CFHTTPMessageSetHeaderFieldValue(response, CFSTR(\"Content-Type\"), (__bridge CFStringRef)contentType);",
+            "    CFHTTPMessageSetHeaderFieldValue(response, CFSTR(\"Content-Length\"), (__bridge CFStringRef)[NSString stringWithFormat:@\"%@\", @(bodyData.length)]);"
+          ],
+          "new_lines": [
+            "    CFHTTPMessageSetHeaderFieldValue(response, CFSTR(\"content-type\"), (__bridge CFStringRef)contentType);",
+            "    CFHTTPMessageSetHeaderFieldValue(response, CFSTR(\"content-length\"), (__bridge CFStringRef)[NSString stringWithFormat:@\"%@\", @(bodyData.length)]);"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                14
+              ],
+              [
+                19,
+                20
+              ],
+              [
+                24,
+                25
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                39,
+                40
+              ],
+              [
+                45,
+                46
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                55,
+                57
+              ],
+              [
+                null,
+                58
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                83,
+                87
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                105,
+                108
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                206,
+                210
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                233,
+                237
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                269,
+                273
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                292,
+                null
+              ],
+              [
+                null,
+                296
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                316,
+                320
+              ],
+              [
+                317,
+                321
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 19,
+            "start_col": 48,
+            "end_col": 50,
+            "kind": "type"
+          },
+          {
+            "line": 24,
+            "start_col": 30,
+            "end_col": 33,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 36,
+            "end_col": 37,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 41,
+            "end_col": 43,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 47,
+            "end_col": 51,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 55,
+            "end_col": 57,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 61,
+            "end_col": 64,
+            "kind": "normal"
+          },
+          {
+            "line": 24,
+            "start_col": 66,
+            "end_col": 74,
+            "kind": "normal"
+          },
+          {
+            "line": 55,
+            "start_col": 94,
+            "end_col": 98,
+            "kind": "normal"
+          },
+          {
+            "line": 83,
+            "start_col": 23,
+            "end_col": 59,
+            "kind": "normal"
+          },
+          {
+            "line": 206,
+            "start_col": 8,
+            "end_col": 9,
+            "kind": "normal"
+          },
+          {
+            "line": 233,
+            "start_col": 28,
+            "end_col": 29,
+            "kind": "normal"
+          },
+          {
+            "line": 233,
+            "start_col": 29,
+            "end_col": 30,
+            "kind": "normal"
+          },
+          {
+            "line": 269,
+            "start_col": 8,
+            "end_col": 16,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 8,
+            "end_col": 9,
+            "kind": "delimiter"
+          },
+          {
+            "line": 292,
+            "start_col": 9,
+            "end_col": 13,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 14,
+            "end_col": 29,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 29,
+            "end_col": 30,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 30,
+            "end_col": 44,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 45,
+            "end_col": 51,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 51,
+            "end_col": 52,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 52,
+            "end_col": 53,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 53,
+            "end_col": 54,
+            "kind": "delimiter"
+          },
+          {
+            "line": 292,
+            "start_col": 54,
+            "end_col": 57,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 57,
+            "end_col": 58,
+            "kind": "delimiter"
+          },
+          {
+            "line": 292,
+            "start_col": 59,
+            "end_col": 70,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 70,
+            "end_col": 71,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 71,
+            "end_col": 84,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 85,
+            "end_col": 92,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 92,
+            "end_col": 93,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 93,
+            "end_col": 94,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 94,
+            "end_col": 95,
+            "kind": "delimiter"
+          },
+          {
+            "line": 292,
+            "start_col": 95,
+            "end_col": 96,
+            "kind": "delimiter"
+          },
+          {
+            "line": 292,
+            "start_col": 97,
+            "end_col": 103,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 103,
+            "end_col": 104,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 104,
+            "end_col": 120,
+            "kind": "normal"
+          },
+          {
+            "line": 292,
+            "start_col": 120,
+            "end_col": 121,
+            "kind": "delimiter"
+          },
+          {
+            "line": 292,
+            "start_col": 121,
+            "end_col": 122,
+            "kind": "normal"
+          },
+          {
+            "line": 316,
+            "start_col": 53,
+            "end_col": 67,
+            "kind": "normal"
+          },
+          {
+            "line": 317,
+            "start_col": 53,
+            "end_col": 69,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 14,
+            "start_col": 0,
+            "end_col": 8,
+            "kind": "keyword"
+          },
+          {
+            "line": 14,
+            "start_col": 9,
+            "end_col": 22,
+            "kind": "normal"
+          },
+          {
+            "line": 20,
+            "start_col": 48,
+            "end_col": 56,
+            "kind": "normal"
+          },
+          {
+            "line": 20,
+            "start_col": 57,
+            "end_col": 58,
+            "kind": "normal"
+          },
+          {
+            "line": 25,
+            "start_col": 30,
+            "end_col": 32,
+            "kind": "normal"
+          },
+          {
+            "line": 25,
+            "start_col": 35,
+            "end_col": 36,
+            "kind": "normal"
+          },
+          {
+            "line": 25,
+            "start_col": 40,
+            "end_col": 43,
+            "kind": "normal"
+          },
+          {
+            "line": 25,
+            "start_col": 47,
+            "end_col": 51,
+            "kind": "normal"
+          },
+          {
+            "line": 25,
+            "start_col": 55,
+            "end_col": 56,
+            "kind": "normal"
+          },
+          {
+            "line": 25,
+            "start_col": 60,
+            "end_col": 63,
+            "kind": "normal"
+          },
+          {
+            "line": 25,
+            "start_col": 65,
+            "end_col": 75,
+            "kind": "normal"
+          },
+          {
+            "line": 40,
+            "start_col": 58,
+            "end_col": 59,
+            "kind": "comment"
+          },
+          {
+            "line": 40,
+            "start_col": 59,
+            "end_col": 60,
+            "kind": "comment"
+          },
+          {
+            "line": 46,
+            "start_col": 47,
+            "end_col": 52,
+            "kind": "normal"
+          },
+          {
+            "line": 58,
+            "start_col": 46,
+            "end_col": 47,
+            "kind": "normal"
+          },
+          {
+            "line": 87,
+            "start_col": 23,
+            "end_col": 48,
+            "kind": "normal"
+          },
+          {
+            "line": 108,
+            "start_col": 19,
+            "end_col": 23,
+            "kind": "comment"
+          },
+          {
+            "line": 108,
+            "start_col": 24,
+            "end_col": 27,
+            "kind": "comment"
+          },
+          {
+            "line": 108,
+            "start_col": 28,
+            "end_col": 32,
+            "kind": "comment"
+          },
+          {
+            "line": 273,
+            "start_col": 8,
+            "end_col": 25,
+            "kind": "normal"
+          },
+          {
+            "line": 296,
+            "start_col": 8,
+            "end_col": 15,
+            "kind": "comment"
+          },
+          {
+            "line": 320,
+            "start_col": 53,
+            "end_col": 67,
+            "kind": "normal"
+          },
+          {
+            "line": 321,
+            "start_col": 53,
+            "end_col": 69,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

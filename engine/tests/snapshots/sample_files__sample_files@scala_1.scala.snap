@@ -1,0 +1,394 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "scala_1.scala",
+      "new_path": "scala_2.scala",
+      "status": "modified",
+      "language": "Scala",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "86d71551ff",
+          "old": {
+            "start": 4,
+            "count": 1
+          },
+          "new": {
+            "start": 4,
+            "count": 1
+          },
+          "old_lines": [
+            "import foo.Bar"
+          ],
+          "new_lines": [
+            "import foo.Baz"
+          ]
+        },
+        {
+          "id": "fbd40fb825",
+          "old": {
+            "start": 8,
+            "count": 1
+          },
+          "new": {
+            "start": 8,
+            "count": 1
+          },
+          "old_lines": [
+            "  def blah(): Int {"
+          ],
+          "new_lines": [
+            "  private def blah(): Other {"
+          ]
+        },
+        {
+          "id": "0f268cb596",
+          "old": {
+            "start": 10,
+            "count": 1
+          },
+          "new": {
+            "start": 10,
+            "count": 1
+          },
+          "old_lines": [
+            "    throw new Exception(\"before\");"
+          ],
+          "new_lines": [
+            "    throw new Exception(\"after\");"
+          ]
+        },
+        {
+          "id": "ccb49bcf49",
+          "old": {
+            "start": 13,
+            "count": 1
+          },
+          "new": {
+            "start": 13,
+            "count": 2
+          },
+          "old_lines": [
+            "  var result = Option.empty[T]                      "
+          ],
+          "new_lines": [
+            "  var result = Option.empty[T]",
+            "  val fn = pf.lift"
+          ]
+        },
+        {
+          "id": "5fce8f3f9e",
+          "old": {
+            "start": 16,
+            "count": 3
+          },
+          "new": {
+            "start": 17,
+            "count": 2
+          },
+          "old_lines": [
+            "      if (result.isEmpty && pf.isDefinedAt(t)) {",
+            "        result = Some(pf(t))",
+            "      } else if (result.isEmpty) {"
+          ],
+          "new_lines": [
+            "      result = fn(t).orElse(result)",
+            "      if (result.nonEmpty) {"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                4,
+                4
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                null,
+                14
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                17,
+                17
+              ],
+              [
+                18,
+                18
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 4,
+            "start_col": 11,
+            "end_col": 14,
+            "kind": "type"
+          },
+          {
+            "line": 8,
+            "start_col": 14,
+            "end_col": 17,
+            "kind": "type"
+          },
+          {
+            "line": 10,
+            "start_col": 24,
+            "end_col": 32,
+            "kind": "string"
+          },
+          {
+            "line": 16,
+            "start_col": 6,
+            "end_col": 8,
+            "kind": "keyword"
+          },
+          {
+            "line": 16,
+            "start_col": 9,
+            "end_col": 10,
+            "kind": "delimiter"
+          },
+          {
+            "line": 16,
+            "start_col": 10,
+            "end_col": 16,
+            "kind": "normal"
+          },
+          {
+            "line": 16,
+            "start_col": 16,
+            "end_col": 17,
+            "kind": "normal"
+          },
+          {
+            "line": 16,
+            "start_col": 17,
+            "end_col": 24,
+            "kind": "normal"
+          },
+          {
+            "line": 16,
+            "start_col": 25,
+            "end_col": 27,
+            "kind": "keyword"
+          },
+          {
+            "line": 16,
+            "start_col": 28,
+            "end_col": 30,
+            "kind": "normal"
+          },
+          {
+            "line": 16,
+            "start_col": 30,
+            "end_col": 31,
+            "kind": "normal"
+          },
+          {
+            "line": 16,
+            "start_col": 31,
+            "end_col": 42,
+            "kind": "normal"
+          },
+          {
+            "line": 16,
+            "start_col": 42,
+            "end_col": 43,
+            "kind": "delimiter"
+          },
+          {
+            "line": 16,
+            "start_col": 43,
+            "end_col": 44,
+            "kind": "normal"
+          },
+          {
+            "line": 16,
+            "start_col": 44,
+            "end_col": 45,
+            "kind": "delimiter"
+          },
+          {
+            "line": 16,
+            "start_col": 45,
+            "end_col": 46,
+            "kind": "delimiter"
+          },
+          {
+            "line": 16,
+            "start_col": 47,
+            "end_col": 48,
+            "kind": "delimiter"
+          },
+          {
+            "line": 17,
+            "start_col": 17,
+            "end_col": 21,
+            "kind": "type"
+          },
+          {
+            "line": 17,
+            "start_col": 21,
+            "end_col": 22,
+            "kind": "delimiter"
+          },
+          {
+            "line": 17,
+            "start_col": 22,
+            "end_col": 24,
+            "kind": "normal"
+          },
+          {
+            "line": 17,
+            "start_col": 27,
+            "end_col": 28,
+            "kind": "delimiter"
+          },
+          {
+            "line": 18,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "delimiter"
+          },
+          {
+            "line": 18,
+            "start_col": 8,
+            "end_col": 12,
+            "kind": "keyword"
+          },
+          {
+            "line": 18,
+            "start_col": 24,
+            "end_col": 31,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 4,
+            "start_col": 11,
+            "end_col": 14,
+            "kind": "type"
+          },
+          {
+            "line": 8,
+            "start_col": 2,
+            "end_col": 9,
+            "kind": "type"
+          },
+          {
+            "line": 8,
+            "start_col": 22,
+            "end_col": 27,
+            "kind": "type"
+          },
+          {
+            "line": 10,
+            "start_col": 24,
+            "end_col": 31,
+            "kind": "string"
+          },
+          {
+            "line": 14,
+            "start_col": 2,
+            "end_col": 5,
+            "kind": "keyword"
+          },
+          {
+            "line": 14,
+            "start_col": 6,
+            "end_col": 8,
+            "kind": "normal"
+          },
+          {
+            "line": 14,
+            "start_col": 9,
+            "end_col": 10,
+            "kind": "normal"
+          },
+          {
+            "line": 14,
+            "start_col": 11,
+            "end_col": 13,
+            "kind": "normal"
+          },
+          {
+            "line": 14,
+            "start_col": 13,
+            "end_col": 14,
+            "kind": "normal"
+          },
+          {
+            "line": 14,
+            "start_col": 14,
+            "end_col": 18,
+            "kind": "normal"
+          },
+          {
+            "line": 17,
+            "start_col": 15,
+            "end_col": 17,
+            "kind": "normal"
+          },
+          {
+            "line": 17,
+            "start_col": 20,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 17,
+            "start_col": 21,
+            "end_col": 27,
+            "kind": "normal"
+          },
+          {
+            "line": 17,
+            "start_col": 27,
+            "end_col": 28,
+            "kind": "delimiter"
+          },
+          {
+            "line": 17,
+            "start_col": 28,
+            "end_col": 34,
+            "kind": "normal"
+          },
+          {
+            "line": 17,
+            "start_col": 34,
+            "end_col": 35,
+            "kind": "delimiter"
+          },
+          {
+            "line": 18,
+            "start_col": 17,
+            "end_col": 25,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

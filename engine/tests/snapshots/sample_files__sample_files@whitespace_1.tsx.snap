@@ -1,0 +1,148 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "whitespace_1.tsx",
+      "new_path": "whitespace_2.tsx",
+      "status": "modified",
+      "language": "TypeScript TSX",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "35a60da123",
+          "old": {
+            "start": 20,
+            "count": 1
+          },
+          "new": {
+            "start": 20,
+            "count": 7
+          },
+          "old_lines": [
+            "          <FontAwesomeIcon icon={faPlus} /> Adicionar arquivos{\" \"}"
+          ],
+          "new_lines": [
+            "          <FontAwesomeIcon",
+            "            icon={faPlus}",
+            "          />",
+            "          {\" \"}",
+            "          Adicionar arquivos",
+            "          {\" \"}",
+            ""
+          ]
+        },
+        {
+          "id": "a6bec7751e",
+          "old": {
+            "start": 22,
+            "count": 1
+          },
+          "new": {
+            "start": 28,
+            "count": 2
+          },
+          "old_lines": [
+            "      </DropZone>{\" \"}"
+          ],
+          "new_lines": [
+            "      </DropZone>",
+            "      {\" \"}"
+          ]
+        },
+        {
+          "id": "a81e7acc5f",
+          "old": {
+            "start": 24,
+            "count": 21
+          },
+          "new": {
+            "start": 31,
+            "count": 19
+          },
+          "old_lines": [
+            "        <div data-testid=\"attachment-files-names\">",
+            "          <div className=\"ml-1\" style={STYLES.toBeSentLabel}>",
+            "            {\"Arquivos a enviar: \"}",
+            "          </div>",
+            "          {files.map((file) => (",
+            "            <Badge",
+            "              variant=\"secondary\"",
+            "              key={file.name}",
+            "              className=\"mr-1 px-3\"",
+            "              style={STYLES.badge}",
+            "            >",
+            "              <div style={STYLES.badgeText}>{file.name}</div>",
+            "              <FontAwesomeIcon",
+            "                icon={faTimes}",
+            "                className=\"ml-2\"",
+            "                data-testid=\"attachment-files-remove\"",
+            "                onClick={() => onFileRemoved(file)}",
+            "              />",
+            "            </Badge>",
+            "          ))}",
+            "        </div>"
+          ],
+          "new_lines": [
+            "      <div data-testid=\"attachment-files-names\">",
+            "        <div className=\"ml-1\" style={STYLES.toBeSentLabel}>{\"Arquivos a enviar: \"}</div>",
+            "        {files.map((file) => (",
+            "          <Badge",
+            "            variant=\"secondary\"",
+            "            key={file.name}",
+            "            className=\"mr-1 px-3\"",
+            "            style={STYLES.badge}",
+            "          >",
+            "            <div style={STYLES.badgeText}>{file.name}</div>",
+            "            <FontAwesomeIcon",
+            "              icon={faTimes}",
+            "              className=\"ml-2\"",
+            "              data-testid=\"attachment-files-remove\"",
+            "              onClick={() => onFileRemoved(file)}",
+            "            />",
+            "          </Badge>",
+            "        ))}",
+            "      </div>"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                23
+              ]
+            ]
+          }
+        ],
+        "old_changes": [],
+        "new_changes": [
+          {
+            "line": 23,
+            "start_col": 10,
+            "end_col": 11,
+            "kind": "delimiter"
+          },
+          {
+            "line": 23,
+            "start_col": 11,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 23,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "delimiter"
+          }
+        ]
+      }
+    }
+  ]
+}

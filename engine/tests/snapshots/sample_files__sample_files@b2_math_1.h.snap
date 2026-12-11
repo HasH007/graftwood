@@ -1,0 +1,203 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "b2_math_1.h",
+      "new_path": "b2_math_2.h",
+      "status": "modified",
+      "language": "C++",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "ae7d286d3d",
+          "old": {
+            "start": 684,
+            "count": 0
+          },
+          "new": {
+            "start": 684,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            "// https://fgiesen.wordpress.com/2012/08/15/linear-interpolation-past-present-and-future/"
+          ]
+        },
+        {
+          "id": "2886a00189",
+          "old": {
+            "start": 686,
+            "count": 2
+          },
+          "new": {
+            "start": 687,
+            "count": 2
+          },
+          "old_lines": [
+            "\txf->p = c0 + beta * (c - c0);",
+            "\tfloat angle = a0 + beta * (a - a0);"
+          ],
+          "new_lines": [
+            "\txf->p = (1.0f - beta) * c0 + beta * c;",
+            "\tfloat angle = (1.0f - beta) * a0 + beta * a;"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                684
+              ],
+              [
+                686,
+                687
+              ],
+              [
+                687,
+                688
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 686,
+            "start_col": 21,
+            "end_col": 22,
+            "kind": "delimiter"
+          },
+          {
+            "line": 686,
+            "start_col": 24,
+            "end_col": 25,
+            "kind": "keyword"
+          },
+          {
+            "line": 686,
+            "start_col": 26,
+            "end_col": 28,
+            "kind": "normal"
+          },
+          {
+            "line": 686,
+            "start_col": 28,
+            "end_col": 29,
+            "kind": "delimiter"
+          },
+          {
+            "line": 687,
+            "start_col": 27,
+            "end_col": 28,
+            "kind": "delimiter"
+          },
+          {
+            "line": 687,
+            "start_col": 30,
+            "end_col": 31,
+            "kind": "keyword"
+          },
+          {
+            "line": 687,
+            "start_col": 32,
+            "end_col": 34,
+            "kind": "normal"
+          },
+          {
+            "line": 687,
+            "start_col": 34,
+            "end_col": 35,
+            "kind": "delimiter"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 684,
+            "start_col": 0,
+            "end_col": 89,
+            "kind": "comment"
+          },
+          {
+            "line": 687,
+            "start_col": 9,
+            "end_col": 10,
+            "kind": "delimiter"
+          },
+          {
+            "line": 687,
+            "start_col": 10,
+            "end_col": 14,
+            "kind": "normal"
+          },
+          {
+            "line": 687,
+            "start_col": 15,
+            "end_col": 16,
+            "kind": "keyword"
+          },
+          {
+            "line": 687,
+            "start_col": 17,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 687,
+            "start_col": 21,
+            "end_col": 22,
+            "kind": "delimiter"
+          },
+          {
+            "line": 687,
+            "start_col": 23,
+            "end_col": 24,
+            "kind": "keyword"
+          },
+          {
+            "line": 688,
+            "start_col": 15,
+            "end_col": 16,
+            "kind": "delimiter"
+          },
+          {
+            "line": 688,
+            "start_col": 16,
+            "end_col": 20,
+            "kind": "normal"
+          },
+          {
+            "line": 688,
+            "start_col": 21,
+            "end_col": 22,
+            "kind": "keyword"
+          },
+          {
+            "line": 688,
+            "start_col": 23,
+            "end_col": 27,
+            "kind": "normal"
+          },
+          {
+            "line": 688,
+            "start_col": 27,
+            "end_col": 28,
+            "kind": "delimiter"
+          },
+          {
+            "line": 688,
+            "start_col": 29,
+            "end_col": 30,
+            "kind": "keyword"
+          }
+        ]
+      }
+    }
+  ]
+}

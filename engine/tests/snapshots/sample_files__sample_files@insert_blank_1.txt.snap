@@ -1,0 +1,48 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "insert_blank_1.txt",
+      "new_path": "insert_blank_2.txt",
+      "status": "modified",
+      "language": null,
+      "mode": "text",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "189b024228",
+          "old": {
+            "start": 2,
+            "count": 1
+          },
+          "new": {
+            "start": 2,
+            "count": 0
+          },
+          "old_lines": [
+            ""
+          ],
+          "new_lines": []
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                null
+              ]
+            ]
+          }
+        ],
+        "old_changes": [],
+        "new_changes": []
+      }
+    }
+  ]
+}

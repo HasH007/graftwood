@@ -1,0 +1,23 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "identical_1.scala",
+      "new_path": "identical_2.scala",
+      "status": "unchanged",
+      "language": "Scala",
+      "mode": "structural",
+      "syntactic_changes": false,
+      "line_hunks": [],
+      "structural": {
+        "hunks": [],
+        "old_changes": [],
+        "new_changes": []
+      }
+    }
+  ]
+}

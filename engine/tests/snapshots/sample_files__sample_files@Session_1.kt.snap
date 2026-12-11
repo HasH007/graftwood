@@ -1,0 +1,271 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "Session_1.kt",
+      "new_path": "Session_2.kt",
+      "status": "modified",
+      "language": "Kotlin",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "e26b2d1cca",
+          "old": {
+            "start": 99,
+            "count": 1
+          },
+          "new": {
+            "start": 99,
+            "count": 1
+          },
+          "old_lines": [
+            "    val photoUrl: String?,"
+          ],
+          "new_lines": [
+            "    val photoUrl: String,"
+          ]
+        },
+        {
+          "id": "ec8021e089",
+          "old": {
+            "start": 117,
+            "count": 0
+          },
+          "new": {
+            "start": 117,
+            "count": 2
+          },
+          "old_lines": [],
+          "new_lines": [
+            "    val hasPhoto inline get() = photoUrl.isNotEmpty()",
+            ""
+          ]
+        },
+        {
+          "id": "974dbb9219",
+          "old": {
+            "start": 121,
+            "count": 1
+          },
+          "new": {
+            "start": 123,
+            "count": 3
+          },
+          "old_lines": [
+            "    fun hasVideo() = youTubeUrl.isNotEmpty()"
+          ],
+          "new_lines": [
+            "    val hasVideo inline get() = youTubeUrl.isNotEmpty()",
+            "",
+            "    val hasPhotoOrVideo inline get() = hasPhoto || hasVideo"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                99,
+                99
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                null,
+                117
+              ],
+              [
+                121,
+                123
+              ],
+              [
+                null,
+                125
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 99,
+            "start_col": 18,
+            "end_col": 25,
+            "kind": "normal"
+          },
+          {
+            "line": 121,
+            "start_col": 4,
+            "end_col": 7,
+            "kind": "keyword"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 99,
+            "start_col": 18,
+            "end_col": 24,
+            "kind": "type"
+          },
+          {
+            "line": 117,
+            "start_col": 4,
+            "end_col": 7,
+            "kind": "keyword"
+          },
+          {
+            "line": 117,
+            "start_col": 8,
+            "end_col": 16,
+            "kind": "normal"
+          },
+          {
+            "line": 117,
+            "start_col": 17,
+            "end_col": 23,
+            "kind": "keyword"
+          },
+          {
+            "line": 117,
+            "start_col": 24,
+            "end_col": 27,
+            "kind": "normal"
+          },
+          {
+            "line": 117,
+            "start_col": 27,
+            "end_col": 28,
+            "kind": "delimiter"
+          },
+          {
+            "line": 117,
+            "start_col": 28,
+            "end_col": 29,
+            "kind": "delimiter"
+          },
+          {
+            "line": 117,
+            "start_col": 30,
+            "end_col": 31,
+            "kind": "keyword"
+          },
+          {
+            "line": 117,
+            "start_col": 32,
+            "end_col": 40,
+            "kind": "normal"
+          },
+          {
+            "line": 117,
+            "start_col": 40,
+            "end_col": 41,
+            "kind": "normal"
+          },
+          {
+            "line": 117,
+            "start_col": 41,
+            "end_col": 51,
+            "kind": "normal"
+          },
+          {
+            "line": 117,
+            "start_col": 51,
+            "end_col": 52,
+            "kind": "delimiter"
+          },
+          {
+            "line": 117,
+            "start_col": 52,
+            "end_col": 53,
+            "kind": "delimiter"
+          },
+          {
+            "line": 123,
+            "start_col": 4,
+            "end_col": 7,
+            "kind": "keyword"
+          },
+          {
+            "line": 123,
+            "start_col": 17,
+            "end_col": 23,
+            "kind": "keyword"
+          },
+          {
+            "line": 123,
+            "start_col": 24,
+            "end_col": 27,
+            "kind": "normal"
+          },
+          {
+            "line": 125,
+            "start_col": 4,
+            "end_col": 7,
+            "kind": "keyword"
+          },
+          {
+            "line": 125,
+            "start_col": 8,
+            "end_col": 23,
+            "kind": "normal"
+          },
+          {
+            "line": 125,
+            "start_col": 24,
+            "end_col": 30,
+            "kind": "keyword"
+          },
+          {
+            "line": 125,
+            "start_col": 31,
+            "end_col": 34,
+            "kind": "normal"
+          },
+          {
+            "line": 125,
+            "start_col": 34,
+            "end_col": 35,
+            "kind": "delimiter"
+          },
+          {
+            "line": 125,
+            "start_col": 35,
+            "end_col": 36,
+            "kind": "delimiter"
+          },
+          {
+            "line": 125,
+            "start_col": 37,
+            "end_col": 38,
+            "kind": "keyword"
+          },
+          {
+            "line": 125,
+            "start_col": 39,
+            "end_col": 47,
+            "kind": "normal"
+          },
+          {
+            "line": 125,
+            "start_col": 48,
+            "end_col": 50,
+            "kind": "keyword"
+          },
+          {
+            "line": 125,
+            "start_col": 51,
+            "end_col": 59,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "contiguous_1.js",
+      "new_path": "contiguous_2.js",
+      "status": "modified",
+      "language": "JavaScript",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "b9ae5af6fa",
+          "old": {
+            "start": 1,
+            "count": 1
+          },
+          "new": {
+            "start": 1,
+            "count": 2
+          },
+          "old_lines": [
+            ""
+          ],
+          "new_lines": [
+            "// There are multiple possible diffs here, but we want to prefer",
+            "// showing A and B on the same line."
+          ]
+        },
+        {
+          "id": "0140a80feb",
+          "old": {
+            "start": 3,
+            "count": 0
+          },
+          "new": {
+            "start": 4,
+            "count": 1
+          },
+          "old_lines": [],
+          "new_lines": [
+            "  \"A\", \"B\","
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                1
+              ],
+              [
+                null,
+                2
+              ],
+              [
+                null,
+                5
+              ]
+            ]
+          }
+        ],
+        "old_changes": [],
+        "new_changes": [
+          {
+            "line": 1,
+            "start_col": 0,
+            "end_col": 64,
+            "kind": "comment"
+          },
+          {
+            "line": 2,
+            "start_col": 0,
+            "end_col": 36,
+            "kind": "comment"
+          },
+          {
+            "line": 5,
+            "start_col": 2,
+            "end_col": 5,
+            "kind": "string"
+          },
+          {
+            "line": 5,
+            "start_col": 5,
+            "end_col": 6,
+            "kind": "normal"
+          },
+          {
+            "line": 5,
+            "start_col": 7,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 5,
+            "start_col": 10,
+            "end_col": 11,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

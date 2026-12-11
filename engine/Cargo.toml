@@ -1,0 +1,18 @@
+[package]
+name = "graftwood-engine"
+description = "Graftwood's diff engine: structural and line diffs with a versioned JSON schema."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+graftwood-difft.workspace = true
+imara-diff.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+serde_json.workspace = true

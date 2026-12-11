@@ -1,0 +1,172 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "pascal_1.pascal",
+      "new_path": "pascal_2.pascal",
+      "status": "modified",
+      "language": "Pascal",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "e489049fd0",
+          "old": {
+            "start": 16,
+            "count": 2
+          },
+          "new": {
+            "start": 16,
+            "count": 0
+          },
+          "old_lines": [
+            "    if K > N - K then",
+            "      K:= N - K;    // Optimization"
+          ],
+          "new_lines": []
+        },
+        {
+          "id": "fe602ee514",
+          "old": {
+            "start": 21,
+            "count": 1
+          },
+          "new": {
+            "start": 19,
+            "count": 1
+          },
+          "old_lines": [
+            "      Result:= Result * (N - L);"
+          ],
+          "new_lines": [
+            "      Result:= Result * (N - 1);"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                16,
+                null
+              ],
+              [
+                17,
+                null
+              ],
+              [
+                21,
+                19
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 16,
+            "start_col": 4,
+            "end_col": 6,
+            "kind": "keyword"
+          },
+          {
+            "line": 16,
+            "start_col": 7,
+            "end_col": 8,
+            "kind": "normal"
+          },
+          {
+            "line": 16,
+            "start_col": 9,
+            "end_col": 10,
+            "kind": "keyword"
+          },
+          {
+            "line": 16,
+            "start_col": 11,
+            "end_col": 12,
+            "kind": "normal"
+          },
+          {
+            "line": 16,
+            "start_col": 13,
+            "end_col": 14,
+            "kind": "keyword"
+          },
+          {
+            "line": 16,
+            "start_col": 15,
+            "end_col": 16,
+            "kind": "normal"
+          },
+          {
+            "line": 16,
+            "start_col": 17,
+            "end_col": 21,
+            "kind": "keyword"
+          },
+          {
+            "line": 17,
+            "start_col": 6,
+            "end_col": 7,
+            "kind": "normal"
+          },
+          {
+            "line": 17,
+            "start_col": 7,
+            "end_col": 9,
+            "kind": "keyword"
+          },
+          {
+            "line": 17,
+            "start_col": 10,
+            "end_col": 11,
+            "kind": "normal"
+          },
+          {
+            "line": 17,
+            "start_col": 12,
+            "end_col": 13,
+            "kind": "keyword"
+          },
+          {
+            "line": 17,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "normal"
+          },
+          {
+            "line": 17,
+            "start_col": 15,
+            "end_col": 16,
+            "kind": "normal"
+          },
+          {
+            "line": 17,
+            "start_col": 20,
+            "end_col": 35,
+            "kind": "comment"
+          },
+          {
+            "line": 21,
+            "start_col": 29,
+            "end_col": 30,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 19,
+            "start_col": 29,
+            "end_col": 30,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

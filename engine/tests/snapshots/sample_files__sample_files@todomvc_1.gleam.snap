@@ -1,0 +1,175 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "todomvc_1.gleam",
+      "new_path": "todomvc_2.gleam",
+      "status": "modified",
+      "language": "Gleam",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "013b11d9e3",
+          "old": {
+            "start": 19,
+            "count": 2
+          },
+          "new": {
+            "start": 19,
+            "count": 3
+          },
+          "old_lines": [
+            "  string.concat([\"Listening on localhost:\", int.to_string(port), \" ✨\"])",
+            "  |> log.info"
+          ],
+          "new_lines": [
+            "  let log_string =",
+            "    string.concat([\"Listening on localhost:\", int.to_string(port), \" ✨\"])",
+            "  log.info(log_string)"
+          ]
+        },
+        {
+          "id": "f1a8632eee",
+          "old": {
+            "start": 32,
+            "count": 1
+          },
+          "new": {
+            "start": 33,
+            "count": 1
+          },
+          "old_lines": [
+            "        host: \"localhost\","
+          ],
+          "new_lines": [
+            "        host: \"0.0.0.0\","
+          ]
+        },
+        {
+          "id": "f088dbd6d6",
+          "old": {
+            "start": 50,
+            "count": 1
+          },
+          "new": {
+            "start": 51,
+            "count": 1
+          },
+          "old_lines": [
+            "  |> result.unwrap(3000)"
+          ],
+          "new_lines": [
+            "  |> result.unwrap(8080)"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                null,
+                19
+              ],
+              [
+                20,
+                21
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                32,
+                33
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                50,
+                51
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 20,
+            "start_col": 2,
+            "end_col": 4,
+            "kind": "keyword"
+          },
+          {
+            "line": 32,
+            "start_col": 14,
+            "end_col": 25,
+            "kind": "string"
+          },
+          {
+            "line": 50,
+            "start_col": 19,
+            "end_col": 23,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 19,
+            "start_col": 2,
+            "end_col": 5,
+            "kind": "keyword"
+          },
+          {
+            "line": 19,
+            "start_col": 6,
+            "end_col": 16,
+            "kind": "normal"
+          },
+          {
+            "line": 19,
+            "start_col": 17,
+            "end_col": 18,
+            "kind": "normal"
+          },
+          {
+            "line": 21,
+            "start_col": 10,
+            "end_col": 11,
+            "kind": "delimiter"
+          },
+          {
+            "line": 21,
+            "start_col": 11,
+            "end_col": 21,
+            "kind": "normal"
+          },
+          {
+            "line": 21,
+            "start_col": 21,
+            "end_col": 22,
+            "kind": "delimiter"
+          },
+          {
+            "line": 33,
+            "start_col": 14,
+            "end_col": 23,
+            "kind": "string"
+          },
+          {
+            "line": 51,
+            "start_col": 19,
+            "end_col": 23,
+            "kind": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

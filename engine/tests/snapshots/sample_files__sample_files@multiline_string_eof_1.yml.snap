@@ -1,0 +1,75 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "multiline_string_eof_1.yml",
+      "new_path": "multiline_string_eof_2.yml",
+      "status": "modified",
+      "language": "YAML",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "1f595fe1d3",
+          "old": {
+            "start": 2,
+            "count": 1
+          },
+          "new": {
+            "start": 2,
+            "count": 0
+          },
+          "old_lines": [
+            "          set -x"
+          ],
+          "new_lines": []
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                null
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 2,
+            "start_col": 10,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 2,
+            "start_col": 14,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 2,
+            "start_col": 15,
+            "end_col": 16,
+            "kind": "string"
+          }
+        ],
+        "new_changes": []
+      }
+    }
+  ]
+}

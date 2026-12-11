@@ -1,0 +1,2289 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "strings_1.el",
+      "new_path": "strings_2.el",
+      "status": "modified",
+      "language": "Emacs Lisp",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "7336e2a758",
+          "old": {
+            "start": 572,
+            "count": 2
+          },
+          "new": {
+            "start": 572,
+            "count": 2
+          },
+          "old_lines": [
+            "  ;; We don't highlight endforeach etc, as they're syntax errors",
+            "  ;; in full_fidelity_syntax_error.ml"
+          ],
+          "new_lines": [
+            "  ;; We don't highlight endforeach etc, as they're syntax errors.",
+            "  ;; From full_fidelity_lexer.ml."
+          ]
+        },
+        {
+          "id": "9396e8db7c",
+          "old": {
+            "start": 575,
+            "count": 36
+          },
+          "new": {
+            "start": 575,
+            "count": 18
+          },
+          "old_lines": [
+            "   '(\"exit\"",
+            "     \"die\"",
+            "     \"const\"",
+            "     \"return\"",
+            "     \"yield\"",
+            "     \"from\"",
+            "     \"try\"",
+            "     \"catch\"",
+            "     \"finally\"",
+            "     \"using\"",
+            "     \"throw\"",
+            "     \"if\"",
+            "     \"else\"",
+            "     \"while\"",
+            "     \"do\"",
+            "     \"for\"",
+            "     \"foreach\"",
+            "     \"declare\"",
+            "     \"enddeclare\"",
+            "     \"instanceof\"",
+            "     \"as\"",
+            "     \"super\"",
+            "     \"switch\"",
+            "     \"case\"",
+            "     \"default\"",
+            "     \"break\"",
+            "     \"continue\"",
+            "     \"goto\"",
+            "     \"echo\"",
+            "     \"print\"",
+            "     \"class\"",
+            "     \"interface\"",
+            "     \"trait\"",
+            "     \"insteadof\"",
+            "     \"extends\"",
+            "     \"implements\""
+          ],
+          "new_lines": [
+            "   '(;; This is the list of keywords from full_fidelity_lexer.ml, but",
+            "     ;; removing types (boolean etc) and constants (true, false, null).",
+            "     \"__halt_compiler\" \"abstract\" \"and\" \"as\" \"break\"",
+            "     \"case\" \"catch\" \"class\" \"clone\" \"const\" \"continue\" \"declare\" \"default\"",
+            "     \"die\" \"do\" \"echo\" \"else\" \"elseif\" \"empty\" \"enddeclare\" \"endfor\"",
+            "     \"endforeach\" \"endif\" \"endswitch\" \"endwhile\" \"eval\" \"exit\" \"extends\"",
+            "     \"final\" \"finally\" \"for\" \"foreach\" \"function\" \"global\" \"goto\" \"if\"",
+            "     \"implements\" \"include\" \"include_once\" \"instanceof\" \"insteadof\"",
+            "     \"interface\" \"isset\" \"list\" \"namespace\" \"new\" \"or\" \"parent\"",
+            "     \"print\" \"private\" \"protected\" \"public\" \"require\" \"require_once\"",
+            "     \"return\" \"self\" \"static\" \"switch\" \"throw\" \"trait\"",
+            "     \"try\" \"unset\" \"use\" \"var\" \"while\"",
+            "     \"xor\" \"yield\"",
+            "     \"inout\" \"using\"",
+            "",
+            "     ;; Contextual keywords.",
+            "     \"async\"",
+            "     \"await\""
+          ]
+        },
+        {
+          "id": "69685a584f",
+          "old": {
+            "start": 612,
+            "count": 0
+          },
+          "new": {
+            "start": 594,
+            "count": 17
+          },
+          "old_lines": [],
+          "new_lines": [
+            "     \"newtype\"",
+            "     \"record\"",
+            "     \"shape\"",
+            "     \"super\"",
+            "     \"tuple\"",
+            "     \"type\"",
+            "     \"where\"",
+            "",
+            "     ;; These contextual keywords are also used for literals, so highlight them as keywords.",
+            "     \"array\"",
+            "     \"darray\"",
+            "     \"dict\"",
+            "     \"keyset\"",
+            "     \"varray\"",
+            "     \"vec\"",
+            "",
+            "     ;; XHP keywords"
+          ]
+        },
+        {
+          "id": "ff77418b9d",
+          "old": {
+            "start": 616,
+            "count": 24
+          },
+          "new": {
+            "start": 615,
+            "count": 3
+          },
+          "old_lines": [
+            "     \"function\"",
+            "     \"new\"",
+            "     \"clone\"",
+            "     \"var\"",
+            "     \"callable\"",
+            "     \"eval\"",
+            "     \"include\"",
+            "     \"include_once\"",
+            "     \"require\"",
+            "     \"require_once\"",
+            "     \"namespace\"",
+            "     \"use\"",
+            "     \"global\"",
+            "     \"isset\"",
+            "     \"empty\"",
+            "     \"__halt_compiler\"",
+            "     \"__compiler_halt_offset__\"",
+            "     \"static\"",
+            "     \"abstract\"",
+            "     \"final\"",
+            "     \"private\"",
+            "     \"protected\"",
+            "     \"public\"",
+            "     \"unset\""
+          ],
+          "new_lines": [
+            "",
+            "     ;; Highlight a lambda function as a keyword to make it clear,",
+            "     ;; even though users can't shadow this anyway."
+          ]
+        },
+        {
+          "id": "e02f45575e",
+          "old": {
+            "start": 641,
+            "count": 27
+          },
+          "new": {
+            "start": 619,
+            "count": 1
+          },
+          "old_lines": [
+            "     \"list\"",
+            "     \"array\"",
+            "     \"OR\"",
+            "     \"AND\"",
+            "     \"XOR\"",
+            "     \"dict\"",
+            "     \"keyset\"",
+            "     \"shape\"",
+            "     \"type\"",
+            "     \"newtype\"",
+            "     \"where\"",
+            "     \"await\"",
+            "     \"vec\"",
+            "     \"varray\"",
+            "     \"darray\"",
+            "     \"inout\"",
+            "     \"async\"",
+            "     \"tuple\"",
+            "     \"__CLASS__\"",
+            "     \"__TRAIT__\"",
+            "     \"__FUNCTION__\"",
+            "     \"__METHOD__\"",
+            "     \"__LINE__\"",
+            "     \"__FILE__\"",
+            "     \"__DIR__\"",
+            "     \"__NAMESPACE__\"",
+            "     \"__COMPILER_FRONTEND__\""
+          ],
+          "new_lines": [
+            ""
+          ]
+        },
+        {
+          "id": "2d8b49e9cc",
+          "old": {
+            "start": 686,
+            "count": 4
+          },
+          "new": {
+            "start": 638,
+            "count": 2
+          },
+          "old_lines": [
+            "     ;; Built-in types, based on Typehints in naming_special_names.ml.",
+            "     \"void\"",
+            "     \"resource\"",
+            "     \"num\""
+          ],
+          "new_lines": [
+            "     ;; Built-in types, based on Typehints in naming_special_names.ml",
+            "     ;; and as_case_insensitive_keyword in full_fidelity_lexer.ml."
+          ]
+        },
+        {
+          "id": "2cff8196a0",
+          "old": {
+            "start": 691,
+            "count": 1
+          },
+          "new": {
+            "start": 641,
+            "count": 8
+          },
+          "old_lines": [
+            "     \"noreturn\""
+          ],
+          "new_lines": [
+            "     \"bool\"",
+            "     \"boolean\"",
+            "     \"callable\"",
+            "     \"double\"",
+            "     \"dynamic\"",
+            "     \"float\"",
+            "     \"int\"",
+            "     \"integer\""
+          ]
+        },
+        {
+          "id": "1c51f91af1",
+          "old": {
+            "start": 694,
+            "count": 15
+          },
+          "new": {
+            "start": 651,
+            "count": 4
+          },
+          "old_lines": [
+            "     \"this\"",
+            "     \"dynamic\"",
+            "     \"int\"",
+            "     \"bool\"",
+            "     \"float\"",
+            "     \"string\"",
+            "     \"array\"",
+            "     \"darray\"",
+            "     \"varray\"",
+            "     \"varray_or_darray\"",
+            "     \"integer\"",
+            "     \"boolean\"",
+            "     \"double\"",
+            "     \"real\"",
+            "     \"callable\""
+          ],
+          "new_lines": [
+            "     \"noreturn\"",
+            "     \"num\"",
+            "     \"null\"",
+            "     \"nothing\""
+          ]
+        },
+        {
+          "id": "e02d3f72ab",
+          "old": {
+            "start": 710,
+            "count": 1
+          },
+          "new": {
+            "start": 656,
+            "count": 6
+          },
+          "old_lines": [
+            "     \"unset\""
+          ],
+          "new_lines": [
+            "     \"real\"",
+            "     \"resource\"",
+            "     \"string\"",
+            "     \"this\"",
+            "     \"varray_or_darray\"",
+            "     \"void\""
+          ]
+        },
+        {
+          "id": "ca82593fb1",
+          "old": {
+            "start": 1174,
+            "count": 1
+          },
+          "new": {
+            "start": 1125,
+            "count": 15
+          },
+          "old_lines": [
+            "     (regexp-opt '(\"null\" \"true\" \"false\") 'symbols)"
+          ],
+          "new_lines": [
+            "     (regexp-opt",
+            "      '(\"null\"",
+            "        \"true\" \"false\"",
+            "        \"__compiler_halt_offset__\"",
+            "        ;; From naming_special_names.ml.",
+            "        \"__CLASS__\"",
+            "        \"__TRAIT__\"",
+            "        \"__FUNCTION__\"",
+            "        \"__METHOD__\"",
+            "        \"__LINE__\"",
+            "        \"__FILE__\"",
+            "        \"__DIR__\"",
+            "        \"__NAMESPACE__\"",
+            "        \"__COMPILER_FRONTEND__\")",
+            "      'symbols)"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                572,
+                572
+              ],
+              [
+                573,
+                573
+              ],
+              [
+                575,
+                575
+              ],
+              [
+                576,
+                null
+              ],
+              [
+                577,
+                null
+              ],
+              [
+                578,
+                null
+              ],
+              [
+                579,
+                null
+              ],
+              [
+                580,
+                null
+              ],
+              [
+                581,
+                null
+              ],
+              [
+                null,
+                576
+              ],
+              [
+                null,
+                577
+              ],
+              [
+                582,
+                578
+              ],
+              [
+                583,
+                null
+              ],
+              [
+                584,
+                null
+              ],
+              [
+                585,
+                null
+              ],
+              [
+                586,
+                null
+              ],
+              [
+                587,
+                null
+              ],
+              [
+                588,
+                null
+              ],
+              [
+                589,
+                null
+              ],
+              [
+                590,
+                null
+              ],
+              [
+                591,
+                null
+              ],
+              [
+                593,
+                null
+              ],
+              [
+                594,
+                null
+              ],
+              [
+                595,
+                null
+              ],
+              [
+                596,
+                null
+              ],
+              [
+                597,
+                null
+              ],
+              [
+                598,
+                null
+              ],
+              [
+                600,
+                null
+              ],
+              [
+                601,
+                null
+              ],
+              [
+                602,
+                null
+              ],
+              [
+                603,
+                579
+              ],
+              [
+                604,
+                null
+              ],
+              [
+                605,
+                null
+              ],
+              [
+                606,
+                null
+              ],
+              [
+                607,
+                null
+              ],
+              [
+                608,
+                null
+              ],
+              [
+                609,
+                580
+              ],
+              [
+                610,
+                null
+              ],
+              [
+                611,
+                null
+              ],
+              [
+                612,
+                null
+              ],
+              [
+                613,
+                null
+              ],
+              [
+                614,
+                null
+              ],
+              [
+                615,
+                null
+              ],
+              [
+                616,
+                581
+              ],
+              [
+                617,
+                null
+              ],
+              [
+                618,
+                null
+              ],
+              [
+                619,
+                null
+              ],
+              [
+                620,
+                null
+              ],
+              [
+                621,
+                null
+              ],
+              [
+                622,
+                582
+              ],
+              [
+                624,
+                null
+              ],
+              [
+                625,
+                null
+              ],
+              [
+                626,
+                null
+              ],
+              [
+                627,
+                null
+              ],
+              [
+                628,
+                null
+              ],
+              [
+                629,
+                583
+              ],
+              [
+                630,
+                null
+              ],
+              [
+                631,
+                null
+              ],
+              [
+                632,
+                null
+              ],
+              [
+                633,
+                null
+              ],
+              [
+                634,
+                null
+              ],
+              [
+                635,
+                null
+              ],
+              [
+                636,
+                584
+              ],
+              [
+                null,
+                585
+              ],
+              [
+                639,
+                586
+              ],
+              [
+                640,
+                null
+              ],
+              [
+                641,
+                null
+              ],
+              [
+                642,
+                null
+              ],
+              [
+                643,
+                null
+              ],
+              [
+                644,
+                null
+              ],
+              [
+                645,
+                null
+              ],
+              [
+                646,
+                null
+              ],
+              [
+                647,
+                null
+              ],
+              [
+                null,
+                587
+              ],
+              [
+                null,
+                588
+              ],
+              [
+                null,
+                590
+              ],
+              [
+                null,
+                591
+              ],
+              [
+                null,
+                592
+              ],
+              [
+                null,
+                593
+              ],
+              [
+                null,
+                594
+              ],
+              [
+                null,
+                595
+              ],
+              [
+                null,
+                597
+              ],
+              [
+                null,
+                598
+              ],
+              [
+                650,
+                null
+              ],
+              [
+                652,
+                null
+              ],
+              [
+                653,
+                null
+              ],
+              [
+                654,
+                null
+              ],
+              [
+                null,
+                602
+              ],
+              [
+                null,
+                603
+              ],
+              [
+                656,
+                null
+              ],
+              [
+                657,
+                null
+              ],
+              [
+                658,
+                null
+              ],
+              [
+                659,
+                null
+              ],
+              [
+                660,
+                null
+              ],
+              [
+                661,
+                null
+              ],
+              [
+                662,
+                null
+              ],
+              [
+                663,
+                null
+              ],
+              [
+                664,
+                null
+              ],
+              [
+                665,
+                null
+              ],
+              [
+                666,
+                null
+              ],
+              [
+                667,
+                null
+              ],
+              [
+                null,
+                605
+              ],
+              [
+                null,
+                606
+              ],
+              [
+                null,
+                607
+              ],
+              [
+                null,
+                608
+              ],
+              [
+                null,
+                610
+              ],
+              [
+                null,
+                611
+              ],
+              [
+                null,
+                612
+              ],
+              [
+                null,
+                613
+              ],
+              [
+                null,
+                614
+              ],
+              [
+                null,
+                616
+              ],
+              [
+                null,
+                617
+              ],
+              [
+                null,
+                618
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                686,
+                638
+              ],
+              [
+                687,
+                null
+              ],
+              [
+                688,
+                null
+              ],
+              [
+                689,
+                null
+              ],
+              [
+                null,
+                639
+              ],
+              [
+                691,
+                null
+              ],
+              [
+                692,
+                null
+              ],
+              [
+                693,
+                null
+              ],
+              [
+                694,
+                null
+              ],
+              [
+                null,
+                641
+              ],
+              [
+                null,
+                642
+              ],
+              [
+                null,
+                643
+              ],
+              [
+                null,
+                644
+              ],
+              [
+                696,
+                null
+              ],
+              [
+                697,
+                null
+              ],
+              [
+                699,
+                null
+              ],
+              [
+                700,
+                null
+              ],
+              [
+                701,
+                null
+              ],
+              [
+                702,
+                null
+              ],
+              [
+                703,
+                null
+              ],
+              [
+                null,
+                647
+              ],
+              [
+                705,
+                null
+              ],
+              [
+                706,
+                null
+              ],
+              [
+                707,
+                null
+              ],
+              [
+                708,
+                null
+              ],
+              [
+                null,
+                649
+              ],
+              [
+                null,
+                650
+              ],
+              [
+                null,
+                651
+              ],
+              [
+                null,
+                652
+              ],
+              [
+                null,
+                653
+              ],
+              [
+                null,
+                654
+              ],
+              [
+                710,
+                null
+              ],
+              [
+                null,
+                656
+              ],
+              [
+                null,
+                657
+              ],
+              [
+                null,
+                658
+              ],
+              [
+                null,
+                659
+              ],
+              [
+                null,
+                660
+              ],
+              [
+                null,
+                661
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                null,
+                1128
+              ],
+              [
+                null,
+                1129
+              ],
+              [
+                null,
+                1130
+              ],
+              [
+                null,
+                1131
+              ],
+              [
+                null,
+                1132
+              ],
+              [
+                null,
+                1133
+              ],
+              [
+                null,
+                1134
+              ],
+              [
+                null,
+                1135
+              ],
+              [
+                null,
+                1136
+              ],
+              [
+                null,
+                1137
+              ],
+              [
+                1174,
+                1138
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 573,
+            "start_col": 5,
+            "end_col": 7,
+            "kind": "comment"
+          },
+          {
+            "line": 573,
+            "start_col": 8,
+            "end_col": 34,
+            "kind": "comment"
+          },
+          {
+            "line": 575,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 576,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 577,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 578,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 579,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 580,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 581,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 583,
+            "start_col": 5,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 584,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 585,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 586,
+            "start_col": 5,
+            "end_col": 9,
+            "kind": "string"
+          },
+          {
+            "line": 587,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 588,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 589,
+            "start_col": 5,
+            "end_col": 9,
+            "kind": "string"
+          },
+          {
+            "line": 590,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 591,
+            "start_col": 5,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 593,
+            "start_col": 5,
+            "end_col": 17,
+            "kind": "string"
+          },
+          {
+            "line": 594,
+            "start_col": 5,
+            "end_col": 17,
+            "kind": "string"
+          },
+          {
+            "line": 595,
+            "start_col": 5,
+            "end_col": 9,
+            "kind": "string"
+          },
+          {
+            "line": 596,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 597,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 598,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 600,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 601,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 602,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 604,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 605,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 606,
+            "start_col": 5,
+            "end_col": 16,
+            "kind": "string"
+          },
+          {
+            "line": 607,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 608,
+            "start_col": 5,
+            "end_col": 16,
+            "kind": "string"
+          },
+          {
+            "line": 610,
+            "start_col": 5,
+            "end_col": 17,
+            "kind": "string"
+          },
+          {
+            "line": 611,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 612,
+            "start_col": 5,
+            "end_col": 16,
+            "kind": "string"
+          },
+          {
+            "line": 613,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 614,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 615,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 617,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 618,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 619,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 620,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 621,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 624,
+            "start_col": 5,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 625,
+            "start_col": 5,
+            "end_col": 19,
+            "kind": "string"
+          },
+          {
+            "line": 626,
+            "start_col": 5,
+            "end_col": 16,
+            "kind": "string"
+          },
+          {
+            "line": 627,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 628,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 630,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 631,
+            "start_col": 5,
+            "end_col": 22,
+            "kind": "string"
+          },
+          {
+            "line": 632,
+            "start_col": 5,
+            "end_col": 31,
+            "kind": "string"
+          },
+          {
+            "line": 633,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 634,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 635,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 640,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 641,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 642,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 643,
+            "start_col": 5,
+            "end_col": 9,
+            "kind": "string"
+          },
+          {
+            "line": 644,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 645,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 646,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 647,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 650,
+            "start_col": 5,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 652,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 653,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 654,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 656,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 657,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 658,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 659,
+            "start_col": 5,
+            "end_col": 16,
+            "kind": "string"
+          },
+          {
+            "line": 660,
+            "start_col": 5,
+            "end_col": 16,
+            "kind": "string"
+          },
+          {
+            "line": 661,
+            "start_col": 5,
+            "end_col": 19,
+            "kind": "string"
+          },
+          {
+            "line": 662,
+            "start_col": 5,
+            "end_col": 17,
+            "kind": "string"
+          },
+          {
+            "line": 663,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 664,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 665,
+            "start_col": 5,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 666,
+            "start_col": 5,
+            "end_col": 20,
+            "kind": "string"
+          },
+          {
+            "line": 667,
+            "start_col": 5,
+            "end_col": 28,
+            "kind": "string"
+          },
+          {
+            "line": 686,
+            "start_col": 69,
+            "end_col": 70,
+            "kind": "comment"
+          },
+          {
+            "line": 687,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 688,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 689,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 691,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 692,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 693,
+            "start_col": 5,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 694,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 696,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 697,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 699,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 700,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 701,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 702,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 703,
+            "start_col": 5,
+            "end_col": 23,
+            "kind": "string"
+          },
+          {
+            "line": 705,
+            "start_col": 5,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 706,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 707,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 708,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 710,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 572,
+            "start_col": 64,
+            "end_col": 65,
+            "kind": "comment"
+          },
+          {
+            "line": 573,
+            "start_col": 5,
+            "end_col": 9,
+            "kind": "comment"
+          },
+          {
+            "line": 573,
+            "start_col": 10,
+            "end_col": 29,
+            "kind": "comment"
+          },
+          {
+            "line": 573,
+            "start_col": 32,
+            "end_col": 33,
+            "kind": "comment"
+          },
+          {
+            "line": 575,
+            "start_col": 5,
+            "end_col": 69,
+            "kind": "comment"
+          },
+          {
+            "line": 576,
+            "start_col": 5,
+            "end_col": 71,
+            "kind": "comment"
+          },
+          {
+            "line": 577,
+            "start_col": 5,
+            "end_col": 22,
+            "kind": "string"
+          },
+          {
+            "line": 577,
+            "start_col": 23,
+            "end_col": 33,
+            "kind": "string"
+          },
+          {
+            "line": 577,
+            "start_col": 34,
+            "end_col": 39,
+            "kind": "string"
+          },
+          {
+            "line": 577,
+            "start_col": 40,
+            "end_col": 44,
+            "kind": "string"
+          },
+          {
+            "line": 577,
+            "start_col": 45,
+            "end_col": 52,
+            "kind": "string"
+          },
+          {
+            "line": 578,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 578,
+            "start_col": 20,
+            "end_col": 27,
+            "kind": "string"
+          },
+          {
+            "line": 578,
+            "start_col": 28,
+            "end_col": 35,
+            "kind": "string"
+          },
+          {
+            "line": 578,
+            "start_col": 36,
+            "end_col": 43,
+            "kind": "string"
+          },
+          {
+            "line": 578,
+            "start_col": 44,
+            "end_col": 54,
+            "kind": "string"
+          },
+          {
+            "line": 579,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 579,
+            "start_col": 11,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 579,
+            "start_col": 23,
+            "end_col": 29,
+            "kind": "string"
+          },
+          {
+            "line": 579,
+            "start_col": 30,
+            "end_col": 38,
+            "kind": "string"
+          },
+          {
+            "line": 579,
+            "start_col": 39,
+            "end_col": 46,
+            "kind": "string"
+          },
+          {
+            "line": 579,
+            "start_col": 47,
+            "end_col": 59,
+            "kind": "string"
+          },
+          {
+            "line": 579,
+            "start_col": 60,
+            "end_col": 68,
+            "kind": "string"
+          },
+          {
+            "line": 580,
+            "start_col": 5,
+            "end_col": 17,
+            "kind": "string"
+          },
+          {
+            "line": 580,
+            "start_col": 18,
+            "end_col": 25,
+            "kind": "string"
+          },
+          {
+            "line": 580,
+            "start_col": 26,
+            "end_col": 37,
+            "kind": "string"
+          },
+          {
+            "line": 580,
+            "start_col": 38,
+            "end_col": 48,
+            "kind": "string"
+          },
+          {
+            "line": 580,
+            "start_col": 49,
+            "end_col": 55,
+            "kind": "string"
+          },
+          {
+            "line": 580,
+            "start_col": 56,
+            "end_col": 62,
+            "kind": "string"
+          },
+          {
+            "line": 581,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 581,
+            "start_col": 13,
+            "end_col": 22,
+            "kind": "string"
+          },
+          {
+            "line": 581,
+            "start_col": 23,
+            "end_col": 28,
+            "kind": "string"
+          },
+          {
+            "line": 581,
+            "start_col": 29,
+            "end_col": 38,
+            "kind": "string"
+          },
+          {
+            "line": 581,
+            "start_col": 50,
+            "end_col": 58,
+            "kind": "string"
+          },
+          {
+            "line": 581,
+            "start_col": 59,
+            "end_col": 65,
+            "kind": "string"
+          },
+          {
+            "line": 581,
+            "start_col": 66,
+            "end_col": 70,
+            "kind": "string"
+          },
+          {
+            "line": 582,
+            "start_col": 5,
+            "end_col": 17,
+            "kind": "string"
+          },
+          {
+            "line": 582,
+            "start_col": 43,
+            "end_col": 55,
+            "kind": "string"
+          },
+          {
+            "line": 582,
+            "start_col": 56,
+            "end_col": 67,
+            "kind": "string"
+          },
+          {
+            "line": 583,
+            "start_col": 5,
+            "end_col": 16,
+            "kind": "string"
+          },
+          {
+            "line": 583,
+            "start_col": 25,
+            "end_col": 31,
+            "kind": "string"
+          },
+          {
+            "line": 583,
+            "start_col": 32,
+            "end_col": 43,
+            "kind": "string"
+          },
+          {
+            "line": 583,
+            "start_col": 44,
+            "end_col": 49,
+            "kind": "string"
+          },
+          {
+            "line": 583,
+            "start_col": 50,
+            "end_col": 54,
+            "kind": "string"
+          },
+          {
+            "line": 583,
+            "start_col": 55,
+            "end_col": 63,
+            "kind": "string"
+          },
+          {
+            "line": 584,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 584,
+            "start_col": 44,
+            "end_col": 53,
+            "kind": "string"
+          },
+          {
+            "line": 584,
+            "start_col": 54,
+            "end_col": 68,
+            "kind": "string"
+          },
+          {
+            "line": 585,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 585,
+            "start_col": 14,
+            "end_col": 20,
+            "kind": "string"
+          },
+          {
+            "line": 585,
+            "start_col": 21,
+            "end_col": 29,
+            "kind": "string"
+          },
+          {
+            "line": 585,
+            "start_col": 30,
+            "end_col": 38,
+            "kind": "string"
+          },
+          {
+            "line": 585,
+            "start_col": 39,
+            "end_col": 46,
+            "kind": "string"
+          },
+          {
+            "line": 585,
+            "start_col": 47,
+            "end_col": 54,
+            "kind": "string"
+          },
+          {
+            "line": 586,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 586,
+            "start_col": 19,
+            "end_col": 24,
+            "kind": "string"
+          },
+          {
+            "line": 586,
+            "start_col": 25,
+            "end_col": 30,
+            "kind": "string"
+          },
+          {
+            "line": 586,
+            "start_col": 31,
+            "end_col": 38,
+            "kind": "string"
+          },
+          {
+            "line": 587,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 587,
+            "start_col": 11,
+            "end_col": 18,
+            "kind": "string"
+          },
+          {
+            "line": 588,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 588,
+            "start_col": 13,
+            "end_col": 20,
+            "kind": "string"
+          },
+          {
+            "line": 590,
+            "start_col": 5,
+            "end_col": 28,
+            "kind": "comment"
+          },
+          {
+            "line": 591,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 592,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 593,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 594,
+            "start_col": 5,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 595,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 597,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 598,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 602,
+            "start_col": 5,
+            "end_col": 92,
+            "kind": "comment"
+          },
+          {
+            "line": 603,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 605,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 606,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 607,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 608,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 610,
+            "start_col": 5,
+            "end_col": 20,
+            "kind": "comment"
+          },
+          {
+            "line": 611,
+            "start_col": 5,
+            "end_col": 16,
+            "kind": "string"
+          },
+          {
+            "line": 612,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 613,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 614,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 616,
+            "start_col": 5,
+            "end_col": 66,
+            "kind": "comment"
+          },
+          {
+            "line": 617,
+            "start_col": 5,
+            "end_col": 51,
+            "kind": "comment"
+          },
+          {
+            "line": 618,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 639,
+            "start_col": 5,
+            "end_col": 66,
+            "kind": "comment"
+          },
+          {
+            "line": 641,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 642,
+            "start_col": 5,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 643,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 644,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 647,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 649,
+            "start_col": 5,
+            "end_col": 12,
+            "kind": "string"
+          },
+          {
+            "line": 650,
+            "start_col": 5,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 651,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 652,
+            "start_col": 5,
+            "end_col": 10,
+            "kind": "string"
+          },
+          {
+            "line": 653,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 654,
+            "start_col": 5,
+            "end_col": 14,
+            "kind": "string"
+          },
+          {
+            "line": 656,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 657,
+            "start_col": 5,
+            "end_col": 15,
+            "kind": "string"
+          },
+          {
+            "line": 658,
+            "start_col": 5,
+            "end_col": 13,
+            "kind": "string"
+          },
+          {
+            "line": 659,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 660,
+            "start_col": 5,
+            "end_col": 23,
+            "kind": "string"
+          },
+          {
+            "line": 661,
+            "start_col": 5,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 1128,
+            "start_col": 8,
+            "end_col": 34,
+            "kind": "string"
+          },
+          {
+            "line": 1129,
+            "start_col": 8,
+            "end_col": 40,
+            "kind": "comment"
+          },
+          {
+            "line": 1130,
+            "start_col": 8,
+            "end_col": 19,
+            "kind": "string"
+          },
+          {
+            "line": 1131,
+            "start_col": 8,
+            "end_col": 19,
+            "kind": "string"
+          },
+          {
+            "line": 1132,
+            "start_col": 8,
+            "end_col": 22,
+            "kind": "string"
+          },
+          {
+            "line": 1133,
+            "start_col": 8,
+            "end_col": 20,
+            "kind": "string"
+          },
+          {
+            "line": 1134,
+            "start_col": 8,
+            "end_col": 18,
+            "kind": "string"
+          },
+          {
+            "line": 1135,
+            "start_col": 8,
+            "end_col": 18,
+            "kind": "string"
+          },
+          {
+            "line": 1136,
+            "start_col": 8,
+            "end_col": 17,
+            "kind": "string"
+          },
+          {
+            "line": 1137,
+            "start_col": 8,
+            "end_col": 23,
+            "kind": "string"
+          },
+          {
+            "line": 1138,
+            "start_col": 8,
+            "end_col": 31,
+            "kind": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

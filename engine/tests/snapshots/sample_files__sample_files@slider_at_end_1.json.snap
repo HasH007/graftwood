@@ -1,0 +1,92 @@
+---
+source: engine/tests/sample_files.rs
+expression: "Report::new(vec![comparison])"
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "slider_at_end_1.json",
+      "new_path": "slider_at_end_2.json",
+      "status": "modified",
+      "language": "JSON",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "710c019b68",
+          "old": {
+            "start": 3,
+            "count": 1
+          },
+          "new": {
+            "start": 3,
+            "count": 0
+          },
+          "old_lines": [
+            "  \"novel-1\","
+          ],
+          "new_lines": []
+        },
+        {
+          "id": "5c95c8065f",
+          "old": {
+            "start": 5,
+            "count": 1
+          },
+          "new": {
+            "start": 4,
+            "count": 0
+          },
+          "old_lines": [
+            "  \"novel-2\","
+          ],
+          "new_lines": []
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                3,
+                null
+              ],
+              [
+                5,
+                null
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 3,
+            "start_col": 2,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 3,
+            "start_col": 11,
+            "end_col": 12,
+            "kind": "normal"
+          },
+          {
+            "line": 5,
+            "start_col": 2,
+            "end_col": 11,
+            "kind": "string"
+          },
+          {
+            "line": 5,
+            "start_col": 11,
+            "end_col": 12,
+            "kind": "normal"
+          }
+        ],
+        "new_changes": []
+      }
+    }
+  ]
+}
