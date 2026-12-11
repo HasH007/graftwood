@@ -1,0 +1,9 @@
+---
+source: cli/tests/cli.rs
+expression: stdout(&output)
+---
+--- a.rs
++++ b.rs
+@@ -2,1 +2,1 @@ 92cacac46c
+-    let x = 1;
++    let x = 2;

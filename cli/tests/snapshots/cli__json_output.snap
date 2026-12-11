@@ -1,0 +1,64 @@
+---
+source: cli/tests/cli.rs
+expression: stdout(&output)
+---
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "old_path": "a.rs",
+      "new_path": "b.rs",
+      "status": "modified",
+      "language": "Rust",
+      "mode": "structural",
+      "syntactic_changes": true,
+      "line_hunks": [
+        {
+          "id": "92cacac46c",
+          "old": {
+            "start": 2,
+            "count": 1
+          },
+          "new": {
+            "start": 2,
+            "count": 1
+          },
+          "old_lines": [
+            "    let x = 1;"
+          ],
+          "new_lines": [
+            "    let x = 2;"
+          ]
+        }
+      ],
+      "structural": {
+        "hunks": [
+          {
+            "lines": [
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        ],
+        "old_changes": [
+          {
+            "line": 2,
+            "start_col": 12,
+            "end_col": 13,
+            "kind": "keyword"
+          }
+        ],
+        "new_changes": [
+          {
+            "line": 2,
+            "start_col": 12,
+            "end_col": 13,
+            "kind": "keyword"
+          }
+        ]
+      }
+    }
+  ]
+}
