@@ -12,6 +12,12 @@ publish = false
 graftwood-difft.workspace = true
 imara-diff.workspace = true
 serde.workspace = true
+schemars = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+
+[features]
+# JSON Schema of the `--json` output, through `json_schema()`.
+schema = ["dep:schemars", "dep:serde_json"]
 
 [dev-dependencies]
 insta.workspace = true

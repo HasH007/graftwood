@@ -87,3 +87,30 @@ fn mcp_subcommand_is_wired() {
     assert_eq!(output.status.code(), Some(2));
     assert!(String::from_utf8_lossy(&output.stderr).contains("not implemented"));
 }
+
+/// `schema/report.schema.json` is what `graftwood-diff schema` prints.
+/// After changing a result type, regenerate it with
+/// `UPDATE_SCHEMA=1 cargo test -p graftwood-cli schema_file_is_current`
+/// and review the diff: a removed or renamed field needs a
+/// `SCHEMA_VERSION` bump.
+#[test]
+fn schema_file_is_current() {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../schema/report.schema.json");
+    let output = Command::new(env!("CARGO_BIN_EXE_graftwood-diff"))
+        .arg("schema")
+        .output()
+        .unwrap();
+    assert!(output.status.success());
+    let printed = stdout(&output);
+    if std::env::var_os("UPDATE_SCHEMA").is_some() {
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(&path, &printed).unwrap();
+    }
+    let committed = fs::read_to_string(&path)
+        .unwrap_or_default()
+        .replace("\r\n", "\n");
+    assert!(
+        committed == printed,
+        "schema/report.schema.json is out of date; rerun with UPDATE_SCHEMA=1"
+    );
+}

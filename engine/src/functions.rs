@@ -22,6 +22,7 @@ use serde::Serialize;
 
 /// What a definition is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "snake_case")]
 pub enum DefinitionKind {
     Function,
@@ -72,6 +73,7 @@ impl DefinitionKind {
 /// One way a definition changed. A definition can change in several ways
 /// at once, such as moved and body-changed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "snake_case")]
 pub enum FunctionChangeKind {
     Added,
@@ -90,6 +92,7 @@ pub enum FunctionChangeKind {
 
 /// Lines a definition spans, 1-based and inclusive.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct LineSpan {
     pub start: u32,
     pub end: u32,
@@ -97,6 +100,7 @@ pub struct LineSpan {
 
 /// A definition that changed.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct FunctionChange {
     pub kind: DefinitionKind,
     /// Qualified name, such as `Parser::parse` or `Parser.parse`: in the

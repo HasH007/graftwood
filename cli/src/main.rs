@@ -49,6 +49,8 @@ struct Cli {
 enum Command {
     /// Run the MCP server over stdio, for AI agents.
     Mcp,
+    /// Print the JSON Schema of the `--json` output.
+    Schema,
 }
 
 fn main() -> ExitCode {
@@ -63,9 +65,18 @@ fn main() -> ExitCode {
 }
 
 fn run(cli: Cli) -> anyhow::Result<ExitCode> {
-    if let Some(Command::Mcp) = cli.command {
-        graftwood_mcp::run().map_err(anyhow::Error::msg)?;
-        return Ok(ExitCode::SUCCESS);
+    match cli.command {
+        Some(Command::Mcp) => {
+            graftwood_mcp::run().map_err(anyhow::Error::msg)?;
+            return Ok(ExitCode::SUCCESS);
+        }
+        Some(Command::Schema) => {
+            io::stdout()
+                .lock()
+                .write_all(graftwood_engine::json_schema().as_bytes())?;
+            return Ok(ExitCode::SUCCESS);
+        }
+        None => {}
     }
 
     let (old, new) = cli.old.zip(cli.new).expect("clap requires both paths");

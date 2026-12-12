@@ -9,6 +9,7 @@ use serde::Serialize;
 
 /// What a changed token is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "snake_case")]
 pub enum TokenKind {
     Delimiter,
@@ -41,6 +42,7 @@ impl From<api::TokenKind> for TokenKind {
 /// A changed token. `line` is 1-based; columns are 0-based byte offsets
 /// into the line, `end_col` exclusive.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct TokenChange {
     pub line: u32,
     pub start_col: u32,
@@ -52,12 +54,14 @@ pub struct TokenChange {
 /// is `[old_line, new_line]`, 1-based; `null` means the line has no
 /// counterpart on that side.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct AlignedHunk {
     pub lines: Vec<[Option<u32>; 2]>,
 }
 
 /// difftastic's result for one file.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Default)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Structural {
     pub hunks: Vec<AlignedHunk>,
     /// Tokens only on the old side, in file order.

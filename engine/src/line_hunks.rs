@@ -17,6 +17,7 @@ use serde::Serialize;
 /// (`count` 0) marks where the other side's lines would go: before
 /// line `start`, which is one past the last line at the end of a file.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct LineRange {
     pub start: u32,
     pub count: u32,
@@ -24,6 +25,7 @@ pub struct LineRange {
 
 /// One change in the line diff.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct LineHunk {
     /// Stable within a file: depends only on the lines changed.
     pub id: String,

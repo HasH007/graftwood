@@ -47,6 +47,7 @@ pub struct Input<'a> {
 
 /// How the file changed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "snake_case")]
 pub enum Status {
     Added,
@@ -57,6 +58,7 @@ pub enum Status {
 
 /// How the structural result was computed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "snake_case")]
 pub enum Mode {
     /// Parsed and diffed as syntax trees.
@@ -72,6 +74,7 @@ pub enum Mode {
 
 /// The comparison of one file.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct FileComparison {
     /// Path of the old version; `null` when the file was added.
     pub old_path: Option<String>,
@@ -99,6 +102,7 @@ pub struct FileComparison {
 
 /// The output of one run: a versioned list of file comparisons.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 pub struct Report {
     pub schema_version: u32,
     pub files: Vec<FileComparison>,
@@ -111,6 +115,17 @@ impl Report {
             files,
         }
     }
+}
+
+/// The JSON Schema (draft 7) of a serialized [`Report`], pretty-printed.
+/// Draft 7 because more code generators read it than newer drafts.
+#[cfg(feature = "schema")]
+pub fn json_schema() -> String {
+    let generator = schemars::generate::SchemaSettings::draft07().into_generator();
+    let schema = generator.into_root_schema_for::<Report>();
+    let mut out = serde_json::to_string_pretty(&schema).expect("a schema serializes");
+    out.push('\n');
+    out
 }
 
 /// Paths in results use `/` on every platform, so output is the same

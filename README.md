@@ -49,6 +49,10 @@ The JSON holds, for each file:
 
 `schema_version` changes whenever a field is removed or changes meaning.
 
+The full JSON Schema (draft 7) is in
+[`schema/report.schema.json`](schema/report.schema.json); `graftwood-diff schema`
+prints the same. Generate types for your language from it.
+
 ## License
 
 MIT OR Apache-2.0, at your option. Includes difftastic (MIT); see
