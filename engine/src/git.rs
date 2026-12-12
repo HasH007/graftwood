@@ -25,11 +25,47 @@ pub enum GitChanges {
 /// Compares the changes in the repository that contains `path`.
 ///
 /// Each changed file becomes one [`crate::FileComparison`], with paths
-/// relative to the repository root, sorted. Working-tree files are read
-/// as Git would store them (line-ending and other filters applied), so
-/// an unchanged file never shows as changed. Submodules and conflicted
-/// files are left out.
+/// relative to the repository root, sorted. See [`git_changed_files`]
+/// for which files count as changed.
 pub fn compare_git(path: &Path, changes: &GitChanges, options: &Options) -> io::Result<Report> {
+    let files = git_changed_files(path, changes)?
+        .iter()
+        .map(|file| {
+            let path = Path::new(&file.path);
+            compare(
+                Input {
+                    path,
+                    content: file.old.as_deref(),
+                },
+                Input {
+                    path,
+                    content: file.new.as_deref(),
+                },
+                options,
+            )
+        })
+        .collect();
+    Ok(Report::new(files))
+}
+
+/// A changed file's two versions.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GitFile {
+    /// Relative to the repository root, with `/` separators.
+    pub path: String,
+    /// The content before; `None` where the file didn't exist.
+    pub old: Option<Vec<u8>>,
+    /// The content after; `None` where the file is deleted.
+    pub new: Option<Vec<u8>>,
+}
+
+/// The files that changed in the repository that contains `path`, with
+/// both versions, sorted by path.
+///
+/// Working-tree files are read as Git would store them (line-ending and
+/// other filters applied), so an unchanged file never shows as changed.
+/// Submodules and conflicted files are left out.
+pub fn git_changed_files(path: &Path, changes: &GitChanges) -> io::Result<Vec<GitFile>> {
     let repo = gix::discover(path).map_err(other)?;
     let versions = match changes {
         GitChanges::Unstaged => unstaged(&repo)?,
@@ -52,25 +88,10 @@ pub fn compare_git(path: &Path, changes: &GitChanges, options: &Options) -> io::
             )?
         }
     };
-
-    let files = versions
+    Ok(versions
         .into_iter()
-        .map(|(rel, (old, new))| {
-            let path = Path::new(&rel);
-            compare(
-                Input {
-                    path,
-                    content: old.as_deref(),
-                },
-                Input {
-                    path,
-                    content: new.as_deref(),
-                },
-                options,
-            )
-        })
-        .collect();
-    Ok(Report::new(files))
+        .map(|(path, (old, new))| GitFile { path, old, new })
+        .collect())
 }
 
 /// Where a repository is and what is checked out.

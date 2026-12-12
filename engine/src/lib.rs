@@ -32,7 +32,7 @@ pub use folders::{
     EntryInfo, EntryKind, FolderEntry, FolderOptions, FolderReport, compare_folders,
 };
 pub use functions::{DefinitionKind, FunctionChange, FunctionChangeKind, LineSpan};
-pub use git::{GitChanges, GitRepository, compare_git, git_repository};
+pub use git::{GitChanges, GitFile, GitRepository, compare_git, git_changed_files, git_repository};
 pub use line_hunks::{ApplyError, CopyDirection, LineHunk, LineRange, apply_hunk};
 pub use structural::{AlignedHunk, Structural, TokenChange, TokenKind};
 

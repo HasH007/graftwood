@@ -5,7 +5,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use graftwood_engine::{GitChanges, Options, Status, compare_git, git_repository};
+use graftwood_engine::{
+    GitChanges, GitFile, Options, Status, compare_git, git_changed_files, git_repository,
+};
 
 /// A fresh repository with `core.autocrlf` as given, so the developer's
 /// own Git config can't change the results.
@@ -201,4 +203,31 @@ fn the_repository_root_branch_and_default_base() {
 
     git(&dir, &["switch", "-q", "--detach"]);
     assert_eq!(git_repository(&dir).unwrap().branch, None);
+}
+
+#[test]
+fn changed_files_carry_both_versions() {
+    let dir = repo("versions", "false");
+    write(&dir, "a.txt", "one\n");
+    write(&dir, "gone.txt", "bye\n");
+    commit_all(&dir, "one");
+    write(&dir, "a.txt", "two\n");
+    fs::remove_file(dir.join("gone.txt")).unwrap();
+
+    let files = git_changed_files(&dir, &GitChanges::Unstaged).unwrap();
+    assert_eq!(
+        files,
+        [
+            GitFile {
+                path: "a.txt".into(),
+                old: Some(b"one\n".to_vec()),
+                new: Some(b"two\n".to_vec()),
+            },
+            GitFile {
+                path: "gone.txt".into(),
+                old: Some(b"bye\n".to_vec()),
+                new: None,
+            },
+        ]
+    );
 }
