@@ -24,7 +24,6 @@ A change is done when CI's checks pass locally: fmt, clippy with
 | `engine` (`graftwood-engine`) | All diff logic and the JSON schema. Plain Rust, no UI or I/O framework |
 | `cli` (`graftwood-cli`, binary `graftwood-diff`) | Argument parsing and output only |
 | `mcp` (`graftwood-mcp`) | The MCP server, run by `graftwood-diff mcp`. Not built yet |
-| `app` | Placeholder for the Tauri 2 desktop app. Deferred: leave it empty |
 
 Keep the engine the single home for behaviour: the CLI, the MCP server
 and the app each call it the same way. This keeps an Electron fallback

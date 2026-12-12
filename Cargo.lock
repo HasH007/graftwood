@@ -299,10 +299,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "graftwood-app"
-version = "0.1.0"
-
-[[package]]
 name = "graftwood-cli"
 version = "0.1.0"
 dependencies = [

@@ -1,9 +1,0 @@
-[package]
-name = "graftwood-app"
-description = "Placeholder for Graftwood's desktop app (Tauri 2). Not started."
-version.workspace = true
-edition.workspace = true
-rust-version.workspace = true
-license.workspace = true
-repository.workspace = true
-publish = false
