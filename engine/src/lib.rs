@@ -8,7 +8,8 @@
 //!   changed tokens and aligned hunks, and the per-function change list.
 //!
 //! [`compare_folders`] lists which files differ between two folders, and
-//! [`compare_git`] compares the changes in a Git repository.
+//! [`compare_git`] compares the changes in a Git repository;
+//! [`git_repository`] says where it is and what is checked out.
 //!
 //! Every result serializes to the versioned JSON schema
 //! ([`SCHEMA_VERSION`]) that `graftwood-diff --json` prints. This crate
@@ -31,7 +32,7 @@ pub use folders::{
     EntryInfo, EntryKind, FolderEntry, FolderOptions, FolderReport, compare_folders,
 };
 pub use functions::{DefinitionKind, FunctionChange, FunctionChangeKind, LineSpan};
-pub use git::{GitChanges, compare_git};
+pub use git::{GitChanges, GitRepository, compare_git, git_repository};
 pub use line_hunks::{ApplyError, CopyDirection, LineHunk, LineRange, apply_hunk};
 pub use structural::{AlignedHunk, Structural, TokenChange, TokenKind};
 

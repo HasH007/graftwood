@@ -5,7 +5,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use graftwood_engine::{GitChanges, Options, Status, compare_git};
+use graftwood_engine::{GitChanges, Options, Status, compare_git, git_repository};
 
 /// A fresh repository with `core.autocrlf` as given, so the developer's
 /// own Git config can't change the results.
@@ -180,4 +180,25 @@ fn a_folder_outside_any_repository_is_an_error() {
     let outside = std::env::temp_dir().join("graftwood-not-a-repo");
     fs::create_dir_all(&outside).unwrap();
     assert!(compare_git(&outside, &GitChanges::Unstaged, &Options::default()).is_err());
+}
+
+#[test]
+fn the_repository_root_branch_and_default_base() {
+    let dir = repo("info", "false");
+    write(&dir, "src/a.rs", "fn a() {}\n");
+
+    // No commits yet: the branch exists in name only.
+    let info = git_repository(&dir.join("src")).unwrap();
+    assert_eq!(info.root, std::path::absolute(&dir).unwrap());
+    assert_eq!(info.branch.as_deref(), Some("main"));
+    assert_eq!(info.default_base, None);
+
+    commit_all(&dir, "one");
+    git(&dir, &["switch", "-q", "-c", "feature/x"]);
+    let info = git_repository(&dir).unwrap();
+    assert_eq!(info.branch.as_deref(), Some("feature/x"));
+    assert_eq!(info.default_base.as_deref(), Some("main"));
+
+    git(&dir, &["switch", "-q", "--detach"]);
+    assert_eq!(git_repository(&dir).unwrap().branch, None);
 }

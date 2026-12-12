@@ -73,6 +73,48 @@ pub fn compare_git(path: &Path, changes: &GitChanges, options: &Options) -> io::
     Ok(Report::new(files))
 }
 
+/// Where a repository is and what is checked out.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GitRepository {
+    /// The working tree's root folder.
+    pub root: PathBuf,
+    /// The checked-out branch's short name, such as `main`; `None` when
+    /// `HEAD` is detached.
+    pub branch: Option<String>,
+    /// The branch to compare a feature branch with by default: `main`,
+    /// or else `master`, if one exists locally.
+    pub default_base: Option<String>,
+}
+
+/// Finds the repository that contains `path`.
+pub fn git_repository(path: &Path) -> io::Result<GitRepository> {
+    let repo = gix::discover(path).map_err(other)?;
+    let root = repo
+        .workdir()
+        .ok_or_else(|| other("a bare repository has no working tree"))?;
+    let branch = repo
+        .head_name()
+        .map_err(other)?
+        .map(|name| name.shorten().to_string());
+    let mut default_base = None;
+    for candidate in ["main", "master"] {
+        let full = format!("refs/heads/{candidate}");
+        if repo
+            .try_find_reference(full.as_str())
+            .map_err(other)?
+            .is_some()
+        {
+            default_base = Some(candidate.to_owned());
+            break;
+        }
+    }
+    Ok(GitRepository {
+        root: std::path::absolute(root)?,
+        branch,
+        default_base,
+    })
+}
+
 /// A file's two versions by repository-relative path; `None` where it
 /// doesn't exist.
 type Versions = BTreeMap<String, (Option<Vec<u8>>, Option<Vec<u8>>)>;
