@@ -23,7 +23,7 @@ A change is done when CI's checks pass locally: fmt, clippy with
 | --- | --- |
 | `engine` (`graftwood-engine`) | All diff logic and the JSON schema. Plain Rust, no UI or I/O framework |
 | `cli` (`graftwood-cli`, binary `graftwood-diff`) | Argument parsing and output only |
-| `mcp` (`graftwood-mcp`) | The MCP server, run by `graftwood-diff mcp`. Not built yet |
+| `mcp` (`graftwood-mcp`) | The MCP server, run by `graftwood-diff mcp`: JSON-RPC over stdio, spoken directly (no SDK), and one function per tool in `tools.rs` |
 
 Keep the engine the single home for behaviour: the CLI, the MCP server
 and the app each call it the same way. This keeps an Electron fallback

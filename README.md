@@ -6,7 +6,8 @@ built on [difftastic](https://github.com/Wilfred/difftastic). Both come
 out as versioned JSON for agents and tools.
 
 Early development: the CLI compares two files, two folders, or the
-changes in a Git repository. The MCP server is next.
+changes in a Git repository, and `graftwood-diff mcp` offers the same
+to AI agents.
 
 ## Install
 
@@ -35,6 +36,7 @@ graftwood-diff old/ new/               # which files differ: M, A or D per line
 graftwood-diff old/ new/ --all         # include hidden and .gitignored files
 graftwood-diff git                     # uncommitted changes, untracked files included
 graftwood-diff git --staged            # what `git diff --staged` shows
+graftwood-diff git --head              # staged and unstaged together: `git diff HEAD`
 graftwood-diff git --base main         # this branch since it forked from main
 ```
 
@@ -67,6 +69,27 @@ with its status, size and modified time; files are compared byte for
 byte, not diffed. Its schema is
 [`schema/folder-report.schema.json`](schema/folder-report.schema.json)
 (`graftwood-diff schema --folders`).
+
+## Agents (MCP)
+
+`graftwood-diff mcp` runs an MCP server over stdio. Register it with
+your agent; for Claude Code:
+
+```sh
+claude mcp add graftwood -- graftwood-diff mcp
+```
+
+Its tools are read-only:
+
+- `git_changes`: a repository's changes, file by file. By default
+  everything uncommitted (the working tree against HEAD, untracked
+  files included); also `unstaged`, `staged`, or `branch` with a `base`.
+- `compare_files`: two files.
+- `compare_folders`: which files differ between two folders.
+
+Results are the same JSON as `--json`, minus each file's token-level
+`structural` diff unless `include_structural` is set: agents work from
+the line hunks and the changed definitions.
 
 ## License
 

@@ -81,11 +81,42 @@ fn missing_file_is_an_error() {
 }
 
 #[test]
-fn mcp_subcommand_is_wired() {
-    let dir = fixture("mcp", &[]);
-    let output = run(&dir, &["mcp"]);
-    assert_eq!(output.status.code(), Some(2));
-    assert!(String::from_utf8_lossy(&output.stderr).contains("not implemented"));
+fn mcp_subcommand_serves_until_stdin_closes() {
+    use std::io::Write;
+    use std::process::Stdio;
+
+    let dir = fixture("mcp", &[("a.rs", A), ("b.rs", B)]);
+    let mut child = Command::new(env!("CARGO_BIN_EXE_graftwood-diff"))
+        .arg("mcp")
+        .current_dir(&dir)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut stdin = child.stdin.take().unwrap();
+    writeln!(
+        stdin,
+        r#"{{"jsonrpc":"2.0","id":1,"method":"initialize","params":{{"protocolVersion":"2025-06-18"}}}}"#
+    )
+    .unwrap();
+    // Paths relative to the server's working directory.
+    writeln!(
+        stdin,
+        r#"{{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{{"name":"compare_files","arguments":{{"old":"a.rs","new":"b.rs"}}}}}}"#
+    )
+    .unwrap();
+    drop(stdin);
+    let output = child.wait_with_output().unwrap();
+    assert!(output.status.success());
+    let replies: Vec<serde_json::Value> = stdout(&output)
+        .lines()
+        .map(|l| serde_json::from_str(l).unwrap())
+        .collect();
+    assert_eq!(replies[0]["result"]["protocolVersion"], "2025-06-18");
+    assert_eq!(
+        replies[1]["result"]["structuredContent"]["files"][0]["status"],
+        "modified"
+    );
 }
 
 /// `schema/report.schema.json` is what `graftwood-diff schema` prints.
@@ -236,6 +267,10 @@ fn git_compares_uncommitted_staged_and_branch_changes() {
     };
     assert_eq!(files(&["git", "--json"]), ["note.txt \"added\""]);
     assert_eq!(files(&["git", "--staged", "--json"]), ["new.rs \"added\""]);
+    assert_eq!(
+        files(&["git", "--head", "--json"]),
+        ["new.rs \"added\"", "note.txt \"added\""]
+    );
     assert_eq!(
         files(&["git", "--base", "main", "--json"]),
         ["a.rs \"modified\""]

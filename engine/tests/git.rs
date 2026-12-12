@@ -231,3 +231,33 @@ fn changed_files_carry_both_versions() {
         ]
     );
 }
+
+#[test]
+fn uncommitted_changes_are_the_working_tree_against_head() {
+    let dir = repo("uncommitted", "false");
+    write(&dir, "staged.rs", A);
+    write(&dir, "both.rs", A);
+    write(&dir, "undone.rs", A);
+    write(&dir, "same.rs", A);
+    commit_all(&dir, "first");
+
+    write(&dir, "staged.rs", A2);
+    git(&dir, &["add", "staged.rs"]);
+    // Staged, then changed again: HEAD against the latest version.
+    write(&dir, "both.rs", A2);
+    git(&dir, &["add", "both.rs"]);
+    write(&dir, "both.rs", "fn main() {}\n");
+    // Staged, then put back as committed: no change at all.
+    write(&dir, "undone.rs", A2);
+    git(&dir, &["add", "undone.rs"]);
+    write(&dir, "undone.rs", A);
+    write(&dir, "new.txt", "new\n");
+
+    assert_eq!(
+        changes(&dir, GitChanges::Uncommitted),
+        ["both.rs modified", "new.txt added", "staged.rs modified"]
+    );
+    let files = git_changed_files(&dir, &GitChanges::Uncommitted).unwrap();
+    assert_eq!(files[0].old.as_deref(), Some(A.as_bytes()));
+    assert_eq!(files[0].new.as_deref(), Some(&b"fn main() {}\n"[..]));
+}

@@ -73,8 +73,13 @@ enum Command {
         path: PathBuf,
 
         /// The staged changes instead: the index against HEAD.
-        #[arg(long, conflicts_with = "base")]
+        #[arg(long, conflicts_with_all = ["base", "head"])]
         staged: bool,
+
+        /// All uncommitted changes, staged or not: the working tree
+        /// against HEAD (`git diff HEAD`).
+        #[arg(long, conflicts_with = "base")]
+        head: bool,
 
         /// This branch's changes since it forked from BASE, a branch or
         /// any revision (`git diff BASE...HEAD`).
@@ -124,15 +129,17 @@ fn run(cli: Cli) -> anyhow::Result<ExitCode> {
         Some(Command::Git {
             path,
             staged,
+            head,
             base,
             json,
             exit_code,
             ignore_comments,
         }) => {
-            let changes = match (staged, base) {
-                (_, Some(base)) => GitChanges::Branch { base },
-                (true, None) => GitChanges::Staged,
-                (false, None) => GitChanges::Unstaged,
+            let changes = match (base, staged, head) {
+                (Some(base), _, _) => GitChanges::Branch { base },
+                (None, true, _) => GitChanges::Staged,
+                (None, false, true) => GitChanges::Uncommitted,
+                (None, false, false) => GitChanges::Unstaged,
             };
             let options = Options { ignore_comments };
             let report = compare_git(&path, &changes, &options)?;

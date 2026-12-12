@@ -12,6 +12,10 @@ use crate::{Input, Options, Report, compare};
 /// Which changes to compare.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum GitChanges {
+    /// The working tree against `HEAD`: every change not yet committed,
+    /// staged or not, plus untracked files that aren't ignored. What
+    /// `git diff HEAD` shows, with untracked files.
+    Uncommitted,
     /// The working tree against the index: what `git diff` shows, plus
     /// untracked files that aren't ignored.
     Unstaged,
@@ -68,6 +72,7 @@ pub struct GitFile {
 pub fn git_changed_files(path: &Path, changes: &GitChanges) -> io::Result<Vec<GitFile>> {
     let repo = gix::discover(path).map_err(other)?;
     let versions = match changes {
+        GitChanges::Uncommitted => uncommitted(&repo)?,
         GitChanges::Unstaged => unstaged(&repo)?,
         GitChanges::Staged => {
             let head = head_tree_entries(&repo)?;
@@ -192,6 +197,32 @@ fn changed(repo: &gix::Repository, old: &Entries, new: &Entries) -> io::Result<V
 fn blob(repo: &gix::Repository, id: Option<&gix::ObjectId>) -> io::Result<Option<Vec<u8>>> {
     id.map(|id| Ok(repo.find_blob(*id).map_err(other)?.detach().data))
         .transpose()
+}
+
+/// `HEAD` against the working tree: the paths staged or unstaged
+/// changes touch, with `HEAD`'s version and the working tree's.
+fn uncommitted(repo: &gix::Repository) -> io::Result<Versions> {
+    let head = head_tree_entries(repo)?;
+    let index = repo.index_or_empty().map_err(other)?;
+    let staged = changed(repo, &head, &entries(&index))?;
+    let unstaged = unstaged(repo)?;
+    let paths: BTreeSet<&String> = staged.keys().chain(unstaged.keys()).collect();
+    let mut out = Versions::new();
+    for path in paths {
+        // The working tree's version: from the unstaged changes if it has
+        // any, otherwise it matches the index.
+        let new = match (unstaged.get(path), staged.get(path)) {
+            (Some((_, worktree)), _) => worktree.clone(),
+            (None, Some((_, index))) => index.clone(),
+            (None, None) => unreachable!("path came from one of the two"),
+        };
+        let old = blob(repo, head.get(&BString::from(path.as_str())))?;
+        // Staged, then undone in the working tree: no change.
+        if old != new {
+            out.insert(path.clone(), (old, new));
+        }
+    }
+    Ok(out)
 }
 
 /// Index against working tree. gix's status finds the candidates

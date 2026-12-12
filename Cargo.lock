@@ -1440,6 +1440,12 @@ dependencies = [
 [[package]]
 name = "graftwood-mcp"
 version = "0.1.0"
+dependencies = [
+ "graftwood-engine",
+ "schemars",
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "hash32"
