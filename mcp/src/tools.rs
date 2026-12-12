@@ -25,7 +25,9 @@ const TOOLS: &[Tool] = &[
             every uncommitted change, staged or not, plus untracked files (the working tree \
             against HEAD). Also the unstaged or staged changes alone, or a branch's changes \
             since it forked from a base branch. Reads the repository directly; no git \
-            install is needed.",
+            install is needed. For a large change, call it with hunks: false for an \
+            overview of files and changed definitions, then with paths for the files you \
+            need in full.",
         input_schema: schema::<GitChangesArgs>,
         run: |args| git_changes(parse(args)?),
     },
@@ -132,6 +134,14 @@ struct GitChangesArgs {
     /// `branch`. Usually `main`.
     #[serde(default)]
     base: Option<String>,
+    /// Only these files, or the files under these folders: paths
+    /// relative to the repository root, with `/`.
+    #[serde(default)]
+    paths: Option<Vec<String>>,
+    /// Include each file's line hunks. With false, each file has a
+    /// `hunk_count` instead: an overview of a large change.
+    #[serde(default = "yes")]
+    hunks: bool,
     /// Treat comment-only changes as unchanged in `functions` and
     /// `syntactic_changes`. The line hunks still show them.
     #[serde(default)]
@@ -140,6 +150,10 @@ struct GitChangesArgs {
     /// rarely needed.
     #[serde(default)]
     include_structural: bool,
+}
+
+fn yes() -> bool {
+    true
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
@@ -187,9 +201,38 @@ fn git_changes(args: GitChangesArgs) -> Result<Value, String> {
     let options = Options {
         ignore_comments: args.ignore_comments,
     };
-    let report = graftwood_engine::compare_git(Path::new(&args.path), &changes, &options)
+    let mut report = graftwood_engine::compare_git(Path::new(&args.path), &changes, &options)
         .map_err(|e| format!("{}: {e}", args.path))?;
-    report_json(&report, args.include_structural)
+    if let Some(wanted) = &args.paths {
+        report.files.retain(|file| {
+            let path = file
+                .new_path
+                .as_deref()
+                .or(file.old_path.as_deref())
+                .unwrap_or("");
+            wanted.iter().any(|w| within(path, w))
+        });
+    }
+    let mut value = report_json(&report, args.include_structural)?;
+    if !args.hunks {
+        for file in files_mut(&mut value) {
+            if let Some(hunks) = file.remove("line_hunks") {
+                let count = hunks.as_array().map_or(0, Vec::len);
+                file.insert("hunk_count".into(), count.into());
+            }
+        }
+    }
+    Ok(value)
+}
+
+/// Whether `path` is `wanted`, or inside the folder `wanted`.
+fn within(path: &str, wanted: &str) -> bool {
+    let wanted = wanted.trim_start_matches("./").trim_end_matches('/');
+    wanted.is_empty()
+        || path == wanted
+        || path
+            .strip_prefix(wanted)
+            .is_some_and(|rest| rest.starts_with('/'))
 }
 
 fn compare_files(args: CompareFilesArgs) -> Result<Value, String> {
@@ -223,16 +266,19 @@ fn compare_folders(args: CompareFoldersArgs) -> Result<Value, String> {
 fn report_json(report: &graftwood_engine::Report, structural: bool) -> Result<Value, String> {
     let mut value = serde_json::to_value(report).map_err(|e| e.to_string())?;
     if !structural {
-        for file in value
-            .get_mut("files")
-            .and_then(Value::as_array_mut)
-            .into_iter()
-            .flatten()
-        {
-            if let Some(file) = file.as_object_mut() {
-                file.remove("structural");
-            }
+        for file in files_mut(&mut value) {
+            file.remove("structural");
         }
     }
     Ok(value)
+}
+
+/// Each file object in a report's JSON.
+fn files_mut(report: &mut Value) -> impl Iterator<Item = &mut serde_json::Map<String, Value>> {
+    report
+        .get_mut("files")
+        .and_then(Value::as_array_mut)
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_object_mut)
 }

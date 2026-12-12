@@ -150,6 +150,13 @@ fn a_branch_is_compared_with_where_it_forked() {
         ),
         ["a.rs modified", "feature.txt added"]
     );
+    // An annotated tag works as a base too: it names a tag object, not
+    // a commit.
+    git(&dir, &["tag", "-a", "v1", "-m", "release", "main~1"]);
+    assert_eq!(
+        changes(&dir, GitChanges::Branch { base: "v1".into() }),
+        ["a.rs modified", "feature.txt added"]
+    );
     let err = compare_git(
         &dir,
         &GitChanges::Branch {

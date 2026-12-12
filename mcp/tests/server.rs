@@ -180,3 +180,56 @@ fn compare_folders_lists_only_what_differs_unless_asked() {
     );
     assert_eq!(paths(&all), ["changed.txt", "same.txt"]);
 }
+
+/// Runs `git` to build a fixture; the server itself never does.
+fn git(dir: &std::path::Path, args: &[&str]) {
+    let status = std::process::Command::new("git")
+        .args(["-c", "user.name=Test", "-c", "user.email=test@example.com"])
+        .args(["-c", "commit.gpgsign=false"])
+        .args(args)
+        .current_dir(dir)
+        .status()
+        .unwrap();
+    assert!(status.success(), "git {args:?}");
+}
+
+#[test]
+fn git_changes_can_be_an_overview_or_just_some_paths() {
+    let dir = fixture(
+        "mcp_git",
+        &[
+            ("src/a.rs", "fn a() {}\n"),
+            ("src/ab.rs", "fn ab() {}\n"),
+            ("Cargo.lock", "x\n"),
+        ],
+    );
+    git(&dir, &["init", "-q", "-b", "main"]);
+    git(&dir, &["config", "core.autocrlf", "false"]);
+    git(&dir, &["add", "."]);
+    git(&dir, &["commit", "-q", "-m", "one"]);
+    fs::write(dir.join("src/a.rs"), "fn a() { 1 }\n").unwrap();
+    fs::write(dir.join("src/ab.rs"), "fn ab() { 1 }\n").unwrap();
+    fs::write(dir.join("Cargo.lock"), "y\n").unwrap();
+
+    let paths = |result: &Value| -> Vec<String> {
+        result["structuredContent"]["files"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|f| f["new_path"].as_str().unwrap().to_owned())
+            .collect()
+    };
+    let overview = call("git_changes", json!({ "path": dir, "hunks": false }));
+    assert_eq!(paths(&overview), ["Cargo.lock", "src/a.rs", "src/ab.rs"]);
+    let a = &overview["structuredContent"]["files"][1];
+    assert_eq!(a["hunk_count"], 1);
+    assert!(a.get("line_hunks").is_none());
+    assert_eq!(a["functions"][0]["name"], "a");
+
+    // A folder takes what's under it; a file only itself, not src/ab.rs.
+    let folder = call("git_changes", json!({ "path": dir, "paths": ["src/"] }));
+    assert_eq!(paths(&folder), ["src/a.rs", "src/ab.rs"]);
+    let file = call("git_changes", json!({ "path": dir, "paths": ["src/a.rs"] }));
+    assert_eq!(paths(&file), ["src/a.rs"]);
+    assert!(file["structuredContent"]["files"][0]["line_hunks"].is_array());
+}

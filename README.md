@@ -83,7 +83,9 @@ Its tools are read-only:
 
 - `git_changes`: a repository's changes, file by file. By default
   everything uncommitted (the working tree against HEAD, untracked
-  files included); also `unstaged`, `staged`, or `branch` with a `base`.
+  files included); also `unstaged`, `staged`, or `branch` with a `base`. For a large change,
+  `hunks: false` gives an overview (files and changed definitions) and
+  `paths` fetches only the files named.
 - `compare_files`: two files.
 - `compare_folders`: which files differ between two folders.
 

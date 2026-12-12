@@ -81,10 +81,15 @@ pub fn git_changed_files(path: &Path, changes: &GitChanges) -> io::Result<Vec<Gi
         }
         GitChanges::Branch { base } => {
             let head = repo.head_id().map_err(other)?.detach();
+            // Peeled to a commit: an annotated tag names a tag object.
             let base_id = repo
                 .rev_parse_single(base.as_str())
                 .map_err(|e| io::Error::new(io::ErrorKind::NotFound, format!("{base}: {e}")))?
-                .detach();
+                .object()
+                .map_err(other)?
+                .peel_to_commit()
+                .map_err(|e| other(format!("{base} isn't a commit: {e}")))?
+                .id;
             let fork = repo.merge_base(base_id, head).map_err(other)?.detach();
             changed(
                 &repo,
