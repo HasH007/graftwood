@@ -1,0 +1,132 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FolderReport",
+  "description": "The result of comparing two folders.",
+  "type": "object",
+  "properties": {
+    "entries": {
+      "description": "Every file and folder on either side, sorted by path, each folder\njust before its contents.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/FolderEntry"
+      }
+    },
+    "new_path": {
+      "type": "string"
+    },
+    "old_path": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "old_path",
+    "new_path",
+    "entries"
+  ],
+  "definitions": {
+    "EntryInfo": {
+      "description": "An entry as it is on one side.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/definitions/EntryKind"
+        },
+        "modified": {
+          "description": "Last modified, in seconds since the Unix epoch; `null` when the\nplatform doesn't report it.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int64"
+        },
+        "size": {
+          "description": "Size in bytes; 0 for a folder.",
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "kind",
+        "size"
+      ]
+    },
+    "EntryKind": {
+      "description": "What an entry is on one side.",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "file",
+            "folder"
+          ]
+        },
+        {
+          "description": "A symbolic link, compared by its target rather than followed.",
+          "type": "string",
+          "const": "symlink"
+        }
+      ]
+    },
+    "FolderEntry": {
+      "description": "One file or folder found on either side.",
+      "type": "object",
+      "properties": {
+        "new": {
+          "description": "The entry on the new side; `null` when it is only on the old side.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/EntryInfo"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "old": {
+          "description": "The entry on the old side; `null` when it is only on the new side.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/EntryInfo"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "description": "Path relative to the compared folders, with `/` separators.",
+          "type": "string"
+        },
+        "status": {
+          "description": "`added`: only on the new side; `removed`: only on the old side;\n`modified`: contents differ, or it is a different kind of entry on\neach side. A folder is `modified` when anything inside it is.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/Status"
+            }
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "status"
+      ]
+    },
+    "Status": {
+      "description": "How the file changed.",
+      "type": "string",
+      "enum": [
+        "added",
+        "removed",
+        "modified",
+        "unchanged"
+      ]
+    }
+  }
+}

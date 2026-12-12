@@ -1,11 +1,15 @@
-//! `graftwood-diff`: compare two files structurally and line by line.
+//! `graftwood-diff`: compare two files structurally and line by line,
+//! or list the files that differ between two folders.
 
 use std::io::{self, Write};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
-use graftwood_engine::{FileComparison, LineRange, Mode, Options, Report, Status, compare_files};
+use graftwood_engine::{
+    FileComparison, FolderOptions, FolderReport, LineRange, Mode, Options, Report, Status,
+    compare_files, compare_folders,
+};
 
 /// Exit status when `--exit-code` is given and the files differ.
 const EXIT_CHANGES: u8 = 1;
@@ -16,7 +20,7 @@ const EXIT_ERROR: u8 = 2;
 #[command(
     name = "graftwood-diff",
     version,
-    about = "Compare two files: a line diff plus a structural diff that understands syntax.",
+    about = "Compare two files: a line diff plus a structural diff that understands syntax.\nGiven two folders, list the files that differ.",
     args_conflicts_with_subcommands = true,
     subcommand_negates_reqs = true
 )]
@@ -24,11 +28,11 @@ struct Cli {
     #[command(subcommand)]
     command: Option<Command>,
 
-    /// The old version of the file.
+    /// The old version of the file, or the old folder.
     #[arg(required = true)]
     old: Option<PathBuf>,
 
-    /// The new version of the file.
+    /// The new version of the file, or the new folder.
     #[arg(required = true)]
     new: Option<PathBuf>,
 
@@ -43,6 +47,10 @@ struct Cli {
     /// Treat comment changes as unchanged in the structural result.
     #[arg(long)]
     ignore_comments: bool,
+
+    /// With folders: include hidden files and files a .gitignore excludes.
+    #[arg(long)]
+    all: bool,
 }
 
 #[derive(Subcommand)]
@@ -50,7 +58,11 @@ enum Command {
     /// Run the MCP server over stdio, for AI agents.
     Mcp,
     /// Print the JSON Schema of the `--json` output.
-    Schema,
+    Schema {
+        /// The schema of the output for two folders instead.
+        #[arg(long)]
+        folders: bool,
+    },
 }
 
 fn main() -> ExitCode {
@@ -70,16 +82,26 @@ fn run(cli: Cli) -> anyhow::Result<ExitCode> {
             graftwood_mcp::run().map_err(anyhow::Error::msg)?;
             return Ok(ExitCode::SUCCESS);
         }
-        Some(Command::Schema) => {
-            io::stdout()
-                .lock()
-                .write_all(graftwood_engine::json_schema().as_bytes())?;
+        Some(Command::Schema { folders }) => {
+            let schema = if folders {
+                graftwood_engine::folder_json_schema()
+            } else {
+                graftwood_engine::json_schema()
+            };
+            io::stdout().lock().write_all(schema.as_bytes())?;
             return Ok(ExitCode::SUCCESS);
         }
         None => {}
     }
 
     let (old, new) = cli.old.zip(cli.new).expect("clap requires both paths");
+    match (old.is_dir(), new.is_dir()) {
+        (true, true) => return run_folders(&old, &new, cli.json, cli.exit_code, cli.all),
+        (true, false) | (false, true) => {
+            anyhow::bail!("compare two files or two folders, not one of each")
+        }
+        (false, false) => {}
+    }
     let options = Options {
         ignore_comments: cli.ignore_comments,
     };
@@ -99,6 +121,57 @@ fn run(cli: Cli) -> anyhow::Result<ExitCode> {
     } else {
         ExitCode::SUCCESS
     })
+}
+
+fn run_folders(
+    old: &Path,
+    new: &Path,
+    json: bool,
+    exit_code: bool,
+    all: bool,
+) -> anyhow::Result<ExitCode> {
+    let options = FolderOptions {
+        include_ignored: all,
+    };
+    let report = compare_folders(old, new, &options)?;
+
+    let mut out = io::stdout().lock();
+    if json {
+        serde_json::to_writer_pretty(&mut out, &report)?;
+        writeln!(out)?;
+    } else {
+        print_folders(&mut out, &report)?;
+    }
+
+    let changed = report.entries.iter().any(|e| e.status != Status::Unchanged);
+    Ok(if exit_code && changed {
+        ExitCode::from(EXIT_CHANGES)
+    } else {
+        ExitCode::SUCCESS
+    })
+}
+
+/// One line per file that differs, marked like `git status --short`:
+/// `M` modified, `A` added, `D` deleted. Folders are left out; their
+/// files are listed.
+fn print_folders(out: &mut impl Write, report: &FolderReport) -> io::Result<()> {
+    use graftwood_engine::EntryKind;
+    for entry in &report.entries {
+        let is_folder = |info: &Option<graftwood_engine::EntryInfo>| {
+            info.as_ref().is_some_and(|i| i.kind == EntryKind::Folder)
+        };
+        let mark = match entry.status {
+            Status::Unchanged => continue,
+            Status::Modified if is_folder(&entry.old) && is_folder(&entry.new) => continue,
+            Status::Added if is_folder(&entry.new) => continue,
+            Status::Removed if is_folder(&entry.old) => continue,
+            Status::Modified => 'M',
+            Status::Added => 'A',
+            Status::Removed => 'D',
+        };
+        writeln!(out, "{mark} {}", entry.path)?;
+    }
+    Ok(())
 }
 
 /// A unified diff with no context lines, which `patch` accepts. Each

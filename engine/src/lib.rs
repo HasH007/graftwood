@@ -7,11 +7,14 @@
 //! - the **structural** result for Dev mode and agents: difftastic's
 //!   changed tokens and aligned hunks, and the per-function change list.
 //!
+//! [`compare_folders`] lists which files differ between two folders.
+//!
 //! Every result serializes to the versioned JSON schema
 //! ([`SCHEMA_VERSION`]) that `graftwood-diff --json` prints. This crate
 //! has no UI code: the CLI, the MCP server and the desktop app all
 //! call it the same way.
 
+mod folders;
 mod functions;
 mod line_hunks;
 mod structural;
@@ -22,6 +25,9 @@ use std::path::Path;
 use graftwood_difft::api;
 use serde::Serialize;
 
+pub use folders::{
+    EntryInfo, EntryKind, FolderEntry, FolderOptions, FolderReport, compare_folders,
+};
 pub use functions::{DefinitionKind, FunctionChange, FunctionChangeKind, LineSpan};
 pub use line_hunks::{ApplyError, CopyDirection, LineHunk, LineRange, apply_hunk};
 pub use structural::{AlignedHunk, Structural, TokenChange, TokenKind};
@@ -128,6 +134,16 @@ pub fn json_schema() -> String {
     out
 }
 
+/// The JSON Schema (draft 7) of a serialized [`FolderReport`].
+#[cfg(feature = "schema")]
+pub fn folder_json_schema() -> String {
+    let generator = schemars::generate::SchemaSettings::draft07().into_generator();
+    let schema = generator.into_root_schema_for::<FolderReport>();
+    let mut out = serde_json::to_string_pretty(&schema).expect("a schema serializes");
+    out.push('\n');
+    out
+}
+
 /// Paths in results use `/` on every platform, so output is the same
 /// everywhere.
 fn display_path(path: &Path) -> String {
@@ -205,16 +221,13 @@ pub fn compare(old: Input<'_>, new: Input<'_>, options: &Options) -> FileCompari
 
 /// Reads and compares two files.
 ///
-/// Directories are not supported yet.
+/// For folders, use [`compare_folders`].
 pub fn compare_files(old: &Path, new: &Path, options: &Options) -> io::Result<Report> {
     for path in [old, new] {
         if path.is_dir() {
             return Err(io::Error::new(
                 io::ErrorKind::Unsupported,
-                format!(
-                    "{} is a directory; comparing directories is not supported yet",
-                    path.display()
-                ),
+                format!("{} is a folder, not a file", path.display()),
             ));
         }
     }

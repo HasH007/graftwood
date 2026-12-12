@@ -95,22 +95,98 @@ fn mcp_subcommand_is_wired() {
 /// `SCHEMA_VERSION` bump.
 #[test]
 fn schema_file_is_current() {
-    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../schema/report.schema.json");
-    let output = Command::new(env!("CARGO_BIN_EXE_graftwood-diff"))
-        .arg("schema")
-        .output()
-        .unwrap();
-    assert!(output.status.success());
-    let printed = stdout(&output);
-    if std::env::var_os("UPDATE_SCHEMA").is_some() {
-        fs::create_dir_all(path.parent().unwrap()).unwrap();
-        fs::write(&path, &printed).unwrap();
+    for (file, args) in [
+        ("report.schema.json", &["schema"][..]),
+        ("folder-report.schema.json", &["schema", "--folders"][..]),
+    ] {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../schema")
+            .join(file);
+        let output = Command::new(env!("CARGO_BIN_EXE_graftwood-diff"))
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(output.status.success());
+        let printed = stdout(&output);
+        if std::env::var_os("UPDATE_SCHEMA").is_some() {
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(&path, &printed).unwrap();
+        }
+        let committed = fs::read_to_string(&path)
+            .unwrap_or_default()
+            .replace("\r\n", "\n");
+        assert!(
+            committed == printed,
+            "schema/{file} is out of date; rerun with UPDATE_SCHEMA=1"
+        );
     }
-    let committed = fs::read_to_string(&path)
-        .unwrap_or_default()
-        .replace("\r\n", "\n");
-    assert!(
-        committed == printed,
-        "schema/report.schema.json is out of date; rerun with UPDATE_SCHEMA=1"
+}
+
+/// Two folders under one fresh directory: `old/` and `new/`.
+fn folders(name: &str, old: &[(&str, &str)], new: &[(&str, &str)]) -> PathBuf {
+    let dir = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(name);
+    let _ = fs::remove_dir_all(&dir);
+    for (side, files) in [("old", old), ("new", new)] {
+        for (file, content) in files {
+            let path = dir.join(side).join(file);
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(path, content).unwrap();
+        }
+    }
+    dir
+}
+
+#[test]
+fn folders_list_the_files_that_differ() {
+    let dir = folders(
+        "folders_text",
+        &[("same.txt", "x"), ("src/a.rs", A), ("gone.md", "bye")],
+        &[("same.txt", "x"), ("src/a.rs", B), ("docs/new.md", "hi")],
     );
+    let output = run(&dir, &["old", "new", "--exit-code"]);
+    assert_eq!(output.status.code(), Some(1));
+    assert_eq!(stdout(&output), "A docs/new.md\nD gone.md\nM src/a.rs\n");
+}
+
+#[test]
+fn folders_json_and_ignored_files() {
+    let dir = folders(
+        "folders_json",
+        &[(".gitignore", "build/\n"), ("build/out.bin", "1")],
+        &[(".gitignore", "build/\n"), ("build/out.bin", "2")],
+    );
+    let output = run(&dir, &["old", "new", "--json"]);
+    let json: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(json["entries"], serde_json::json!([]));
+
+    let output = run(&dir, &["old", "new", "--json", "--all"]);
+    let json: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    let paths: Vec<_> = json["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|e| {
+            format!(
+                "{} {}",
+                e["path"].as_str().unwrap(),
+                e["status"].as_str().unwrap()
+            )
+        })
+        .collect();
+    assert_eq!(
+        paths,
+        [
+            ".gitignore unchanged",
+            "build modified",
+            "build/out.bin modified"
+        ]
+    );
+}
+
+#[test]
+fn a_file_and_a_folder_is_an_error() {
+    let dir = folders("folders_mixed", &[("a.txt", "x")], &[("a.txt", "x")]);
+    let output = run(&dir, &["old", "old/a.txt"]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("two files or two folders"));
 }

@@ -10,6 +10,7 @@ publish = false
 
 [dependencies]
 graftwood-difft.workspace = true
+ignore.workspace = true
 imara-diff.workspace = true
 serde.workspace = true
 schemars = { workspace = true, optional = true }

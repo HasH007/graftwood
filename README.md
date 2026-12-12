@@ -5,8 +5,8 @@ can apply hunk by hunk, and a structural diff that understands syntax,
 built on [difftastic](https://github.com/Wilfred/difftastic). Both come
 out as versioned JSON for agents and tools.
 
-Early development: the CLI compares single files. Folder comparison,
-per-function change lists and the MCP server are next.
+Early development: the CLI compares two files or two folders. The MCP
+server is next.
 
 ## Install
 
@@ -31,6 +31,8 @@ Set `GRAFTWOOD_VERSION` to install a specific release.
 graftwood-diff old.rs new.rs           # unified diff, with hunk IDs
 graftwood-diff old.rs new.rs --json    # the full result as JSON
 graftwood-diff old.rs new.rs --exit-code   # exit 1 when the files differ
+graftwood-diff old/ new/               # which files differ: M, A or D per line
+graftwood-diff old/ new/ --all         # include hidden and .gitignored files
 ```
 
 The JSON holds, for each file:
@@ -52,6 +54,12 @@ The JSON holds, for each file:
 The full JSON Schema (draft 7) is in
 [`schema/report.schema.json`](schema/report.schema.json); `graftwood-diff schema`
 prints the same. Generate types for your language from it.
+
+For two folders, `--json` lists every file and folder on either side
+with its status, size and modified time; files are compared byte for
+byte, not diffed. Its schema is
+[`schema/folder-report.schema.json`](schema/folder-report.schema.json)
+(`graftwood-diff schema --folders`).
 
 ## License
 
