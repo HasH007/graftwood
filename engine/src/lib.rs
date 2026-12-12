@@ -10,6 +10,7 @@
 //! [`compare_folders`] lists which files differ between two folders, and
 //! [`compare_git`] compares the changes in a Git repository;
 //! [`git_repository`] says where it is and what is checked out.
+//! [`check_scope`] finds the changes outside what a task allowed.
 //!
 //! Every result serializes to the versioned JSON schema
 //! ([`SCHEMA_VERSION`]) that `graftwood-diff --json` prints. This crate
@@ -20,6 +21,7 @@ mod folders;
 mod functions;
 mod git;
 mod line_hunks;
+mod scope;
 mod structural;
 
 use std::io;
@@ -34,6 +36,7 @@ pub use folders::{
 pub use functions::{DefinitionKind, FunctionChange, FunctionChangeKind, LineSpan};
 pub use git::{GitChanges, GitFile, GitRepository, compare_git, git_changed_files, git_repository};
 pub use line_hunks::{ApplyError, CopyDirection, LineHunk, LineRange, apply_hunk};
+pub use scope::{OutOfScope, Scope, ScopeError, ScopeReason, ScopeReport, check_scope};
 pub use structural::{AlignedHunk, Structural, TokenChange, TokenKind};
 
 /// Version of the JSON schema. Bumped on any change that could break a
@@ -143,6 +146,16 @@ pub fn json_schema() -> String {
 pub fn folder_json_schema() -> String {
     let generator = schemars::generate::SchemaSettings::draft07().into_generator();
     let schema = generator.into_root_schema_for::<FolderReport>();
+    let mut out = serde_json::to_string_pretty(&schema).expect("a schema serializes");
+    out.push('\n');
+    out
+}
+
+/// The JSON Schema (draft 7) of a serialized [`ScopeReport`].
+#[cfg(feature = "schema")]
+pub fn scope_json_schema() -> String {
+    let generator = schemars::generate::SchemaSettings::draft07().into_generator();
+    let schema = generator.into_root_schema_for::<ScopeReport>();
     let mut out = serde_json::to_string_pretty(&schema).expect("a schema serializes");
     out.push('\n');
     out

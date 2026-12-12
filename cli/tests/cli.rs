@@ -129,6 +129,7 @@ fn schema_file_is_current() {
     for (file, args) in [
         ("report.schema.json", &["schema"][..]),
         ("folder-report.schema.json", &["schema", "--folders"][..]),
+        ("scope-report.schema.json", &["schema", "--scope"][..]),
     ] {
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("../schema")
@@ -282,4 +283,39 @@ fn git_compares_uncommitted_staged_and_branch_changes() {
 
     let unknown = run(&dir, &["git", "--base", "nope"]);
     assert_eq!(unknown.status.code(), Some(2));
+}
+
+#[test]
+fn check_lists_changes_outside_the_scope() {
+    let old = "fn a() -> i32 {\n    1\n}\n\nfn b() -> i32 {\n    1\n}\n";
+    let new = "fn a() -> i32 {\n    2\n}\n\nfn b() -> i32 {\n    2\n}\n";
+    let dir = fixture("check", &[("lib.rs", old)]);
+    git(&dir, &["init", "-q", "-b", "main"]);
+    git(&dir, &["config", "core.autocrlf", "false"]);
+    git(&dir, &["add", "."]);
+    git(&dir, &["commit", "-q", "-m", "one"]);
+    fs::write(dir.join("lib.rs"), new).unwrap();
+
+    let out = run(&dir, &["check", "--definitions", "a"]);
+    assert_eq!(out.status.code(), Some(1));
+    assert_eq!(
+        stdout(&out),
+        "1 change outside the scope:\n  lib.rs:5-7  b (body changed)\n"
+    );
+
+    let json = run(&dir, &["check", "--definitions", "a", "--json"]);
+    let json: serde_json::Value = serde_json::from_slice(&json.stdout).unwrap();
+    assert_eq!(json["in_scope"], false);
+    assert_eq!(json["outside"][0]["definition"], "b");
+
+    let ok = run(&dir, &["check", "--definitions", "a", "--definitions", "b"]);
+    assert_eq!(ok.status.code(), Some(0));
+    assert_eq!(stdout(&ok), "In scope.\n");
+    assert_eq!(
+        run(&dir, &["check", "--files", "*.rs"]).status.code(),
+        Some(0)
+    );
+
+    // Nothing allowed at all is a usage error, not "everything is out".
+    assert_eq!(run(&dir, &["check"]).status.code(), Some(2));
 }

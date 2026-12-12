@@ -1428,6 +1428,7 @@ name = "graftwood-engine"
 version = "0.1.0"
 dependencies = [
  "gix",
+ "globset",
  "graftwood-difft",
  "ignore",
  "imara-diff",

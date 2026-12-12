@@ -34,11 +34,23 @@ graftwood-diff old.rs new.rs --json    # the full result as JSON
 graftwood-diff old.rs new.rs --exit-code   # exit 1 when the files differ
 graftwood-diff old/ new/               # which files differ: M, A or D per line
 graftwood-diff old/ new/ --all         # include hidden and .gitignored files
-graftwood-diff git                     # uncommitted changes, untracked files included
+graftwood-diff git                     # unstaged changes (`git diff`), untracked files included
 graftwood-diff git --staged            # what `git diff --staged` shows
 graftwood-diff git --head              # staged and unstaged together: `git diff HEAD`
 graftwood-diff git --base main         # this branch since it forked from main
+graftwood-diff check --files 'src/auth/**' --definitions refresh_token
+                                       # changes outside what a task allowed; exit 1 if any
 ```
+
+`graftwood-diff check` lists each uncommitted change outside the files
+and definitions you allow: a definition that isn't allowed, a change
+outside any definition (imports, top-level code), or a whole file. A
+name allows qualified forms (`refresh_token` allows
+`Token::refresh_token`), a container allows what's inside it, and
+`src/auth/token.rs#refresh_token` limits a name to some files.
+Formatting-only changes are ignored. `--staged` and `--base` check
+other changes; `--json` prints a report whose schema is
+[`schema/scope-report.schema.json`](schema/scope-report.schema.json).
 
 `graftwood-diff git` reads the repository itself, so it needs no `git`
 install. Its output, text or `--json`, is the same as for two files,
@@ -79,13 +91,15 @@ your agent; for Claude Code:
 claude mcp add graftwood -- graftwood-diff mcp
 ```
 
-Its tools are read-only:
+Its tools only read:
 
 - `git_changes`: a repository's changes, file by file. By default
   everything uncommitted (the working tree against HEAD, untracked
   files included); also `unstaged`, `staged`, or `branch` with a `base`. For a large change,
   `hunks: false` gives an overview (files and changed definitions) and
   `paths` fetches only the files named.
+- `check_scope`: the same check as `graftwood-diff check`; worth
+  running before an agent reports a task done.
 - `compare_files`: two files.
 - `compare_folders`: which files differ between two folders.
 

@@ -11,6 +11,7 @@ publish = false
 [dependencies]
 graftwood-difft.workspace = true
 gix.workspace = true
+globset.workspace = true
 ignore.workspace = true
 imara-diff.workspace = true
 serde.workspace = true

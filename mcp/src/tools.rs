@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use graftwood_engine::{FolderOptions, GitChanges, Options};
+use graftwood_engine::{FolderOptions, GitChanges, Options, Scope};
 use schemars::{JsonSchema, schema_for};
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
@@ -30,6 +30,18 @@ const TOOLS: &[Tool] = &[
             need in full.",
         input_schema: schema::<GitChangesArgs>,
         run: |args| git_changes(parse(args)?),
+    },
+    Tool {
+        name: "check_scope",
+        title: "Check a change stays in scope",
+        description: "Check that a repository's changes stay within what a task allowed: \
+            some files, some definitions, or both. Returns every change outside them: a \
+            definition that isn't allowed, a change outside any definition (imports, \
+            top-level code), or a whole file in a language without definitions. \
+            Formatting-only changes are ignored. By default checks every uncommitted \
+            change; run it before reporting a task done.",
+        input_schema: schema::<CheckScopeArgs>,
+        run: |args| check_scope(parse(args)?),
     },
     Tool {
         name: "compare_files",
@@ -157,6 +169,32 @@ fn yes() -> bool {
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+struct CheckScopeArgs {
+    /// Any folder inside the repository: absolute, or relative to the
+    /// server's working directory.
+    path: String,
+    /// Files in which any change is allowed: globs relative to the
+    /// repository root, such as `src/auth/**`, or folders.
+    #[serde(default)]
+    files: Vec<String>,
+    /// Definitions that may change: `refresh_token`,
+    /// `Token::refresh_token`, a container such as `Token` (allowing
+    /// everything inside it), or `src/auth/token.rs#refresh_token` to
+    /// limit a name to some files.
+    #[serde(default)]
+    definitions: Vec<String>,
+    /// Which changes to check. Default: uncommitted.
+    #[serde(default)]
+    changes: Changes,
+    /// The branch to compare with, when `changes` is `branch`.
+    #[serde(default)]
+    base: Option<String>,
+    /// Ignore comment-only changes too, like formatting.
+    #[serde(default)]
+    ignore_comments: bool,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
 struct CompareFilesArgs {
     /// The old version's path: absolute, or relative to the server's
     /// working directory.
@@ -188,8 +226,9 @@ struct CompareFoldersArgs {
     include_unchanged: bool,
 }
 
-fn git_changes(args: GitChangesArgs) -> Result<Value, String> {
-    let changes = match (args.changes, args.base) {
+/// The engine's choice of changes, from a tool's arguments.
+fn which(changes: Changes, base: Option<String>) -> Result<GitChanges, String> {
+    Ok(match (changes, base) {
         (Changes::Uncommitted, _) => GitChanges::Uncommitted,
         (Changes::Unstaged, _) => GitChanges::Unstaged,
         (Changes::Staged, _) => GitChanges::Staged,
@@ -197,7 +236,29 @@ fn git_changes(args: GitChangesArgs) -> Result<Value, String> {
         (Changes::Branch, None) => {
             return Err("give base, such as \"main\", to compare a branch".into());
         }
+    })
+}
+
+fn check_scope(args: CheckScopeArgs) -> Result<Value, String> {
+    if args.files.is_empty() && args.definitions.is_empty() {
+        return Err("give files, definitions or both: what the task may change".into());
+    }
+    let changes = which(args.changes, args.base)?;
+    let options = Options {
+        ignore_comments: args.ignore_comments,
     };
+    let report = graftwood_engine::compare_git(Path::new(&args.path), &changes, &options)
+        .map_err(|e| format!("{}: {e}", args.path))?;
+    let scope = Scope {
+        files: args.files,
+        definitions: args.definitions,
+    };
+    let result = graftwood_engine::check_scope(&report, &scope).map_err(|e| e.to_string())?;
+    serde_json::to_value(&result).map_err(|e| e.to_string())
+}
+
+fn git_changes(args: GitChangesArgs) -> Result<Value, String> {
+    let changes = which(args.changes, args.base)?;
     let options = Options {
         ignore_comments: args.ignore_comments,
     };

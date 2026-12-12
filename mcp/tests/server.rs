@@ -86,7 +86,15 @@ fn tools_are_listed_with_input_schemas() {
     let replies = session(&[request(1, "tools/list", json!({}))]);
     let tools = replies[0]["result"]["tools"].as_array().unwrap();
     let names: Vec<_> = tools.iter().map(|t| t["name"].as_str().unwrap()).collect();
-    assert_eq!(names, ["git_changes", "compare_files", "compare_folders"]);
+    assert_eq!(
+        names,
+        [
+            "git_changes",
+            "check_scope",
+            "compare_files",
+            "compare_folders"
+        ]
+    );
     for tool in tools {
         assert_eq!(tool["inputSchema"]["type"], "object", "{}", tool["name"]);
         assert_eq!(tool["annotations"]["readOnlyHint"], true);
@@ -232,4 +240,52 @@ fn git_changes_can_be_an_overview_or_just_some_paths() {
     let file = call("git_changes", json!({ "path": dir, "paths": ["src/a.rs"] }));
     assert_eq!(paths(&file), ["src/a.rs"]);
     assert!(file["structuredContent"]["files"][0]["line_hunks"].is_array());
+}
+
+#[test]
+fn check_scope_lists_what_the_task_did_not_allow() {
+    let dir = fixture(
+        "mcp_scope",
+        &[(
+            "src/lib.rs",
+            "fn a() -> i32 {\n    1\n}\n\nfn b() -> i32 {\n    1\n}\n",
+        )],
+    );
+    git(&dir, &["init", "-q", "-b", "main"]);
+    git(&dir, &["config", "core.autocrlf", "false"]);
+    git(&dir, &["add", "."]);
+    git(&dir, &["commit", "-q", "-m", "one"]);
+    fs::write(
+        dir.join("src/lib.rs"),
+        "fn a() -> i32 {\n    2\n}\n\nfn b() -> i32 {\n    2\n}\n",
+    )
+    .unwrap();
+    fs::write(dir.join("notes.md"), "# Notes\n").unwrap();
+
+    let result = call("check_scope", json!({ "path": dir, "definitions": ["a"] }));
+    assert_eq!(result["isError"], false);
+    let report = &result["structuredContent"];
+    assert_eq!(report["in_scope"], false);
+    let outside: Vec<String> = report["outside"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|o| {
+            format!(
+                "{} {}",
+                o["path"].as_str().unwrap(),
+                o["reason"].as_str().unwrap()
+            )
+        })
+        .collect();
+    assert_eq!(outside, ["notes.md file", "src/lib.rs definition"]);
+
+    let ok = call(
+        "check_scope",
+        json!({ "path": dir, "files": ["*.md"], "definitions": ["a", "b"] }),
+    );
+    assert_eq!(ok["structuredContent"]["in_scope"], true);
+
+    let nothing = call("check_scope", json!({ "path": dir }));
+    assert_eq!(nothing["isError"], true);
 }

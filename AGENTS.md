@@ -37,8 +37,8 @@ for the app cheap.
 - Results serialize to a versioned JSON schema. Adding a field is
   compatible; removing, renaming or changing a field's meaning bumps
   `SCHEMA_VERSION`.
-  `schema/report.schema.json` and `schema/folder-report.schema.json` are
-  generated from the types (the engine's `schema` feature); after
+  `schema/report.schema.json`, `schema/folder-report.schema.json` and
+  `schema/scope-report.schema.json` are generated from the types (the engine's `schema` feature); after
   changing a result type, regenerate them with
   `UPDATE_SCHEMA=1 cargo test -p graftwood-cli schema_file_is_current`.
 - Output is reproducible: the same input gives the same bytes on every

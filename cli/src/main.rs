@@ -9,7 +9,8 @@ use std::process::ExitCode;
 use clap::{Parser, Subcommand};
 use graftwood_engine::{
     FileComparison, FolderOptions, FolderReport, GitChanges, LineRange, Mode, Options, Report,
-    Status, compare_files, compare_folders, compare_git,
+    Scope, ScopeReason, ScopeReport, Status, check_scope, compare_files, compare_folders,
+    compare_git,
 };
 
 /// Exit status when `--exit-code` is given and the files differ.
@@ -61,12 +62,56 @@ enum Command {
     /// Print the JSON Schema of the `--json` output.
     Schema {
         /// The schema of the output for two folders instead.
-        #[arg(long)]
+        #[arg(long, conflicts_with = "scope")]
         folders: bool,
+        /// The schema of `check --json` instead.
+        #[arg(long)]
+        scope: bool,
+    },
+    /// Check that a repository's changes stay within what a task
+    /// allowed: some files, some definitions. Lists every change outside
+    /// them and exits with status 1 if there is any. Formatting-only
+    /// changes are ignored.
+    Check {
+        /// A folder inside the repository.
+        #[arg(default_value = ".")]
+        path: PathBuf,
+
+        /// Files that may change: a glob such as `src/auth/**`, or a
+        /// folder. Repeat for more.
+        #[arg(
+            long = "files",
+            value_name = "GLOB",
+            required_unless_present = "definitions"
+        )]
+        files: Vec<String>,
+
+        /// Definitions that may change: `refresh_token`,
+        /// `Token::refresh_token`, a container such as `Token`, or
+        /// `src/auth/token.rs#refresh_token`. Repeat for more.
+        #[arg(long = "definitions", value_name = "NAME")]
+        definitions: Vec<String>,
+
+        /// Check the staged changes only. By default every uncommitted
+        /// change is checked: the working tree against HEAD.
+        #[arg(long, conflicts_with = "base")]
+        staged: bool,
+
+        /// Check this branch's changes since it forked from BASE.
+        #[arg(long, value_name = "BASE")]
+        base: Option<String>,
+
+        /// Print the result as versioned JSON.
+        #[arg(long)]
+        json: bool,
+
+        /// Ignore comment-only changes too, like formatting.
+        #[arg(long)]
+        ignore_comments: bool,
     },
     /// Compare the changes in a Git repository: by default the
-    /// uncommitted ones (`git diff` plus untracked files). No `git`
-    /// install is needed.
+    /// unstaged ones (`git diff` plus untracked files). No `git` install
+    /// is needed.
     Git {
         /// A folder inside the repository.
         #[arg(default_value = ".")]
@@ -117,9 +162,11 @@ fn run(cli: Cli) -> anyhow::Result<ExitCode> {
             graftwood_mcp::run().map_err(anyhow::Error::msg)?;
             return Ok(ExitCode::SUCCESS);
         }
-        Some(Command::Schema { folders }) => {
+        Some(Command::Schema { folders, scope }) => {
             let schema = if folders {
                 graftwood_engine::folder_json_schema()
+            } else if scope {
+                graftwood_engine::scope_json_schema()
             } else {
                 graftwood_engine::json_schema()
             };
@@ -144,6 +191,35 @@ fn run(cli: Cli) -> anyhow::Result<ExitCode> {
             let options = Options { ignore_comments };
             let report = compare_git(&path, &changes, &options)?;
             return print_report(&report, json, exit_code);
+        }
+        Some(Command::Check {
+            path,
+            files,
+            definitions,
+            staged,
+            base,
+            json,
+            ignore_comments,
+        }) => {
+            let changes = match (base, staged) {
+                (Some(base), _) => GitChanges::Branch { base },
+                (None, true) => GitChanges::Staged,
+                (None, false) => GitChanges::Uncommitted,
+            };
+            let report = compare_git(&path, &changes, &Options { ignore_comments })?;
+            let result = check_scope(&report, &Scope { files, definitions })?;
+            let mut out = io::stdout().lock();
+            if json {
+                serde_json::to_writer_pretty(&mut out, &result)?;
+                writeln!(out)?;
+            } else {
+                print_scope(&mut out, &result)?;
+            }
+            return Ok(if result.in_scope {
+                ExitCode::SUCCESS
+            } else {
+                ExitCode::from(EXIT_CHANGES)
+            });
         }
         None => {}
     }
@@ -229,6 +305,64 @@ fn print_folders(out: &mut impl Write, report: &FolderReport) -> io::Result<()> 
         writeln!(out, "{mark} {}", entry.path)?;
     }
     Ok(())
+}
+
+/// "In scope.", or one line per change outside it:
+/// `src/auth/token.rs:12-20  validate_token (signature changed)`.
+fn print_scope(out: &mut impl Write, result: &ScopeReport) -> io::Result<()> {
+    if result.in_scope {
+        return writeln!(out, "In scope.");
+    }
+    let n = result.outside.len();
+    writeln!(
+        out,
+        "{n} {} outside the scope:",
+        if n == 1 { "change" } else { "changes" }
+    )?;
+    for o in &result.outside {
+        let lines = o
+            .new_lines
+            .or(o.old_lines)
+            .map(|l| {
+                if l.start == l.end {
+                    format!(":{}", l.start)
+                } else {
+                    format!(":{}-{}", l.start, l.end)
+                }
+            })
+            .unwrap_or_default();
+        let what = match o.reason {
+            ScopeReason::Definition => {
+                let changes: Vec<String> = o
+                    .changes
+                    .iter()
+                    .map(|c| format!("{c:?}"))
+                    .map(|c| words(&c))
+                    .collect();
+                format!(
+                    "{} ({})",
+                    o.definition.as_deref().unwrap_or("?"),
+                    changes.join(", ")
+                )
+            }
+            ScopeReason::OutsideDefinitions => "outside any definition".to_owned(),
+            ScopeReason::File => "the whole file".to_owned(),
+        };
+        writeln!(out, "  {}{lines}  {what}", o.path)?;
+    }
+    Ok(())
+}
+
+/// `SignatureChanged` as "signature changed".
+fn words(name: &str) -> String {
+    let mut out = String::new();
+    for (i, c) in name.chars().enumerate() {
+        if c.is_uppercase() && i > 0 {
+            out.push(' ');
+        }
+        out.extend(c.to_lowercase());
+    }
+    out
 }
 
 /// A unified diff with no context lines, which `patch` accepts. Each

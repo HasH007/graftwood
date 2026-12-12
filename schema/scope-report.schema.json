@@ -1,0 +1,164 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ScopeReport",
+  "description": "The scope check's result.",
+  "type": "object",
+  "properties": {
+    "in_scope": {
+      "description": "True when nothing is out of scope.",
+      "type": "boolean"
+    },
+    "outside": {
+      "description": "Each change outside the scope, by file in path order.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/OutOfScope"
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "in_scope",
+    "outside"
+  ],
+  "definitions": {
+    "FunctionChangeKind": {
+      "description": "One way a definition changed. A definition can change in several ways\nat once, such as moved and body-changed.",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "added",
+            "removed"
+          ]
+        },
+        {
+          "description": "The name changed; `old_name` has the previous one.",
+          "type": "string",
+          "const": "renamed"
+        },
+        {
+          "description": "Now in a different container, or reordered among its siblings.",
+          "type": "string",
+          "const": "moved"
+        },
+        {
+          "description": "The part before the body changed: parameters, return type,\nmodifiers, decorators, generics or base classes.",
+          "type": "string",
+          "const": "signature_changed"
+        },
+        {
+          "description": "The body changed, not counting nested definitions that are\nreported on their own (a class's methods, for example).",
+          "type": "string",
+          "const": "body_changed"
+        }
+      ]
+    },
+    "LineSpan": {
+      "description": "Lines a definition spans, 1-based and inclusive.",
+      "type": "object",
+      "properties": {
+        "end": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "start": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    },
+    "OutOfScope": {
+      "description": "One change outside the scope.",
+      "type": "object",
+      "properties": {
+        "changes": {
+          "description": "How the definition changed, for `definition`.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FunctionChangeKind"
+          }
+        },
+        "definition": {
+          "description": "The definition's qualified name, for `definition`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hunk": {
+          "description": "The line hunk's id, for `outside_definitions`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "new_lines": {
+          "description": "Lines on the new side; absent where there are none.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/LineSpan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "old_lines": {
+          "description": "Lines on the old side; absent where there are none.",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/LineSpan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "description": "Relative to the repository root: the new path, or the old one\nfor a deleted file.",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/definitions/ScopeReason"
+        }
+      },
+      "required": [
+        "path",
+        "reason",
+        "changes"
+      ]
+    },
+    "ScopeReason": {
+      "description": "Why a change is out of scope.",
+      "oneOf": [
+        {
+          "description": "A definition that isn't allowed changed.",
+          "type": "string",
+          "const": "definition"
+        },
+        {
+          "description": "A change touching no changed definition: imports, top-level\ncode.",
+          "type": "string",
+          "const": "outside_definitions"
+        },
+        {
+          "description": "A whole file: added or deleted with none of its definitions\nallowed, or in a language without per-definition changes.",
+          "type": "string",
+          "const": "file"
+        }
+      ]
+    }
+  }
+}
