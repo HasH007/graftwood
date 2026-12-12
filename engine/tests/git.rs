@@ -1,0 +1,183 @@
+//! `compare_git` against real repositories. The `git` command only
+//! builds the fixtures; the engine reads them with gix.
+
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::Command;
+
+use graftwood_engine::{GitChanges, Options, Status, compare_git};
+
+/// A fresh repository with `core.autocrlf` as given, so the developer's
+/// own Git config can't change the results.
+fn repo(name: &str, autocrlf: &str) -> PathBuf {
+    let dir = PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join("git")
+        .join(name);
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).unwrap();
+    git(&dir, &["init", "-q", "-b", "main"]);
+    git(&dir, &["config", "core.autocrlf", autocrlf]);
+    dir
+}
+
+fn git(dir: &Path, args: &[&str]) {
+    let out = Command::new("git")
+        .args([
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.com",
+            "-c",
+            "commit.gpgsign=false",
+        ])
+        .args(args)
+        .current_dir(dir)
+        .output()
+        .expect("git runs");
+    assert!(
+        out.status.success(),
+        "git {args:?}: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+}
+
+fn write(dir: &Path, file: &str, content: &str) {
+    let path = dir.join(file);
+    fs::create_dir_all(path.parent().unwrap()).unwrap();
+    fs::write(path, content).unwrap();
+}
+
+fn commit_all(dir: &Path, message: &str) {
+    git(dir, &["add", "-A"]);
+    git(dir, &["commit", "-q", "-m", message]);
+}
+
+/// `path status` for each changed file.
+fn changes(dir: &Path, which: GitChanges) -> Vec<String> {
+    compare_git(dir, &which, &Options::default())
+        .unwrap()
+        .files
+        .iter()
+        .map(|f| {
+            let path = f.new_path.as_deref().or(f.old_path.as_deref()).unwrap();
+            let status = match f.status {
+                Status::Added => "added",
+                Status::Removed => "removed",
+                Status::Modified => "modified",
+                Status::Unchanged => "unchanged",
+            };
+            format!("{path} {status}")
+        })
+        .collect()
+}
+
+const A: &str = "fn main() {\n    println!(\"one\");\n}\n";
+const A2: &str = "fn main() {\n    println!(\"two\");\n}\n";
+
+#[test]
+fn unstaged_changes_include_untracked_files_but_not_ignored_ones() {
+    let dir = repo("unstaged", "false");
+    write(&dir, "src/a.rs", A);
+    write(&dir, "b.txt", "bye\n");
+    write(&dir, ".gitignore", "*.log\n");
+    commit_all(&dir, "first");
+
+    write(&dir, "src/a.rs", A2);
+    fs::remove_file(dir.join("b.txt")).unwrap();
+    write(&dir, "docs/new.md", "hi\n");
+    write(&dir, "debug.log", "noise\n");
+
+    assert_eq!(
+        changes(&dir, GitChanges::Unstaged),
+        ["b.txt removed", "docs/new.md added", "src/a.rs modified"]
+    );
+    // Paths are relative to the repository, from any folder inside it.
+    assert_eq!(changes(&dir.join("src"), GitChanges::Unstaged).len(), 3);
+
+    let report = compare_git(&dir, &GitChanges::Unstaged, &Options::default()).unwrap();
+    let a = &report.files[2];
+    assert_eq!(a.language.as_deref(), Some("Rust"));
+    assert_eq!(a.line_hunks.len(), 1);
+}
+
+#[test]
+fn staged_changes_are_separate_from_unstaged_ones() {
+    let dir = repo("staged", "false");
+    write(&dir, "a.rs", A);
+    write(&dir, "b.rs", A);
+    commit_all(&dir, "first");
+
+    write(&dir, "a.rs", A2);
+    git(&dir, &["add", "a.rs"]);
+    write(&dir, "b.rs", A2);
+
+    assert_eq!(changes(&dir, GitChanges::Staged), ["a.rs modified"]);
+    assert_eq!(changes(&dir, GitChanges::Unstaged), ["b.rs modified"]);
+}
+
+#[test]
+fn staged_files_in_a_repository_with_no_commits() {
+    let dir = repo("unborn", "false");
+    write(&dir, "a.rs", A);
+    git(&dir, &["add", "a.rs"]);
+    assert_eq!(changes(&dir, GitChanges::Staged), ["a.rs added"]);
+}
+
+#[test]
+fn a_branch_is_compared_with_where_it_forked() {
+    let dir = repo("branch", "false");
+    write(&dir, "a.rs", A);
+    write(&dir, "shared.txt", "1\n");
+    commit_all(&dir, "first");
+    git(&dir, &["checkout", "-q", "-b", "feature"]);
+    write(&dir, "a.rs", A2);
+    write(&dir, "feature.txt", "new\n");
+    commit_all(&dir, "feature work");
+    git(&dir, &["checkout", "-q", "main"]);
+    write(&dir, "shared.txt", "2\n");
+    commit_all(&dir, "main moves on");
+    git(&dir, &["checkout", "-q", "feature"]);
+
+    // main's later change is not part of the branch.
+    assert_eq!(
+        changes(
+            &dir,
+            GitChanges::Branch {
+                base: "main".into()
+            }
+        ),
+        ["a.rs modified", "feature.txt added"]
+    );
+    let err = compare_git(
+        &dir,
+        &GitChanges::Branch {
+            base: "nope".into(),
+        },
+        &Options::default(),
+    )
+    .unwrap_err();
+    assert!(err.to_string().starts_with("nope:"), "{err}");
+}
+
+#[test]
+fn line_endings_converted_by_git_are_not_changes() {
+    let dir = repo("crlf", "true");
+    write(&dir, "a.txt", "one\ntwo\n");
+    commit_all(&dir, "first");
+    // What a Windows checkout with autocrlf holds: the same text, CRLF.
+    write(&dir, "a.txt", "one\r\ntwo\r\n");
+    assert_eq!(changes(&dir, GitChanges::Unstaged), Vec::<String>::new());
+
+    write(&dir, "a.txt", "one\r\nthree\r\n");
+    let report = compare_git(&dir, &GitChanges::Unstaged, &Options::default()).unwrap();
+    // Compared as Git stores it, so only the real change shows.
+    assert_eq!(report.files[0].line_hunks.len(), 1);
+    assert_eq!(report.files[0].line_hunks[0].new_lines, ["three"]);
+}
+
+#[test]
+fn a_folder_outside_any_repository_is_an_error() {
+    let outside = std::env::temp_dir().join("graftwood-not-a-repo");
+    fs::create_dir_all(&outside).unwrap();
+    assert!(compare_git(&outside, &GitChanges::Unstaged, &Options::default()).is_err());
+}

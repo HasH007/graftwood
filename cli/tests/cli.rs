@@ -190,3 +190,61 @@ fn a_file_and_a_folder_is_an_error() {
     assert_eq!(output.status.code(), Some(2));
     assert!(String::from_utf8_lossy(&output.stderr).contains("two files or two folders"));
 }
+
+/// Runs `git` to build a fixture repository; the tool itself never does.
+fn git(dir: &PathBuf, args: &[&str]) {
+    let status = Command::new("git")
+        .args([
+            "-c",
+            "user.name=Test",
+            "-c",
+            "user.email=test@example.com",
+            "-c",
+            "commit.gpgsign=false",
+        ])
+        .args(args)
+        .current_dir(dir)
+        .status()
+        .unwrap();
+    assert!(status.success(), "git {args:?}");
+}
+
+#[test]
+fn git_compares_uncommitted_staged_and_branch_changes() {
+    let dir = fixture("git_changes", &[("a.rs", A)]);
+    git(&dir, &["init", "-q", "-b", "main"]);
+    git(&dir, &["config", "core.autocrlf", "false"]);
+    git(&dir, &["add", "."]);
+    git(&dir, &["commit", "-q", "-m", "one"]);
+    git(&dir, &["switch", "-q", "-c", "feature"]);
+    fs::write(dir.join("a.rs"), B).unwrap();
+    git(&dir, &["commit", "-q", "-am", "two"]);
+    fs::write(dir.join("new.rs"), A).unwrap();
+    git(&dir, &["add", "new.rs"]);
+    fs::write(dir.join("note.txt"), "hi\n").unwrap();
+
+    let files = |args: &[&str]| {
+        let output = run(&dir, args);
+        assert!(output.status.success(), "{args:?}");
+        let json: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+        json["files"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|f| format!("{} {}", f["new_path"].as_str().unwrap(), f["status"]))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(files(&["git", "--json"]), ["note.txt \"added\""]);
+    assert_eq!(files(&["git", "--staged", "--json"]), ["new.rs \"added\""]);
+    assert_eq!(
+        files(&["git", "--base", "main", "--json"]),
+        ["a.rs \"modified\""]
+    );
+
+    let text = run(&dir, &["git", "--base", "main", "--exit-code"]);
+    assert_eq!(text.status.code(), Some(1));
+    assert!(stdout(&text).starts_with("--- a.rs\n+++ a.rs\n"));
+
+    let unknown = run(&dir, &["git", "--base", "nope"]);
+    assert_eq!(unknown.status.code(), Some(2));
+}

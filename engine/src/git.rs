@@ -1,0 +1,227 @@
+//! Changes in a Git repository, read in process with gix: no `git`
+//! install is needed.
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::io::{self, Read};
+use std::path::{Path, PathBuf};
+
+use gix::bstr::{BStr, BString, ByteSlice};
+
+use crate::{Input, Options, Report, compare};
+
+/// Which changes to compare.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum GitChanges {
+    /// The working tree against the index: what `git diff` shows, plus
+    /// untracked files that aren't ignored.
+    Unstaged,
+    /// The index against `HEAD`: what `git diff --staged` shows.
+    Staged,
+    /// `HEAD` against where it forked from `base`, a branch name or any
+    /// revision: what `git diff base...HEAD` shows.
+    Branch { base: String },
+}
+
+/// Compares the changes in the repository that contains `path`.
+///
+/// Each changed file becomes one [`crate::FileComparison`], with paths
+/// relative to the repository root, sorted. Working-tree files are read
+/// as Git would store them (line-ending and other filters applied), so
+/// an unchanged file never shows as changed. Submodules and conflicted
+/// files are left out.
+pub fn compare_git(path: &Path, changes: &GitChanges, options: &Options) -> io::Result<Report> {
+    let repo = gix::discover(path).map_err(other)?;
+    let versions = match changes {
+        GitChanges::Unstaged => unstaged(&repo)?,
+        GitChanges::Staged => {
+            let head = head_tree_entries(&repo)?;
+            let index = repo.index_or_empty().map_err(other)?;
+            changed(&repo, &head, &entries(&index))?
+        }
+        GitChanges::Branch { base } => {
+            let head = repo.head_id().map_err(other)?.detach();
+            let base_id = repo
+                .rev_parse_single(base.as_str())
+                .map_err(|e| io::Error::new(io::ErrorKind::NotFound, format!("{base}: {e}")))?
+                .detach();
+            let fork = repo.merge_base(base_id, head).map_err(other)?.detach();
+            changed(
+                &repo,
+                &commit_entries(&repo, fork)?,
+                &commit_entries(&repo, head)?,
+            )?
+        }
+    };
+
+    let files = versions
+        .into_iter()
+        .map(|(rel, (old, new))| {
+            let path = Path::new(&rel);
+            compare(
+                Input {
+                    path,
+                    content: old.as_deref(),
+                },
+                Input {
+                    path,
+                    content: new.as_deref(),
+                },
+                options,
+            )
+        })
+        .collect();
+    Ok(Report::new(files))
+}
+
+/// A file's two versions by repository-relative path; `None` where it
+/// doesn't exist.
+type Versions = BTreeMap<String, (Option<Vec<u8>>, Option<Vec<u8>>)>;
+
+/// An index's or tree's files: path to blob id. Submodules and conflict
+/// stages are skipped.
+type Entries = BTreeMap<BString, gix::ObjectId>;
+
+fn entries(state: &gix::index::State) -> Entries {
+    state
+        .entries()
+        .iter()
+        .filter(|e| e.stage() == gix::index::entry::Stage::Unconflicted && !e.mode.is_submodule())
+        .map(|e| (e.path(state).to_owned(), e.id))
+        .collect()
+}
+
+fn commit_entries(repo: &gix::Repository, commit: gix::ObjectId) -> io::Result<Entries> {
+    let tree = repo
+        .find_commit(commit)
+        .map_err(other)?
+        .tree_id()
+        .map_err(other)?;
+    let index = repo.index_from_tree(&tree).map_err(other)?;
+    Ok(entries(&index))
+}
+
+/// `HEAD`'s files, or none on a branch with no commits yet.
+fn head_tree_entries(repo: &gix::Repository) -> io::Result<Entries> {
+    match repo.head_id() {
+        Ok(id) => commit_entries(repo, id.detach()),
+        Err(_) if repo.head().map_err(other)?.is_unborn() => Ok(Entries::new()),
+        Err(e) => Err(other(e)),
+    }
+}
+
+/// Files whose blob differs between two sets of entries.
+fn changed(repo: &gix::Repository, old: &Entries, new: &Entries) -> io::Result<Versions> {
+    let paths: BTreeSet<&BString> = old.keys().chain(new.keys()).collect();
+    let mut out = Versions::new();
+    for path in paths {
+        let (a, b) = (old.get(path), new.get(path));
+        if a == b {
+            continue;
+        }
+        out.insert(
+            path.to_str_lossy().into_owned(),
+            (blob(repo, a)?, blob(repo, b)?),
+        );
+    }
+    Ok(out)
+}
+
+fn blob(repo: &gix::Repository, id: Option<&gix::ObjectId>) -> io::Result<Option<Vec<u8>>> {
+    id.map(|id| Ok(repo.find_blob(*id).map_err(other)?.detach().data))
+        .transpose()
+}
+
+/// Index against working tree. gix's status finds the candidates
+/// quickly, using the index's file stats; each is then read and compared
+/// after Git's filters, so only real content changes remain.
+fn unstaged(repo: &gix::Repository) -> io::Result<Versions> {
+    let workdir: PathBuf = repo
+        .workdir()
+        .ok_or_else(|| {
+            io::Error::new(
+                io::ErrorKind::InvalidInput,
+                "a bare repository has no working tree",
+            )
+        })?
+        .to_owned();
+
+    let mut candidates = BTreeSet::new();
+    let status = repo
+        .status(gix::progress::Discard)
+        .map_err(other)?
+        .untracked_files(gix::status::UntrackedFiles::Files)
+        .index_worktree_rewrites(None)
+        .into_index_worktree_iter(Vec::<BString>::new())
+        .map_err(other)?;
+    for item in status {
+        let item = item.map_err(other)?;
+        use gix::status::index_worktree::iter::Summary;
+        match item.summary() {
+            None | Some(Summary::Conflict) => {}
+            Some(_) => {
+                candidates.insert(item.rela_path().to_owned());
+            }
+        }
+    }
+
+    let index = repo.index_or_empty().map_err(other)?;
+    let (mut pipeline, _) = repo.filter_pipeline(None).map_err(other)?;
+    let mut out = Versions::new();
+    for rel in candidates {
+        let old = match index.entry_by_path(rel.as_bstr()) {
+            Some(e) if e.mode.is_submodule() => continue,
+            Some(e) => Some(repo.find_blob(e.id).map_err(other)?.detach().data),
+            None => None,
+        };
+        let new = worktree_file(&mut pipeline, &index, &workdir, rel.as_bstr())?;
+        if old != new {
+            out.insert(rel.to_str_lossy().into_owned(), (old, new));
+        }
+    }
+    Ok(out)
+}
+
+/// A working-tree file as Git would store it; `None` if it's gone or
+/// isn't a file.
+fn worktree_file(
+    pipeline: &mut gix::filter::Pipeline<'_>,
+    index: &gix::index::State,
+    workdir: &Path,
+    rel: &BStr,
+) -> io::Result<Option<Vec<u8>>> {
+    let rel_path = gix::path::from_bstr(rel);
+    let full = workdir.join(&rel_path);
+    let meta = match std::fs::symlink_metadata(&full) {
+        Ok(m) => m,
+        Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
+        Err(e) => return Err(e),
+    };
+    if meta.file_type().is_symlink() {
+        let target = std::fs::read_link(&full)?;
+        return Ok(Some(gix::path::into_bstr(target).into_owned().into()));
+    }
+    if !meta.is_file() {
+        return Ok(None);
+    }
+    let file = std::fs::File::open(&full)?;
+    let mut data = Vec::new();
+    match pipeline
+        .convert_to_git(file, &rel_path, index)
+        .map_err(other)?
+    {
+        gix::filter::plumbing::pipeline::convert::ToGitOutcome::Unchanged(mut r) => {
+            r.read_to_end(&mut data)?;
+        }
+        gix::filter::plumbing::pipeline::convert::ToGitOutcome::Process(mut r) => {
+            r.read_to_end(&mut data)?;
+        }
+        gix::filter::plumbing::pipeline::convert::ToGitOutcome::Buffer(buf) => {
+            data.extend_from_slice(buf)
+        }
+    }
+    Ok(Some(data))
+}
+
+fn other(e: impl std::fmt::Display) -> io::Error {
+    io::Error::other(e.to_string())
+}

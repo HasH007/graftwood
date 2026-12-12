@@ -5,8 +5,8 @@ can apply hunk by hunk, and a structural diff that understands syntax,
 built on [difftastic](https://github.com/Wilfred/difftastic). Both come
 out as versioned JSON for agents and tools.
 
-Early development: the CLI compares two files or two folders. The MCP
-server is next.
+Early development: the CLI compares two files, two folders, or the
+changes in a Git repository. The MCP server is next.
 
 ## Install
 
@@ -33,7 +33,14 @@ graftwood-diff old.rs new.rs --json    # the full result as JSON
 graftwood-diff old.rs new.rs --exit-code   # exit 1 when the files differ
 graftwood-diff old/ new/               # which files differ: M, A or D per line
 graftwood-diff old/ new/ --all         # include hidden and .gitignored files
+graftwood-diff git                     # uncommitted changes, untracked files included
+graftwood-diff git --staged            # what `git diff --staged` shows
+graftwood-diff git --base main         # this branch since it forked from main
 ```
+
+`graftwood-diff git` reads the repository itself, so it needs no `git`
+install. Its output, text or `--json`, is the same as for two files,
+one entry per changed file with paths relative to the repository root.
 
 The JSON holds, for each file:
 

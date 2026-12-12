@@ -20,6 +20,9 @@ anyhow = "1"
 clap = { version = "4.5", features = ["derive"] }
 # Same version and algorithm as difftastic's own line diff.
 imara-diff = { version = "0.2.0", default-features = false }
+# Reading Git repositories in process, so no `git` install is needed.
+# 0.87 is the newest release that builds on rust-version 1.85.
+gix = { version = "0.87", default-features = false, features = ["status", "revision", "sha1"] }
 # Folder walking with .gitignore support. difftastic pins it below 0.4.30.
 ignore = ">= 0.4, < 0.4.30"
 insta = { version = "1", features = ["json", "glob"] }

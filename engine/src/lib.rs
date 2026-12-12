@@ -7,7 +7,8 @@
 //! - the **structural** result for Dev mode and agents: difftastic's
 //!   changed tokens and aligned hunks, and the per-function change list.
 //!
-//! [`compare_folders`] lists which files differ between two folders.
+//! [`compare_folders`] lists which files differ between two folders, and
+//! [`compare_git`] compares the changes in a Git repository.
 //!
 //! Every result serializes to the versioned JSON schema
 //! ([`SCHEMA_VERSION`]) that `graftwood-diff --json` prints. This crate
@@ -16,6 +17,7 @@
 
 mod folders;
 mod functions;
+mod git;
 mod line_hunks;
 mod structural;
 
@@ -29,6 +31,7 @@ pub use folders::{
     EntryInfo, EntryKind, FolderEntry, FolderOptions, FolderReport, compare_folders,
 };
 pub use functions::{DefinitionKind, FunctionChange, FunctionChangeKind, LineSpan};
+pub use git::{GitChanges, compare_git};
 pub use line_hunks::{ApplyError, CopyDirection, LineHunk, LineRange, apply_hunk};
 pub use structural::{AlignedHunk, Structural, TokenChange, TokenKind};
 

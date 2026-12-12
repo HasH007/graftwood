@@ -50,8 +50,10 @@ for the app cheap.
   the grammar `graftwood_difft::api::grammar` returns, so the fork's
   algorithm stays untouched. Supporting a language means adding its
   node kinds to `recognise` and a test.
-- Read git data with the `gix` library, in process. The tool must work
-  with no `git` installed.
+- Read git data with the `gix` library, in process (`git.rs`). The tool
+  must work with no `git` installed; tests may run `git` to build
+  fixtures. `gix` is held at 0.87, the newest release that builds on
+  the workspace's `rust-version`.
 
 ## Snapshot tests
 

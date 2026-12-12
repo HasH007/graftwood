@@ -1,5 +1,6 @@
 //! `graftwood-diff`: compare two files structurally and line by line,
-//! or list the files that differ between two folders.
+//! list the files that differ between two folders, or compare the
+//! changes in a Git repository.
 
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
@@ -7,8 +8,8 @@ use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
 use graftwood_engine::{
-    FileComparison, FolderOptions, FolderReport, LineRange, Mode, Options, Report, Status,
-    compare_files, compare_folders,
+    FileComparison, FolderOptions, FolderReport, GitChanges, LineRange, Mode, Options, Report,
+    Status, compare_files, compare_folders, compare_git,
 };
 
 /// Exit status when `--exit-code` is given and the files differ.
@@ -20,7 +21,7 @@ const EXIT_ERROR: u8 = 2;
 #[command(
     name = "graftwood-diff",
     version,
-    about = "Compare two files: a line diff plus a structural diff that understands syntax.\nGiven two folders, list the files that differ.",
+    about = "Compare two files: a line diff plus a structural diff that understands syntax.\nGiven two folders, list the files that differ.\nFor the changes in a Git repository, run `graftwood-diff git`.",
     args_conflicts_with_subcommands = true,
     subcommand_negates_reqs = true
 )]
@@ -63,6 +64,35 @@ enum Command {
         #[arg(long)]
         folders: bool,
     },
+    /// Compare the changes in a Git repository: by default the
+    /// uncommitted ones (`git diff` plus untracked files). No `git`
+    /// install is needed.
+    Git {
+        /// A folder inside the repository.
+        #[arg(default_value = ".")]
+        path: PathBuf,
+
+        /// The staged changes instead: the index against HEAD.
+        #[arg(long, conflicts_with = "base")]
+        staged: bool,
+
+        /// This branch's changes since it forked from BASE, a branch or
+        /// any revision (`git diff BASE...HEAD`).
+        #[arg(long, value_name = "BASE")]
+        base: Option<String>,
+
+        /// Print the result as versioned JSON (see `schema_version`).
+        #[arg(long)]
+        json: bool,
+
+        /// Exit with status 1 when there are changes, like `diff`.
+        #[arg(long)]
+        exit_code: bool,
+
+        /// Treat comment changes as unchanged in the structural result.
+        #[arg(long)]
+        ignore_comments: bool,
+    },
 }
 
 fn main() -> ExitCode {
@@ -91,6 +121,23 @@ fn run(cli: Cli) -> anyhow::Result<ExitCode> {
             io::stdout().lock().write_all(schema.as_bytes())?;
             return Ok(ExitCode::SUCCESS);
         }
+        Some(Command::Git {
+            path,
+            staged,
+            base,
+            json,
+            exit_code,
+            ignore_comments,
+        }) => {
+            let changes = match (staged, base) {
+                (_, Some(base)) => GitChanges::Branch { base },
+                (true, None) => GitChanges::Staged,
+                (false, None) => GitChanges::Unstaged,
+            };
+            let options = Options { ignore_comments };
+            let report = compare_git(&path, &changes, &options)?;
+            return print_report(&report, json, exit_code);
+        }
         None => {}
     }
 
@@ -106,17 +153,20 @@ fn run(cli: Cli) -> anyhow::Result<ExitCode> {
         ignore_comments: cli.ignore_comments,
     };
     let report = compare_files(&old, &new, &options)?;
+    print_report(&report, cli.json, cli.exit_code)
+}
 
+fn print_report(report: &Report, json: bool, exit_code: bool) -> anyhow::Result<ExitCode> {
     let mut out = io::stdout().lock();
-    if cli.json {
-        serde_json::to_writer_pretty(&mut out, &report)?;
+    if json {
+        serde_json::to_writer_pretty(&mut out, report)?;
         writeln!(out)?;
     } else {
-        print_text(&mut out, &report)?;
+        print_text(&mut out, report)?;
     }
 
     let changed = report.files.iter().any(|f| f.status != Status::Unchanged);
-    Ok(if cli.exit_code && changed {
+    Ok(if exit_code && changed {
         ExitCode::from(EXIT_CHANGES)
     } else {
         ExitCode::SUCCESS
