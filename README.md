@@ -81,6 +81,9 @@ The JSON holds, for each file:
 
 - `status`, `language` and `mode` (`structural`, `text`,
   `text_fallback` or `binary`);
+- `fallback_regions`: in a `structural` diff, the parts too large to
+  diff as syntax, which were diffed line by line instead (left out
+  when there are none);
 - `syntactic_changes`: false when only formatting changed;
 - `change_kind`: `logic`, `comments` (only comments changed),
   `formatting` (only layout), `unchanged`, or `unclassified` for a file

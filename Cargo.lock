@@ -1331,8 +1331,8 @@ dependencies = [
 
 [[package]]
 name = "graftwood-difft"
-version = "0.72.0-gw.3"
-source = "git+https://github.com/HasH007/difftastic?tag=0.72.0-gw.3#24865d1ef9e21b9bbe692c647dfebe4165c974bb"
+version = "0.72.0-gw.4"
+source = "git+https://github.com/HasH007/difftastic?tag=0.72.0-gw.4#ce16b3d534249b4482e6e0b2e4884945e30df20d"
 dependencies = [
  "bumpalo",
  "cc",

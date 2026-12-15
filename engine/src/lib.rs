@@ -79,12 +79,13 @@ pub enum Status {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "snake_case")]
 pub enum Mode {
-    /// Parsed and diffed as syntax trees.
+    /// Parsed and diffed as syntax trees, except for any
+    /// `fallback_regions`.
     Structural,
     /// No parser for this file type: a line and word diff.
     Text,
-    /// A parser exists but a limit was hit: a line and word diff.
-    /// `fallback_reason` says which limit.
+    /// A parser exists but a limit was hit: a line and word diff of the
+    /// whole file. `fallback_reason` says which limit.
     TextFallback,
     /// At least one side is binary: no line or token changes.
     Binary,
@@ -102,8 +103,15 @@ pub struct FileComparison {
     /// Detected language, such as "Rust"; `null` for plain text.
     pub language: Option<String>,
     pub mode: Mode,
+    /// Why all or part of the file was diffed line by line: for
+    /// `text_fallback`, or for `structural` with `fallback_regions`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fallback_reason: Option<String>,
+    /// Parts of a `structural` diff that were too large to diff as
+    /// syntax, so were diffed line by line. Their changed tokens are
+    /// words of a text diff, kind `normal`. Left out when empty.
+    #[serde(skip_serializing_if = "Vec::is_empty", default)]
+    pub fallback_regions: Vec<FallbackRegion>,
     /// False when the bytes changed but difftastic sees no change in
     /// the syntax, such as a reformat.
     pub syntactic_changes: bool,
@@ -119,6 +127,28 @@ pub struct FileComparison {
     /// non-UTF-8 files.
     pub functions: Option<Vec<FunctionChange>>,
     pub structural: Structural,
+}
+
+/// Lines diffed line by line within a structural diff, 1-based and
+/// inclusive on each side.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub struct FallbackRegion {
+    pub old_lines: LineSpan,
+    pub new_lines: LineSpan,
+}
+
+impl From<&api::FallbackRegion> for FallbackRegion {
+    fn from(r: &api::FallbackRegion) -> Self {
+        let span = |lines: &std::ops::Range<u32>| LineSpan {
+            start: lines.start + 1,
+            end: lines.end,
+        };
+        Self {
+            old_lines: span(&r.lhs_lines),
+            new_lines: span(&r.rhs_lines),
+        }
+    }
 }
 
 /// The output of one run: a versioned list of file comparisons.
@@ -214,7 +244,13 @@ pub fn compare(old: Input<'_>, new: Input<'_>, options: &Options) -> FileCompari
         _ => Status::Modified,
     };
 
+    let fallback_regions: Vec<FallbackRegion> =
+        diff.fallback_regions.iter().map(Into::into).collect();
     let (mode, fallback_reason) = match &diff.mode {
+        api::Mode::Structural if !fallback_regions.is_empty() => (
+            Mode::Structural,
+            Some("exceeded DFT_GRAPH_LIMIT in part of the file".to_owned()),
+        ),
         api::Mode::Structural => (Mode::Structural, None),
         api::Mode::Text => (Mode::Text, None),
         api::Mode::TextFallback { reason } => (Mode::TextFallback, Some(reason.clone())),
@@ -247,6 +283,7 @@ pub fn compare(old: Input<'_>, new: Input<'_>, options: &Options) -> FileCompari
         language: diff.language.map(str::to_owned),
         mode,
         fallback_reason,
+        fallback_regions,
         syntactic_changes: diff.has_syntactic_changes,
         change_kind: classify::classify(&diff, status, mode),
         line_hunks,

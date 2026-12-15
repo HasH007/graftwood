@@ -11,7 +11,7 @@ repository = "https://github.com/HasH007/graftwood"
 
 [workspace.dependencies]
 # The difftastic fork. Pinned by tag: see AGENTS.md, "The difftastic fork".
-graftwood-difft = { git = "https://github.com/HasH007/difftastic", tag = "0.72.0-gw.3" }
+graftwood-difft = { git = "https://github.com/HasH007/difftastic", tag = "0.72.0-gw.4" }
 
 graftwood-engine = { path = "engine" }
 graftwood-mcp = { path = "mcp" }

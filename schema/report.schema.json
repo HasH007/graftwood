@@ -70,7 +70,7 @@
           "const": "logic"
         },
         {
-          "description": "Changed, but not parsed, so the kind of change is unknown:\nplain text, a language without a parser, a file past\ndifftastic's limits, or a binary file.",
+          "description": "Changed, but not parsed, so the kind of change is unknown:\nplain text, a language without a parser, a file past\ndifftastic's limits, or a binary file. Also a file whose only\nchanges are in its `fallback_regions`.",
           "type": "string",
           "const": "unclassified"
         }
@@ -105,6 +105,22 @@
         }
       ]
     },
+    "FallbackRegion": {
+      "description": "Lines diffed line by line within a structural diff, 1-based and\ninclusive on each side.",
+      "type": "object",
+      "properties": {
+        "new_lines": {
+          "$ref": "#/definitions/LineSpan"
+        },
+        "old_lines": {
+          "$ref": "#/definitions/LineSpan"
+        }
+      },
+      "required": [
+        "old_lines",
+        "new_lines"
+      ]
+    },
     "FileComparison": {
       "description": "The comparison of one file.",
       "type": "object",
@@ -118,10 +134,18 @@
           ]
         },
         "fallback_reason": {
+          "description": "Why all or part of the file was diffed line by line: for\n`text_fallback`, or for `structural` with `fallback_regions`.",
           "type": [
             "string",
             "null"
           ]
+        },
+        "fallback_regions": {
+          "description": "Parts of a `structural` diff that were too large to diff as\nsyntax, so were diffed line by line. Their changed tokens are\nwords of a text diff, kind `normal`. Left out when empty.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FallbackRegion"
+          }
         },
         "functions": {
           "description": "Functions, methods, classes and similar definitions that changed,\nin new-file order, then removed ones in old-file order. `null` when\nthe language has no per-function support, or for binary or\nnon-UTF-8 files.",
@@ -349,7 +373,7 @@
       "description": "How the structural result was computed.",
       "oneOf": [
         {
-          "description": "Parsed and diffed as syntax trees.",
+          "description": "Parsed and diffed as syntax trees, except for any\n`fallback_regions`.",
           "type": "string",
           "const": "structural"
         },
@@ -359,7 +383,7 @@
           "const": "text"
         },
         {
-          "description": "A parser exists but a limit was hit: a line and word diff.\n`fallback_reason` says which limit.",
+          "description": "A parser exists but a limit was hit: a line and word diff of the\nwhole file. `fallback_reason` says which limit.",
           "type": "string",
           "const": "text_fallback"
         },

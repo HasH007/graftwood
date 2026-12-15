@@ -6,6 +6,8 @@
 //! without `ignore_comments`: ignored comments are compared by their
 //! text here.
 
+use std::ops::Range;
+
 use graftwood_difft::api::{self, Change, FileDiff};
 use serde::Serialize;
 
@@ -29,19 +31,32 @@ pub enum ChangeKind {
     Logic,
     /// Changed, but not parsed, so the kind of change is unknown:
     /// plain text, a language without a parser, a file past
-    /// difftastic's limits, or a binary file.
+    /// difftastic's limits, or a binary file. Also a file whose only
+    /// changes are in its `fallback_regions`.
     Unclassified,
 }
 
-pub(crate) fn classify(diff: &FileDiff, status: Status, mode: Mode) -> ChangeKind {
+pub(crate) fn classify<'a>(diff: &'a FileDiff, status: Status, mode: Mode) -> ChangeKind {
     if status == Status::Unchanged {
         return ChangeKind::Unchanged;
     }
     if mode != Mode::Structural {
         return ChangeKind::Unclassified;
     }
+    // A region diffed line by line holds words, not tokens: a change
+    // there could be to logic, comments or layout, so it is skipped.
+    let parsed = |tokens: &'a [api::Token], side: fn(&api::FallbackRegion) -> &Range<u32>| {
+        tokens.iter().filter(move |t| {
+            !diff
+                .fallback_regions
+                .iter()
+                .any(|r| side(r).contains(&t.span.line))
+        })
+    };
+    let old = parsed(&diff.lhs_tokens, |r| &r.lhs_lines);
+    let new = parsed(&diff.rhs_tokens, |r| &r.rhs_lines);
     let mut comments = false;
-    for token in diff.lhs_tokens.iter().chain(&diff.rhs_tokens) {
+    for token in old.chain(new) {
         // The unchanged part of a changed string counts: a string whose
         // whitespace changed is a different string.
         if !token.change.is_novel() || token.span.start_col == token.span.end_col {
@@ -52,6 +67,9 @@ pub(crate) fn classify(diff: &FileDiff, status: Status, mode: Mode) -> ChangeKin
         } else {
             return ChangeKind::Logic;
         }
+    }
+    if !diff.fallback_regions.is_empty() {
+        return ChangeKind::Unclassified;
     }
     if comments {
         return ChangeKind::Comments;
