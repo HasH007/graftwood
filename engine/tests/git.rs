@@ -138,34 +138,39 @@ fn a_branch_is_compared_with_where_it_forked() {
     git(&dir, &["checkout", "-q", "main"]);
     write(&dir, "shared.txt", "2\n");
     commit_all(&dir, "main moves on");
-    git(&dir, &["checkout", "-q", "feature"]);
+    let branch = |base: &str, head: Option<&str>| GitChanges::Branch {
+        base: base.into(),
+        head: head.map(Into::into),
+    };
 
-    // main's later change is not part of the branch.
+    // Not checked out: named as the head. main's later change is not
+    // part of the branch.
     assert_eq!(
-        changes(
-            &dir,
-            GitChanges::Branch {
-                base: "main".into()
-            }
-        ),
+        changes(&dir, branch("main", Some("feature"))),
+        ["a.rs modified", "feature.txt added"]
+    );
+    // The other way round: main's change since it forked from feature.
+    assert_eq!(
+        changes(&dir, branch("feature", Some("main"))),
+        ["shared.txt modified"]
+    );
+
+    git(&dir, &["checkout", "-q", "feature"]);
+    assert_eq!(
+        changes(&dir, branch("main", None)),
         ["a.rs modified", "feature.txt added"]
     );
     // An annotated tag works as a base too: it names a tag object, not
     // a commit.
     git(&dir, &["tag", "-a", "v1", "-m", "release", "main~1"]);
     assert_eq!(
-        changes(&dir, GitChanges::Branch { base: "v1".into() }),
+        changes(&dir, branch("v1", None)),
         ["a.rs modified", "feature.txt added"]
     );
-    let err = compare_git(
-        &dir,
-        &GitChanges::Branch {
-            base: "nope".into(),
-        },
-        &Options::default(),
-    )
-    .unwrap_err();
-    assert!(err.to_string().starts_with("nope:"), "{err}");
+    for (base, head) in [("nope", None), ("main", Some("nope"))] {
+        let err = compare_git(&dir, &branch(base, head), &Options::default()).unwrap_err();
+        assert!(err.to_string().starts_with("nope:"), "{err}");
+    }
 }
 
 #[test]
@@ -207,6 +212,7 @@ fn the_repository_root_branch_and_default_base() {
     let info = git_repository(&dir).unwrap();
     assert_eq!(info.branch.as_deref(), Some("feature/x"));
     assert_eq!(info.default_base.as_deref(), Some("main"));
+    assert_eq!(info.branches, ["feature/x", "main"]);
 
     git(&dir, &["switch", "-q", "--detach"]);
     assert_eq!(git_repository(&dir).unwrap().branch, None);

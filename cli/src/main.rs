@@ -134,6 +134,11 @@ enum Command {
         #[arg(long, value_name = "BASE")]
         base: Option<String>,
 
+        /// With --base: check BRANCH's changes instead of the checked-out
+        /// branch's. It needn't be checked out.
+        #[arg(long, value_name = "BRANCH", requires = "base")]
+        branch: Option<String>,
+
         /// Print the result as versioned JSON.
         #[arg(long)]
         json: bool,
@@ -163,6 +168,11 @@ enum Command {
         /// any revision (`git diff BASE...HEAD`).
         #[arg(long, value_name = "BASE")]
         base: Option<String>,
+
+        /// With --base: BRANCH's changes instead of the checked-out
+        /// branch's (`git diff BASE...BRANCH`). It needn't be checked out.
+        #[arg(long, value_name = "BRANCH", requires = "base")]
+        branch: Option<String>,
 
         /// Print the result as versioned JSON (see `schema_version`).
         #[arg(long)]
@@ -217,12 +227,13 @@ fn run(cli: Cli) -> anyhow::Result<ExitCode> {
             staged,
             head,
             base,
+            branch,
             json,
             exit_code,
             ignore_comments,
         }) => {
             let changes = match (base, staged, head) {
-                (Some(base), _, _) => GitChanges::Branch { base },
+                (Some(base), _, _) => GitChanges::Branch { base, head: branch },
                 (None, true, _) => GitChanges::Staged,
                 (None, false, true) => GitChanges::Uncommitted,
                 (None, false, false) => GitChanges::Unstaged,
@@ -237,11 +248,12 @@ fn run(cli: Cli) -> anyhow::Result<ExitCode> {
             definitions,
             staged,
             base,
+            branch,
             json,
             ignore_comments,
         }) => {
             let changes = match (base, staged) {
-                (Some(base), _) => GitChanges::Branch { base },
+                (Some(base), _) => GitChanges::Branch { base, head: branch },
                 (None, true) => GitChanges::Staged,
                 (None, false) => GitChanges::Uncommitted,
             };

@@ -295,6 +295,23 @@ fn check_scope_lists_what_the_task_did_not_allow() {
 
     let nothing = call("check_scope", json!({ "path": dir }));
     assert_eq!(nothing["isError"], true);
+
+    // An agent's branch, checked without checking it out.
+    git(&dir, &["switch", "-q", "-c", "agent"]);
+    git(&dir, &["commit", "-q", "-am", "agent work"]);
+    git(&dir, &["switch", "-q", "main"]);
+    let branch = call(
+        "check_scope",
+        json!({ "path": dir, "definitions": ["a"], "changes": "branch", "base": "main", "branch": "agent" }),
+    );
+    let outside = &branch["structuredContent"]["outside"];
+    assert_eq!(outside.as_array().unwrap().len(), 1, "{branch}");
+    assert_eq!(outside[0]["definition"], "b");
+    let wrong = call(
+        "check_scope",
+        json!({ "path": dir, "definitions": ["a"], "branch": "agent" }),
+    );
+    assert_eq!(wrong["isError"], true);
 }
 
 #[test]

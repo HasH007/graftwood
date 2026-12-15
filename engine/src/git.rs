@@ -21,9 +21,11 @@ pub enum GitChanges {
     Unstaged,
     /// The index against `HEAD`: what `git diff --staged` shows.
     Staged,
-    /// `HEAD` against where it forked from `base`, a branch name or any
-    /// revision: what `git diff base...HEAD` shows.
-    Branch { base: String },
+    /// A branch's changes since it forked from `base`: what
+    /// `git diff base...head` shows. Both are branch names or any
+    /// revision; `head` is `None` for the checked-out branch, `HEAD`.
+    /// The branch needn't be checked out.
+    Branch { base: String, head: Option<String> },
 }
 
 /// Compares the changes in the repository that contains `path`.
@@ -79,17 +81,12 @@ pub fn git_changed_files(path: &Path, changes: &GitChanges) -> io::Result<Vec<Gi
             let index = repo.index_or_empty().map_err(other)?;
             changed(&repo, &head, &entries(&index))?
         }
-        GitChanges::Branch { base } => {
-            let head = repo.head_id().map_err(other)?.detach();
-            // Peeled to a commit: an annotated tag names a tag object.
-            let base_id = repo
-                .rev_parse_single(base.as_str())
-                .map_err(|e| io::Error::new(io::ErrorKind::NotFound, format!("{base}: {e}")))?
-                .object()
-                .map_err(other)?
-                .peel_to_commit()
-                .map_err(|e| other(format!("{base} isn't a commit: {e}")))?
-                .id;
+        GitChanges::Branch { base, head } => {
+            let head = match head {
+                Some(head) => commit_id(&repo, head)?,
+                None => repo.head_id().map_err(other)?.detach(),
+            };
+            let base_id = commit_id(&repo, base)?;
             let fork = repo.merge_base(base_id, head).map_err(other)?.detach();
             changed(
                 &repo,
@@ -104,6 +101,19 @@ pub fn git_changed_files(path: &Path, changes: &GitChanges) -> io::Result<Vec<Gi
         .collect())
 }
 
+/// The commit a revision names. Peeled: an annotated tag names a tag
+/// object, not a commit.
+fn commit_id(repo: &gix::Repository, rev: &str) -> io::Result<gix::ObjectId> {
+    Ok(repo
+        .rev_parse_single(rev)
+        .map_err(|e| io::Error::new(io::ErrorKind::NotFound, format!("{rev}: {e}")))?
+        .object()
+        .map_err(other)?
+        .peel_to_commit()
+        .map_err(|e| other(format!("{rev} isn't a commit: {e}")))?
+        .id)
+}
+
 /// Where a repository is and what is checked out.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct GitRepository {
@@ -115,6 +125,8 @@ pub struct GitRepository {
     /// The branch to compare a feature branch with by default: `main`,
     /// or else `master`, if one exists locally.
     pub default_base: Option<String>,
+    /// Every local branch's short name, sorted.
+    pub branches: Vec<String>,
 }
 
 /// Finds the repository that contains `path`.
@@ -139,10 +151,21 @@ pub fn git_repository(path: &Path) -> io::Result<GitRepository> {
             break;
         }
     }
+    let mut branches = Vec::new();
+    for reference in repo
+        .references()
+        .map_err(other)?
+        .local_branches()
+        .map_err(other)?
+    {
+        branches.push(reference.map_err(other)?.name().shorten().to_string());
+    }
+    branches.sort();
     Ok(GitRepository {
         root: std::path::absolute(root)?,
         branch,
         default_base,
+        branches,
     })
 }
 

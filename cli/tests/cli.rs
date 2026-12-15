@@ -278,6 +278,21 @@ fn git_compares_uncommitted_staged_and_branch_changes() {
         ["a.rs \"modified\""]
     );
 
+    // A branch that isn't checked out: main has nothing since feature
+    // forked from it, and feature from main is what HEAD showed.
+    git(&dir, &["switch", "-q", "-c", "other"]);
+    assert_eq!(
+        files(&["git", "--base", "main", "--branch", "feature", "--json"]),
+        ["a.rs \"modified\""]
+    );
+    assert_eq!(
+        files(&["git", "--base", "feature", "--branch", "main", "--json"]),
+        Vec::<String>::new()
+    );
+    let no_base = run(&dir, &["git", "--branch", "feature"]);
+    assert_eq!(no_base.status.code(), Some(2));
+    git(&dir, &["switch", "-q", "feature"]);
+
     let text = run(&dir, &["git", "--base", "main", "--exit-code"]);
     assert_eq!(text.status.code(), Some(1));
     assert!(stdout(&text).starts_with("--- a.rs\n+++ a.rs\n"));

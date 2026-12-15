@@ -161,7 +161,9 @@ enum Changes {
     Unstaged,
     /// The index against HEAD: what `git diff --staged` shows.
     Staged,
-    /// HEAD against where it forked from `base`: `git diff base...HEAD`.
+    /// A branch's changes since it forked from `base`:
+    /// `git diff base...branch`. The checked-out branch unless `branch`
+    /// names another.
     Branch,
 }
 
@@ -177,6 +179,11 @@ struct GitChangesArgs {
     /// `branch`. Usually `main`.
     #[serde(default)]
     base: Option<String>,
+    /// The branch to review, when `changes` is `branch`: an agent's
+    /// branch, say. It needn't be checked out. Default: the checked-out
+    /// branch.
+    #[serde(default)]
+    branch: Option<String>,
     /// Only these files, or the files under these folders: paths
     /// relative to the repository root, with `/`.
     #[serde(default)]
@@ -220,6 +227,10 @@ struct CheckScopeArgs {
     /// The branch to compare with, when `changes` is `branch`.
     #[serde(default)]
     base: Option<String>,
+    /// The branch to check, when `changes` is `branch`. It needn't be
+    /// checked out. Default: the checked-out branch.
+    #[serde(default)]
+    branch: Option<String>,
     /// Ignore comment-only changes too, like formatting.
     #[serde(default)]
     ignore_comments: bool,
@@ -277,12 +288,19 @@ struct ApplyEditsArgs {
 }
 
 /// The engine's choice of changes, from a tool's arguments.
-fn which(changes: Changes, base: Option<String>) -> Result<GitChanges, String> {
+fn which(
+    changes: Changes,
+    base: Option<String>,
+    branch: Option<String>,
+) -> Result<GitChanges, String> {
+    if branch.is_some() && !matches!(changes, Changes::Branch) {
+        return Err("branch needs changes: \"branch\" and a base".into());
+    }
     Ok(match (changes, base) {
         (Changes::Uncommitted, _) => GitChanges::Uncommitted,
         (Changes::Unstaged, _) => GitChanges::Unstaged,
         (Changes::Staged, _) => GitChanges::Staged,
-        (Changes::Branch, Some(base)) => GitChanges::Branch { base },
+        (Changes::Branch, Some(base)) => GitChanges::Branch { base, head: branch },
         (Changes::Branch, None) => {
             return Err("give base, such as \"main\", to compare a branch".into());
         }
@@ -293,7 +311,7 @@ fn check_scope(args: CheckScopeArgs) -> Result<Value, String> {
     if args.files.is_empty() && args.definitions.is_empty() {
         return Err("give files, definitions or both: what the task may change".into());
     }
-    let changes = which(args.changes, args.base)?;
+    let changes = which(args.changes, args.base, args.branch)?;
     let options = Options {
         ignore_comments: args.ignore_comments,
     };
@@ -329,7 +347,7 @@ fn apply_edits(args: ApplyEditsArgs) -> Result<Value, String> {
 }
 
 fn git_changes(args: GitChangesArgs) -> Result<Value, String> {
-    let changes = which(args.changes, args.base)?;
+    let changes = which(args.changes, args.base, args.branch)?;
     let options = Options {
         ignore_comments: args.ignore_comments,
     };
