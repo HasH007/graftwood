@@ -12,6 +12,7 @@ expression: stdout(&output)
       "language": "Rust",
       "mode": "structural",
       "syntactic_changes": true,
+      "change_kind": "logic",
       "line_hunks": [
         {
           "id": "92cacac46c",

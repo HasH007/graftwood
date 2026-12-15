@@ -12,6 +12,7 @@ expression: "Report::new(vec![comparison])"
       "language": "Scala",
       "mode": "structural",
       "syntactic_changes": false,
+      "change_kind": "unchanged",
       "line_hunks": [],
       "functions": null,
       "structural": {

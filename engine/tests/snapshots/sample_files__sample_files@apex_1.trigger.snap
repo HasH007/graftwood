@@ -12,6 +12,7 @@ expression: "Report::new(vec![comparison])"
       "language": "Apex",
       "mode": "structural",
       "syntactic_changes": false,
+      "change_kind": "formatting",
       "line_hunks": [
         {
           "id": "9fc9af9693",

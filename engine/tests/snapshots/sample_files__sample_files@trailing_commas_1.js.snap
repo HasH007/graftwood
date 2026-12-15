@@ -12,6 +12,7 @@ expression: "Report::new(vec![comparison])"
       "language": "JavaScript",
       "mode": "structural",
       "syntactic_changes": false,
+      "change_kind": "formatting",
       "line_hunks": [
         {
           "id": "39425ca3ca",

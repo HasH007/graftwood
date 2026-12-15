@@ -12,6 +12,7 @@ expression: "Report::new(vec![comparison])"
       "language": "TOML",
       "mode": "structural",
       "syntactic_changes": true,
+      "change_kind": "logic",
       "line_hunks": [
         {
           "id": "799ca6073d",

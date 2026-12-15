@@ -80,6 +80,10 @@ The JSON holds, for each file:
 - `status`, `language` and `mode` (`structural`, `text`,
   `text_fallback` or `binary`);
 - `syntactic_changes`: false when only formatting changed;
+- `change_kind`: `logic`, `comments` (only comments changed),
+  `formatting` (only layout), `unchanged`, or `unclassified` for a file
+  that wasn't parsed (plain text, binary). Text output marks
+  comment-only and formatting-only files;
 - `line_hunks`: the line diff, each hunk with a stable `id`;
 - `functions`: each function, method, class or similar definition
   that was added, removed, renamed, moved, or had its signature or

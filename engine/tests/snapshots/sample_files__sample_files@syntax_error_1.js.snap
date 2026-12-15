@@ -13,6 +13,7 @@ expression: "Report::new(vec![comparison])"
       "mode": "text_fallback",
       "fallback_reason": "2 JavaScript parse errors, exceeded DFT_PARSE_ERROR_LIMIT, first at 3:1",
       "syntactic_changes": true,
+      "change_kind": "unclassified",
       "line_hunks": [
         {
           "id": "72ade9d773",

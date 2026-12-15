@@ -12,6 +12,7 @@ expression: "Report::new(vec![comparison])"
       "language": "XML",
       "mode": "structural",
       "syntactic_changes": true,
+      "change_kind": "logic",
       "line_hunks": [
         {
           "id": "67d30ed639",

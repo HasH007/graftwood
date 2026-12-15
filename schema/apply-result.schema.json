@@ -52,6 +52,36 @@
         "lines"
       ]
     },
+    "ChangeKind": {
+      "description": "What kind of change a file holds.",
+      "oneOf": [
+        {
+          "description": "The bytes are the same.",
+          "type": "string",
+          "const": "unchanged"
+        },
+        {
+          "description": "Only layout changed: whitespace, line breaks and indentation\nbetween tokens. Whitespace inside a string is logic.",
+          "type": "string",
+          "const": "formatting"
+        },
+        {
+          "description": "Only comments changed, perhaps with formatting. Doc comments\ncount as comments; Python docstrings are strings, so logic.",
+          "type": "string",
+          "const": "comments"
+        },
+        {
+          "description": "The code itself changed. An added or removed file is logic\nunless it holds only comments.",
+          "type": "string",
+          "const": "logic"
+        },
+        {
+          "description": "Changed, but not parsed, so the kind of change is unknown:\nplain text, a language without a parser, a file past\ndifftastic's limits, or a binary file.",
+          "type": "string",
+          "const": "unclassified"
+        }
+      ]
+    },
     "DefinitionKind": {
       "description": "What a definition is.",
       "oneOf": [
@@ -121,6 +151,14 @@
       "description": "The comparison of one file.",
       "type": "object",
       "properties": {
+        "change_kind": {
+          "description": "Whether the change is to logic, only to comments, or only to\nformatting. The same with or without `ignore_comments`.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/ChangeKind"
+            }
+          ]
+        },
         "fallback_reason": {
           "type": [
             "string",
@@ -183,6 +221,7 @@
         "status",
         "mode",
         "syntactic_changes",
+        "change_kind",
         "line_hunks",
         "structural"
       ]

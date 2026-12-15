@@ -237,6 +237,7 @@ fn git_changes_can_be_an_overview_or_just_some_paths() {
     assert_eq!(paths(&overview), ["Cargo.lock", "src/a.rs", "src/ab.rs"]);
     let a = &overview["structuredContent"]["files"][1];
     assert_eq!(a["hunk_count"], 1);
+    assert_eq!(a["change_kind"], "logic");
     assert!(a.get("line_hunks").is_none());
     assert_eq!(a["functions"][0]["name"], "a");
 

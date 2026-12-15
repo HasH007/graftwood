@@ -12,6 +12,7 @@ expression: "Report::new(vec![comparison])"
       "language": "Objective-C",
       "mode": "structural",
       "syntactic_changes": true,
+      "change_kind": "logic",
       "line_hunks": [
         {
           "id": "a611e4a41c",

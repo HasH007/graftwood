@@ -19,6 +19,7 @@
 //! call it the same way.
 
 mod apply;
+mod classify;
 mod folders;
 mod functions;
 mod git;
@@ -33,6 +34,7 @@ use graftwood_difft::api;
 use serde::Serialize;
 
 pub use apply::{Edit, EditError, EditOptions, EditResult, EditedFile, apply_edits};
+pub use classify::ChangeKind;
 pub use folders::{
     EntryInfo, EntryKind, FolderEntry, FolderOptions, FolderReport, compare_folders,
 };
@@ -105,6 +107,9 @@ pub struct FileComparison {
     /// False when the bytes changed but difftastic sees no change in
     /// the syntax, such as a reformat.
     pub syntactic_changes: bool,
+    /// Whether the change is to logic, only to comments, or only to
+    /// formatting. The same with or without `ignore_comments`.
+    pub change_kind: ChangeKind,
     /// The line diff for Standard mode. Empty for binary files and for
     /// text that is not UTF-8.
     pub line_hunks: Vec<LineHunk>,
@@ -243,6 +248,7 @@ pub fn compare(old: Input<'_>, new: Input<'_>, options: &Options) -> FileCompari
         mode,
         fallback_reason,
         syntactic_changes: diff.has_syntactic_changes,
+        change_kind: classify::classify(&diff, status, mode),
         line_hunks,
         functions,
         structural: Structural::from_diff(&diff),

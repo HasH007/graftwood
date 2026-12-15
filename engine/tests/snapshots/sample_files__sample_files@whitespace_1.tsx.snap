@@ -12,6 +12,7 @@ expression: "Report::new(vec![comparison])"
       "language": "TypeScript TSX",
       "mode": "structural",
       "syntactic_changes": true,
+      "change_kind": "logic",
       "line_hunks": [
         {
           "id": "35a60da123",

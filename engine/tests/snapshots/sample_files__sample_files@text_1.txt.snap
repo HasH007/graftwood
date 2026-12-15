@@ -12,6 +12,7 @@ expression: "Report::new(vec![comparison])"
       "language": null,
       "mode": "text",
       "syntactic_changes": true,
+      "change_kind": "unclassified",
       "line_hunks": [
         {
           "id": "b90151a792",

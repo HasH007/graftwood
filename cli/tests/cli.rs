@@ -381,3 +381,19 @@ fn apply_reads_edits_from_a_file_or_stdin() {
     assert!(err.contains("edit 1: find doesn't occur in main"), "{err}");
     assert_eq!(fs::read_to_string(dir.join("a.rs")).unwrap(), B);
 }
+
+#[test]
+fn text_output_marks_comment_and_formatting_only_files() {
+    let commented = A.replace("let x = 1;", "let x = 1; // one");
+    let reformatted = A.replace("    let x = 1;\n", "    let x =\n        1;\n");
+    let dir = fixture(
+        "change_kind",
+        &[("a.rs", A), ("c.rs", &commented), ("f.rs", &reformatted)],
+    );
+    let output = run(&dir, &["a.rs", "c.rs"]);
+    assert!(stdout(&output).contains("+++ c.rs\n# Comments only.\n"));
+    let output = run(&dir, &["a.rs", "f.rs"]);
+    assert!(stdout(&output).contains("+++ f.rs\n# Formatting only: no syntactic changes.\n"));
+    let output = run(&dir, &["a.rs", "c.rs", "--json"]);
+    assert!(stdout(&output).contains("\"change_kind\": \"comments\""));
+}

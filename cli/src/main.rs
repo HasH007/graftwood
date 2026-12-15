@@ -9,9 +9,9 @@ use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
 use graftwood_engine::{
-    Edit, EditOptions, EditResult, FileComparison, FolderOptions, FolderReport, GitChanges,
-    LineRange, Mode, Options, Report, Scope, ScopeReason, ScopeReport, Status, apply_edits,
-    check_scope, compare_files, compare_folders, compare_git,
+    ChangeKind, Edit, EditOptions, EditResult, FileComparison, FolderOptions, FolderReport,
+    GitChanges, LineRange, Mode, Options, Report, Scope, ScopeReason, ScopeReport, Status,
+    apply_edits, check_scope, compare_files, compare_folders, compare_git,
 };
 
 /// Exit status when `--exit-code` is given and the files differ.
@@ -496,8 +496,10 @@ fn print_file(out: &mut impl Write, file: &FileComparison) -> io::Result<()> {
 
     writeln!(out, "--- {old}")?;
     writeln!(out, "+++ {new}")?;
-    if !file.syntactic_changes {
-        writeln!(out, "# No syntactic changes: formatting only.")?;
+    match file.change_kind {
+        ChangeKind::Formatting => writeln!(out, "# Formatting only: no syntactic changes.")?,
+        ChangeKind::Comments => writeln!(out, "# Comments only.")?,
+        _ => {}
     }
     for hunk in &file.line_hunks {
         writeln!(

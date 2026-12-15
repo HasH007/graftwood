@@ -27,9 +27,10 @@ const TOOLS: &[Tool] = &[
             every uncommitted change, staged or not, plus untracked files (the working tree \
             against HEAD). Also the unstaged or staged changes alone, or a branch's changes \
             since it forked from a base branch. Reads the repository directly; no git \
-            install is needed. For a large change, call it with hunks: false for an \
-            overview of files and changed definitions, then with paths for the files you \
-            need in full.",
+            install is needed. Each file's change_kind says whether its change is to \
+            logic, only to comments, or only to formatting. For a large change, call it \
+            with hunks: false for an overview of files and changed definitions, then with \
+            paths for the files you need in full.",
         input_schema: schema::<GitChangesArgs>,
         run: |args| git_changes(parse(args)?),
         read_only: true,

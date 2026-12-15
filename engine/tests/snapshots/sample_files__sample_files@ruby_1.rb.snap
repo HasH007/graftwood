@@ -12,6 +12,7 @@ expression: "Report::new(vec![comparison])"
       "language": "Ruby",
       "mode": "structural",
       "syntactic_changes": true,
+      "change_kind": "logic",
       "line_hunks": [
         {
           "id": "9d4d3240ac",
