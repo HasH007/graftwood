@@ -38,6 +38,7 @@ graftwood-diff git                     # unstaged changes (`git diff`), untracke
 graftwood-diff git --staged            # what `git diff --staged` shows
 graftwood-diff git --head              # staged and unstaged together: `git diff HEAD`
 graftwood-diff git --base main         # this branch since it forked from main
+graftwood-diff git --base main --branch agent/x   # another branch, not checked out
 graftwood-diff check --files 'src/auth/**' --definitions refresh_token
                                        # changes outside what a task allowed; exit 1 if any
 graftwood-diff apply edits.json        # apply edits an agent wrote; --dry-run to preview
@@ -49,7 +50,8 @@ outside any definition (imports, top-level code), or a whole file. A
 name allows qualified forms (`refresh_token` allows
 `Token::refresh_token`), a container allows what's inside it, and
 `src/auth/token.rs#refresh_token` limits a name to some files.
-Formatting-only changes are ignored. `--staged` and `--base` check
+Formatting-only changes are ignored. `--staged` and `--base` (with
+`--branch` for a branch that isn't checked out) check
 other changes; `--json` prints a report whose schema is
 [`schema/scope-report.schema.json`](schema/scope-report.schema.json).
 
@@ -118,7 +120,8 @@ Its tools:
 
 - `git_changes`: a repository's changes, file by file. By default
   everything uncommitted (the working tree against HEAD, untracked
-  files included); also `unstaged`, `staged`, or `branch` with a `base`. For a large change,
+  files included); also `unstaged`, `staged`, or `branch` with a `base`
+  (plus `branch` to review one that isn't checked out). For a large change,
   `hunks: false` gives an overview (files and changed definitions) and
   `paths` fetches only the files named.
 - `check_scope`: the same check as `graftwood-diff check`; worth
