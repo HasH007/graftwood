@@ -1,16 +1,17 @@
 //! `graftwood-diff`: compare two files structurally and line by line,
 //! list the files that differ between two folders, or compare the
-//! changes in a Git repository.
+//! changes in a Git repository, check them against a task's scope, or
+//! apply edits an agent wrote.
 
-use std::io::{self, Write};
+use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
 use graftwood_engine::{
-    FileComparison, FolderOptions, FolderReport, GitChanges, LineRange, Mode, Options, Report,
-    Scope, ScopeReason, ScopeReport, Status, check_scope, compare_files, compare_folders,
-    compare_git,
+    Edit, EditOptions, EditResult, FileComparison, FolderOptions, FolderReport, GitChanges,
+    LineRange, Mode, Options, Report, Scope, ScopeReason, ScopeReport, Status, apply_edits,
+    check_scope, compare_files, compare_folders, compare_git,
 };
 
 /// Exit status when `--exit-code` is given and the files differ.
@@ -62,11 +63,43 @@ enum Command {
     /// Print the JSON Schema of the `--json` output.
     Schema {
         /// The schema of the output for two folders instead.
-        #[arg(long, conflicts_with = "scope")]
+        #[arg(long, group = "output")]
         folders: bool,
         /// The schema of `check --json` instead.
-        #[arg(long)]
+        #[arg(long, group = "output")]
         scope: bool,
+        /// The schema of `apply --json` instead.
+        #[arg(long, group = "output")]
+        apply: bool,
+    },
+    /// Apply edits: each names a file, optionally a definition in it,
+    /// the exact text to replace there (which must occur once) and its
+    /// replacement. Every edit applies or none does. Files Git can't
+    /// restore are first copied to `.graftwood/backups/`.
+    ///
+    /// The edits are JSON, a list or `{"edits": [...]}`, of
+    /// `{"path", "definition"?, "find", "replace"}`.
+    Apply {
+        /// The JSON file of edits; `-` reads standard input.
+        #[arg(default_value = "-")]
+        edits: PathBuf,
+
+        /// The folder edit paths are relative to.
+        #[arg(long, default_value = ".")]
+        root: PathBuf,
+
+        /// Check the edits and show the result without writing.
+        #[arg(long)]
+        dry_run: bool,
+
+        /// Write even if the result has syntax errors the original
+        /// didn't have.
+        #[arg(long)]
+        allow_syntax_errors: bool,
+
+        /// Print the result as versioned JSON.
+        #[arg(long)]
+        json: bool,
     },
     /// Check that a repository's changes stay within what a task
     /// allowed: some files, some definitions. Lists every change outside
@@ -162,11 +195,17 @@ fn run(cli: Cli) -> anyhow::Result<ExitCode> {
             graftwood_mcp::run().map_err(anyhow::Error::msg)?;
             return Ok(ExitCode::SUCCESS);
         }
-        Some(Command::Schema { folders, scope }) => {
+        Some(Command::Schema {
+            folders,
+            scope,
+            apply,
+        }) => {
             let schema = if folders {
                 graftwood_engine::folder_json_schema()
             } else if scope {
                 graftwood_engine::scope_json_schema()
+            } else if apply {
+                graftwood_engine::apply_json_schema()
             } else {
                 graftwood_engine::json_schema()
             };
@@ -220,6 +259,28 @@ fn run(cli: Cli) -> anyhow::Result<ExitCode> {
             } else {
                 ExitCode::from(EXIT_CHANGES)
             });
+        }
+        Some(Command::Apply {
+            edits,
+            root,
+            dry_run,
+            allow_syntax_errors,
+            json,
+        }) => {
+            let edits = read_edits(&edits)?;
+            let options = EditOptions {
+                dry_run,
+                allow_syntax_errors,
+            };
+            let result = apply_edits(&root, &edits, &options)?;
+            let mut out = io::stdout().lock();
+            if json {
+                serde_json::to_writer_pretty(&mut out, &result)?;
+                writeln!(out)?;
+            } else {
+                print_applied(&mut out, &result)?;
+            }
+            return Ok(ExitCode::SUCCESS);
         }
         None => {}
     }
@@ -303,6 +364,52 @@ fn print_folders(out: &mut impl Write, report: &FolderReport) -> io::Result<()> 
             Status::Removed => 'D',
         };
         writeln!(out, "{mark} {}", entry.path)?;
+    }
+    Ok(())
+}
+
+/// Edits as JSON from a file or `-` for standard input: a list, or an
+/// object whose `edits` is one (the MCP tool's shape).
+fn read_edits(path: &Path) -> anyhow::Result<Vec<Edit>> {
+    #[derive(serde::Deserialize)]
+    #[serde(untagged)]
+    enum Edits {
+        List(Vec<Edit>),
+        Object { edits: Vec<Edit> },
+    }
+    let text = if path == Path::new("-") {
+        let mut text = String::new();
+        io::stdin().read_to_string(&mut text)?;
+        text
+    } else {
+        std::fs::read_to_string(path).map_err(|e| anyhow::anyhow!("{}: {e}", path.display()))?
+    };
+    let edits = serde_json::from_str(&text).map_err(|e| {
+        anyhow::anyhow!(
+            "the edits must be JSON: a list of {{\"path\", \"definition\"?, \"find\", \"replace\"}} ({e})"
+        )
+    })?;
+    Ok(match edits {
+        Edits::List(edits) | Edits::Object { edits } => edits,
+    })
+}
+
+/// A line per file (its edits, and where the original was backed up),
+/// then the file's diff.
+fn print_applied(out: &mut impl Write, result: &EditResult) -> io::Result<()> {
+    let verb = if result.dry_run {
+        "Would apply"
+    } else {
+        "Applied"
+    };
+    for file in &result.files {
+        let edits = if file.edits == 1 { "edit" } else { "edits" };
+        write!(out, "{verb} {} {edits} to {}", file.edits, file.path)?;
+        match &file.backup {
+            Some(backup) => writeln!(out, " (original backed up to {backup})")?,
+            None => writeln!(out)?,
+        }
+        print_file(out, &file.comparison)?;
     }
     Ok(())
 }

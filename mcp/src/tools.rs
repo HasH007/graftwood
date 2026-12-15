@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use graftwood_engine::{FolderOptions, GitChanges, Options, Scope};
+use graftwood_engine::{Edit, EditOptions, FolderOptions, GitChanges, Options, Scope};
 use schemars::{JsonSchema, schema_for};
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
@@ -15,6 +15,8 @@ struct Tool {
     description: &'static str,
     input_schema: fn() -> Value,
     run: fn(Value) -> Result<Value, String>,
+    /// Whether it only reads. The one tool that doesn't writes files.
+    read_only: bool,
 }
 
 const TOOLS: &[Tool] = &[
@@ -30,6 +32,7 @@ const TOOLS: &[Tool] = &[
             need in full.",
         input_schema: schema::<GitChangesArgs>,
         run: |args| git_changes(parse(args)?),
+        read_only: true,
     },
     Tool {
         name: "check_scope",
@@ -42,6 +45,7 @@ const TOOLS: &[Tool] = &[
             change; run it before reporting a task done.",
         input_schema: schema::<CheckScopeArgs>,
         run: |args| check_scope(parse(args)?),
+        read_only: true,
     },
     Tool {
         name: "compare_files",
@@ -50,6 +54,7 @@ const TOOLS: &[Tool] = &[
             the definitions that changed (functions, methods, classes, JSON and YAML keys).",
         input_schema: schema::<CompareFilesArgs>,
         run: |args| compare_files(parse(args)?),
+        read_only: true,
     },
     Tool {
         name: "compare_folders",
@@ -60,6 +65,22 @@ const TOOLS: &[Tool] = &[
             Use compare_files on a modified pair to see what changed inside it.",
         input_schema: schema::<CompareFoldersArgs>,
         run: |args| compare_folders(parse(args)?),
+        read_only: true,
+    },
+    Tool {
+        name: "apply_edits",
+        title: "Edit files by quoting code",
+        description: "Edit files: each edit names a file, optionally a definition in it \
+            (`Token::refresh` or just `refresh`), the exact text to replace there, which \
+            must occur exactly once, and its replacement. Edits apply in order and all or \
+            none: one that fails changes nothing and says why (text not found, found \
+            twice, an unknown or ambiguous definition). A result with new syntax errors \
+            is refused. Writes directly, with Git as the undo; a file Git can't restore \
+            (untracked, or with uncommitted changes) is first copied to \
+            .graftwood/backups. Returns each file's diff. Use dry_run to preview.",
+        input_schema: schema::<ApplyEditsArgs>,
+        run: |args| apply_edits(parse(args)?),
+        read_only: false,
     },
 ];
 
@@ -73,7 +94,16 @@ pub fn list() -> Vec<Value> {
                 "title": tool.title,
                 "description": tool.description,
                 "inputSchema": (tool.input_schema)(),
-                "annotations": { "readOnlyHint": true, "openWorldHint": false },
+                "annotations": if tool.read_only {
+                    json!({ "readOnlyHint": true, "openWorldHint": false })
+                } else {
+                    json!({
+                        "readOnlyHint": false,
+                        "destructiveHint": true,
+                        "idempotentHint": false,
+                        "openWorldHint": false,
+                    })
+                },
             })
         })
         .collect()
@@ -226,6 +256,25 @@ struct CompareFoldersArgs {
     include_unchanged: bool,
 }
 
+#[derive(Debug, Deserialize, JsonSchema)]
+struct ApplyEditsArgs {
+    /// The folder edit paths are relative to, usually the repository
+    /// root: absolute, or relative to the server's working directory.
+    root: String,
+    /// The edits, applied in order.
+    edits: Vec<Edit>,
+    /// Check the edits and return the diffs without writing anything.
+    #[serde(default)]
+    dry_run: bool,
+    /// Write even if the result has syntax errors the original didn't.
+    #[serde(default)]
+    allow_syntax_errors: bool,
+    /// Also return each file's token-level structural diff. Large;
+    /// rarely needed.
+    #[serde(default)]
+    include_structural: bool,
+}
+
 /// The engine's choice of changes, from a tool's arguments.
 fn which(changes: Changes, base: Option<String>) -> Result<GitChanges, String> {
     Ok(match (changes, base) {
@@ -255,6 +304,27 @@ fn check_scope(args: CheckScopeArgs) -> Result<Value, String> {
     };
     let result = graftwood_engine::check_scope(&report, &scope).map_err(|e| e.to_string())?;
     serde_json::to_value(&result).map_err(|e| e.to_string())
+}
+
+fn apply_edits(args: ApplyEditsArgs) -> Result<Value, String> {
+    if args.edits.is_empty() {
+        return Err("give at least one edit".into());
+    }
+    let options = EditOptions {
+        dry_run: args.dry_run,
+        allow_syntax_errors: args.allow_syntax_errors,
+    };
+    let result = graftwood_engine::apply_edits(Path::new(&args.root), &args.edits, &options)
+        .map_err(|e| e.to_string())?;
+    let mut value = serde_json::to_value(&result).map_err(|e| e.to_string())?;
+    if !args.include_structural {
+        for file in files_mut(&mut value) {
+            if let Some(comparison) = file.get_mut("comparison").and_then(Value::as_object_mut) {
+                comparison.remove("structural");
+            }
+        }
+    }
+    Ok(value)
 }
 
 fn git_changes(args: GitChangesArgs) -> Result<Value, String> {

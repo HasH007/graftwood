@@ -10,13 +10,15 @@
 //! [`compare_folders`] lists which files differ between two folders, and
 //! [`compare_git`] compares the changes in a Git repository;
 //! [`git_repository`] says where it is and what is checked out.
-//! [`check_scope`] finds the changes outside what a task allowed.
+//! [`check_scope`] finds the changes outside what a task allowed, and
+//! [`apply_edits`] makes edits located by definition and quoted code.
 //!
 //! Every result serializes to the versioned JSON schema
 //! ([`SCHEMA_VERSION`]) that `graftwood-diff --json` prints. This crate
 //! has no UI code: the CLI, the MCP server and the desktop app all
 //! call it the same way.
 
+mod apply;
 mod folders;
 mod functions;
 mod git;
@@ -30,6 +32,7 @@ use std::path::Path;
 use graftwood_difft::api;
 use serde::Serialize;
 
+pub use apply::{Edit, EditError, EditOptions, EditResult, EditedFile, apply_edits};
 pub use folders::{
     EntryInfo, EntryKind, FolderEntry, FolderOptions, FolderReport, compare_folders,
 };
@@ -146,6 +149,16 @@ pub fn json_schema() -> String {
 pub fn folder_json_schema() -> String {
     let generator = schemars::generate::SchemaSettings::draft07().into_generator();
     let schema = generator.into_root_schema_for::<FolderReport>();
+    let mut out = serde_json::to_string_pretty(&schema).expect("a schema serializes");
+    out.push('\n');
+    out
+}
+
+/// The JSON Schema (draft 7) of a serialized [`EditResult`].
+#[cfg(feature = "schema")]
+pub fn apply_json_schema() -> String {
+    let generator = schemars::generate::SchemaSettings::draft07().into_generator();
+    let schema = generator.into_root_schema_for::<EditResult>();
     let mut out = serde_json::to_string_pretty(&schema).expect("a schema serializes");
     out.push('\n');
     out

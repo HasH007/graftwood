@@ -37,8 +37,9 @@ for the app cheap.
 - Results serialize to a versioned JSON schema. Adding a field is
   compatible; removing, renaming or changing a field's meaning bumps
   `SCHEMA_VERSION`.
-  `schema/report.schema.json`, `schema/folder-report.schema.json` and
-  `schema/scope-report.schema.json` are generated from the types (the engine's `schema` feature); after
+  `schema/report.schema.json`, `schema/folder-report.schema.json`,
+  `schema/scope-report.schema.json` and `schema/apply-result.schema.json`
+  are generated from the types (the engine's `schema` feature); after
   changing a result type, regenerate them with
   `UPDATE_SCHEMA=1 cargo test -p graftwood-cli schema_file_is_current`.
 - Output is reproducible: the same input gives the same bytes on every
@@ -50,6 +51,12 @@ for the app cheap.
   the grammar `graftwood_difft::api::grammar` returns, so the fork's
   algorithm stays untouched. Supporting a language means adding its
   node kinds to `recognise` and a test.
+- `apply.rs` writes files, the one module that does. It checks every
+  edit before writing any, writes each file through a temporary
+  sibling and a rename, and backs up what Git can't restore. Tests
+  that apply edits build their fixture as its own Git repository:
+  under `target/`, a plain folder would find this repository and put
+  backups in it.
 - Read git data with the `gix` library, in process (`git.rs`). The tool
   must work with no `git` installed; tests may run `git` to build
   fixtures. `gix` is held at 0.87, the newest release that builds on

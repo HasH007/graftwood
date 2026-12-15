@@ -1325,6 +1325,7 @@ dependencies = [
  "graftwood-engine",
  "graftwood-mcp",
  "insta",
+ "serde",
  "serde_json",
 ]
 

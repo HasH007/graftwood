@@ -92,13 +92,19 @@ fn tools_are_listed_with_input_schemas() {
             "git_changes",
             "check_scope",
             "compare_files",
-            "compare_folders"
+            "compare_folders",
+            "apply_edits"
         ]
     );
     for tool in tools {
         assert_eq!(tool["inputSchema"]["type"], "object", "{}", tool["name"]);
-        assert_eq!(tool["annotations"]["readOnlyHint"], true);
+        let writes = tool["name"] == "apply_edits";
+        assert_eq!(tool["annotations"]["readOnlyHint"], !writes);
     }
+    let apply = &tools[4]["inputSchema"];
+    assert_eq!(apply["required"], json!(["root", "edits"]));
+    let edit = &apply["$defs"]["Edit"];
+    assert_eq!(edit["required"], json!(["path", "find", "replace"]));
     let git = &tools[0]["inputSchema"];
     assert_eq!(git["required"], json!(["path"]));
     assert!(git["properties"]["path"]["description"].is_string());
@@ -288,4 +294,53 @@ fn check_scope_lists_what_the_task_did_not_allow() {
 
     let nothing = call("check_scope", json!({ "path": dir }));
     assert_eq!(nothing["isError"], true);
+}
+
+#[test]
+fn apply_edits_writes_all_or_nothing_and_returns_the_diff() {
+    let dir = fixture(
+        "mcp_apply",
+        &[(
+            "src/lib.rs",
+            "fn a() -> i32 {\n    1\n}\n\nfn b() -> i32 {\n    1\n}\n",
+        )],
+    );
+    // Its own repository, so backups never land in this one.
+    git(&dir, &["init", "-q", "-b", "main"]);
+    git(&dir, &["config", "core.autocrlf", "false"]);
+    git(&dir, &["add", "."]);
+    git(&dir, &["commit", "-q", "-m", "one"]);
+    let original = fs::read_to_string(dir.join("src/lib.rs")).unwrap();
+
+    let edit = |definition: &str| {
+        json!({
+            "path": "src/lib.rs", "definition": definition, "find": "    1\n", "replace": "    2\n"
+        })
+    };
+    let failed = call(
+        "apply_edits",
+        json!({ "root": dir, "edits": [edit("b"), edit("c")] }),
+    );
+    assert_eq!(failed["isError"], true);
+    let message = failed["content"][0]["text"].as_str().unwrap();
+    assert!(
+        message.starts_with("edit 2: no definition named c"),
+        "{message}"
+    );
+    assert_eq!(
+        fs::read_to_string(dir.join("src/lib.rs")).unwrap(),
+        original
+    );
+
+    let done = call("apply_edits", json!({ "root": dir, "edits": [edit("b")] }));
+    assert_eq!(done["isError"], false);
+    let file = &done["structuredContent"]["files"][0];
+    assert_eq!(file["path"], "src/lib.rs");
+    assert!(file.get("backup").is_none());
+    assert_eq!(file["comparison"]["line_hunks"][0]["new"]["start"], 6);
+    assert!(file["comparison"].get("structural").is_none());
+    assert_eq!(
+        fs::read_to_string(dir.join("src/lib.rs")).unwrap(),
+        "fn a() -> i32 {\n    1\n}\n\nfn b() -> i32 {\n    2\n}\n"
+    );
 }

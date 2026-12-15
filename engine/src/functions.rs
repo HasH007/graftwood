@@ -170,6 +170,57 @@ pub fn function_changes(
     Some(Matcher::new(&old, &new).changes(lang))
 }
 
+/// A definition in one version of a file.
+pub(crate) struct Definition {
+    /// Qualified, as in [`FunctionChange::name`].
+    pub name: String,
+    pub lines: LineSpan,
+}
+
+/// The definitions in one version of a file, containers before what
+/// they contain. `None` when the language has no per-function support.
+pub(crate) fn definitions(path: &Path, src: &str) -> Option<Vec<Definition>> {
+    let (name, language) = api::grammar(path, src)?;
+    let lang = Lang::from_name(name)?;
+    let side = Side::parse(lang, &language, src)?;
+    let sep = lang.separator();
+    Some(
+        (0..side.defs.len())
+            .map(|i| Definition {
+                name: Matcher::qualified(&side.defs, i, sep),
+                lines: side.defs[i].lines,
+            })
+            .collect(),
+    )
+}
+
+/// The 1-based line of the first syntax error in `src`, if any. `None`
+/// too when no grammar knows the language.
+pub(crate) fn first_syntax_error(path: &Path, src: &str) -> Option<u32> {
+    let (_, language) = api::grammar(path, src)?;
+    let mut parser = ts::Parser::new();
+    parser.set_language(&language).ok()?;
+    let tree = parser.parse(src, None)?;
+    let root = tree.root_node();
+    if !root.has_error() {
+        return None;
+    }
+    // The first error or missing node, in source order.
+    let mut stack = vec![root];
+    while let Some(node) = stack.pop() {
+        if node.is_error() || node.is_missing() {
+            return Some(node.start_position().row as u32 + 1);
+        }
+        let mut cursor = node.walk();
+        let children: Vec<_> = node
+            .children(&mut cursor)
+            .filter(|c| c.has_error())
+            .collect();
+        stack.extend(children.into_iter().rev());
+    }
+    Some(root.start_position().row as u32 + 1)
+}
+
 /// A definition found in one version.
 struct Def {
     kind: DefinitionKind,

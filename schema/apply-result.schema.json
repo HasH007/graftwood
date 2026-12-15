@@ -1,0 +1,463 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EditResult",
+  "description": "What applying edits did.",
+  "type": "object",
+  "properties": {
+    "dry_run": {
+      "description": "True when nothing was written.",
+      "type": "boolean"
+    },
+    "files": {
+      "description": "Each file edited, in the order of its first edit.",
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/EditedFile"
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "schema_version",
+    "dry_run",
+    "files"
+  ],
+  "definitions": {
+    "AlignedHunk": {
+      "description": "Changed lines aligned across the two sides, with context. Each pair\nis `[old_line, new_line]`, 1-based; `null` means the line has no\ncounterpart on that side.",
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "uint32",
+              "minimum": 0
+            },
+            "maxItems": 2,
+            "minItems": 2
+          }
+        }
+      },
+      "required": [
+        "lines"
+      ]
+    },
+    "DefinitionKind": {
+      "description": "What a definition is.",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "function",
+            "method",
+            "constructor",
+            "property",
+            "class",
+            "struct",
+            "enum",
+            "union",
+            "interface",
+            "trait",
+            "impl",
+            "module",
+            "type",
+            "macro"
+          ]
+        },
+        {
+          "description": "A key in a JSON object or YAML mapping. Its value is its body.",
+          "type": "string",
+          "const": "key"
+        }
+      ]
+    },
+    "EditedFile": {
+      "description": "One edited file.",
+      "type": "object",
+      "properties": {
+        "backup": {
+          "description": "Where the original was copied before writing: relative to the\nroot with `/`, or absolute when outside it. Absent when Git can\nrestore the file, and on a dry run.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "comparison": {
+          "description": "The file before against after.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/FileComparison"
+            }
+          ]
+        },
+        "edits": {
+          "description": "How many edits it received.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "path": {
+          "description": "Relative to the root with `/`, or absolute when outside it.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "edits",
+        "comparison"
+      ]
+    },
+    "FileComparison": {
+      "description": "The comparison of one file.",
+      "type": "object",
+      "properties": {
+        "fallback_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "functions": {
+          "description": "Functions, methods, classes and similar definitions that changed,\nin new-file order, then removed ones in old-file order. `null` when\nthe language has no per-function support, or for binary or\nnon-UTF-8 files.",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/definitions/FunctionChange"
+          }
+        },
+        "language": {
+          "description": "Detected language, such as \"Rust\"; `null` for plain text.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "line_hunks": {
+          "description": "The line diff for Standard mode. Empty for binary files and for\ntext that is not UTF-8.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/LineHunk"
+          }
+        },
+        "mode": {
+          "$ref": "#/definitions/Mode"
+        },
+        "new_path": {
+          "description": "Path of the new version; `null` when the file was removed.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "old_path": {
+          "description": "Path of the old version; `null` when the file was added.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "$ref": "#/definitions/Status"
+        },
+        "structural": {
+          "$ref": "#/definitions/Structural"
+        },
+        "syntactic_changes": {
+          "description": "False when the bytes changed but difftastic sees no change in\nthe syntax, such as a reformat.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "mode",
+        "syntactic_changes",
+        "line_hunks",
+        "structural"
+      ]
+    },
+    "FunctionChange": {
+      "description": "A definition that changed.",
+      "type": "object",
+      "properties": {
+        "changes": {
+          "description": "Sorted, never empty.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FunctionChangeKind"
+          }
+        },
+        "kind": {
+          "$ref": "#/definitions/DefinitionKind"
+        },
+        "name": {
+          "description": "Qualified name, such as `Parser::parse` or `Parser.parse`: in the\nnew version, or the old one when removed.",
+          "type": "string"
+        },
+        "new_lines": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/LineSpan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "old_lines": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/LineSpan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "old_name": {
+          "description": "The qualified name in the old version, when it differs.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "changes"
+      ]
+    },
+    "FunctionChangeKind": {
+      "description": "One way a definition changed. A definition can change in several ways\nat once, such as moved and body-changed.",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "added",
+            "removed"
+          ]
+        },
+        {
+          "description": "The name changed; `old_name` has the previous one.",
+          "type": "string",
+          "const": "renamed"
+        },
+        {
+          "description": "Now in a different container, or reordered among its siblings.",
+          "type": "string",
+          "const": "moved"
+        },
+        {
+          "description": "The part before the body changed: parameters, return type,\nmodifiers, decorators, generics or base classes.",
+          "type": "string",
+          "const": "signature_changed"
+        },
+        {
+          "description": "The body changed, not counting nested definitions that are\nreported on their own (a class's methods, for example).",
+          "type": "string",
+          "const": "body_changed"
+        }
+      ]
+    },
+    "LineHunk": {
+      "description": "One change in the line diff.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Stable within a file: depends only on the lines changed.",
+          "type": "string"
+        },
+        "new": {
+          "$ref": "#/definitions/LineRange"
+        },
+        "new_lines": {
+          "description": "The new side's lines, without their final `\\n`.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "old": {
+          "$ref": "#/definitions/LineRange"
+        },
+        "old_lines": {
+          "description": "The old side's lines, without their final `\\n`.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "old",
+        "new",
+        "old_lines",
+        "new_lines"
+      ]
+    },
+    "LineRange": {
+      "description": "A run of lines on one side. `start` is 1-based. An empty range\n(`count` 0) marks where the other side's lines would go: before\nline `start`, which is one past the last line at the end of a file.",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "start": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "start",
+        "count"
+      ]
+    },
+    "LineSpan": {
+      "description": "Lines a definition spans, 1-based and inclusive.",
+      "type": "object",
+      "properties": {
+        "end": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "start": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    },
+    "Mode": {
+      "description": "How the structural result was computed.",
+      "oneOf": [
+        {
+          "description": "Parsed and diffed as syntax trees.",
+          "type": "string",
+          "const": "structural"
+        },
+        {
+          "description": "No parser for this file type: a line and word diff.",
+          "type": "string",
+          "const": "text"
+        },
+        {
+          "description": "A parser exists but a limit was hit: a line and word diff.\n`fallback_reason` says which limit.",
+          "type": "string",
+          "const": "text_fallback"
+        },
+        {
+          "description": "At least one side is binary: no line or token changes.",
+          "type": "string",
+          "const": "binary"
+        }
+      ]
+    },
+    "Status": {
+      "description": "How the file changed.",
+      "type": "string",
+      "enum": [
+        "added",
+        "removed",
+        "modified",
+        "unchanged"
+      ]
+    },
+    "Structural": {
+      "description": "difftastic's result for one file.",
+      "type": "object",
+      "properties": {
+        "hunks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AlignedHunk"
+          }
+        },
+        "new_changes": {
+          "description": "Tokens only on the new side, in file order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TokenChange"
+          }
+        },
+        "old_changes": {
+          "description": "Tokens only on the old side, in file order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TokenChange"
+          }
+        }
+      },
+      "required": [
+        "hunks",
+        "old_changes",
+        "new_changes"
+      ]
+    },
+    "TokenChange": {
+      "description": "A changed token. `line` is 1-based; columns are 0-based byte offsets\ninto the line, `end_col` exclusive.",
+      "type": "object",
+      "properties": {
+        "end_col": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "kind": {
+          "$ref": "#/definitions/TokenKind"
+        },
+        "line": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "start_col": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "line",
+        "start_col",
+        "end_col",
+        "kind"
+      ]
+    },
+    "TokenKind": {
+      "description": "What a changed token is.",
+      "type": "string",
+      "enum": [
+        "delimiter",
+        "normal",
+        "string",
+        "text",
+        "type",
+        "keyword",
+        "comment",
+        "error",
+        "ignorable"
+      ]
+    }
+  }
+}

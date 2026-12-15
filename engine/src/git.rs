@@ -280,6 +280,52 @@ fn unstaged(repo: &gix::Repository) -> io::Result<Versions> {
     Ok(out)
 }
 
+/// For each of `files`, whether it is committed and unchanged since, so
+/// Git can restore it; and the root of the repository holding `root`
+/// (an ancestor of `root` as given), if there is one. Outside a
+/// repository no file counts as committed.
+pub(crate) fn committed_unchanged(
+    root: &Path,
+    files: &[PathBuf],
+) -> io::Result<(Option<PathBuf>, Vec<bool>)> {
+    let none = || Ok((None, vec![false; files.len()]));
+    let Ok(repo) = gix::discover(root) else {
+        return none();
+    };
+    let Some(workdir) = repo.workdir() else {
+        return none();
+    };
+    // Compare real paths: Git may report the folder in another form than
+    // the caller's (a Windows short name, a symlinked temp folder).
+    let real = |p: &Path| std::fs::canonicalize(p).or_else(|_| std::path::absolute(p));
+    let real_workdir = real(workdir)?;
+    let Ok(depth) = real(root)?
+        .strip_prefix(&real_workdir)
+        .map(|rel| rel.components().count())
+    else {
+        return none();
+    };
+    let mut repo_root = std::path::absolute(root)?;
+    for _ in 0..depth {
+        repo_root.pop();
+    }
+    let head = head_tree_entries(&repo)?;
+    let index = repo.index_or_empty().map_err(other)?;
+    let (mut pipeline, _) = repo.filter_pipeline(None).map_err(other)?;
+    let mut out = Vec::with_capacity(files.len());
+    for file in files {
+        let Ok(rel) = real(file)?.strip_prefix(&real_workdir).map(Path::to_owned) else {
+            out.push(false);
+            continue;
+        };
+        let rel = gix::path::to_unix_separators_on_windows(gix::path::into_bstr(rel)).into_owned();
+        let committed = blob(&repo, head.get(&rel))?;
+        let current = worktree_file(&mut pipeline, &index, &real_workdir, rel.as_bstr())?;
+        out.push(committed.is_some() && committed == current);
+    }
+    Ok((Some(repo_root), out))
+}
+
 /// A working-tree file as Git would store it; `None` if it's gone or
 /// isn't a file.
 fn worktree_file(

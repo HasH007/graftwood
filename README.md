@@ -40,6 +40,7 @@ graftwood-diff git --head              # staged and unstaged together: `git diff
 graftwood-diff git --base main         # this branch since it forked from main
 graftwood-diff check --files 'src/auth/**' --definitions refresh_token
                                        # changes outside what a task allowed; exit 1 if any
+graftwood-diff apply edits.json        # apply edits an agent wrote; --dry-run to preview
 ```
 
 `graftwood-diff check` lists each uncommitted change outside the files
@@ -51,6 +52,24 @@ name allows qualified forms (`refresh_token` allows
 Formatting-only changes are ignored. `--staged` and `--base` check
 other changes; `--json` prints a report whose schema is
 [`schema/scope-report.schema.json`](schema/scope-report.schema.json).
+
+`graftwood-diff apply` takes a JSON list of edits, from a file or `-`
+for standard input:
+
+```json
+[{ "path": "src/auth/token.rs", "definition": "Token::refresh",
+   "find": "let ttl = 60;", "replace": "let ttl = 300;" }]
+```
+
+`find` must occur exactly once in the definition (by qualified name or
+the end of one), or in the file when `definition` is left out. Edits
+apply in order and all or none; a result with new syntax errors is
+refused unless `--allow-syntax-errors` is given. Git is the undo: a
+file Git can't restore (untracked, or with uncommitted changes) is
+first copied to `.graftwood/backups/` at the repository root, which
+ignores itself and is pruned after seven days. The output is each
+file's diff; `--json` follows
+[`schema/apply-result.schema.json`](schema/apply-result.schema.json).
 
 `graftwood-diff git` reads the repository itself, so it needs no `git`
 install. Its output, text or `--json`, is the same as for two files,
@@ -91,7 +110,7 @@ your agent; for Claude Code:
 claude mcp add graftwood -- graftwood-diff mcp
 ```
 
-Its tools only read:
+Its tools:
 
 - `git_changes`: a repository's changes, file by file. By default
   everything uncommitted (the working tree against HEAD, untracked
@@ -102,6 +121,8 @@ Its tools only read:
   running before an agent reports a task done.
 - `compare_files`: two files.
 - `compare_folders`: which files differ between two folders.
+- `apply_edits`: the same edits as `graftwood-diff apply`. The one
+  tool that writes; the others only read.
 
 Results are the same JSON as `--json`, minus each file's token-level
 `structural` diff unless `include_structural` is set: agents work from

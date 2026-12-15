@@ -130,6 +130,7 @@ fn schema_file_is_current() {
         ("report.schema.json", &["schema"][..]),
         ("folder-report.schema.json", &["schema", "--folders"][..]),
         ("scope-report.schema.json", &["schema", "--scope"][..]),
+        ("apply-result.schema.json", &["schema", "--apply"][..]),
     ] {
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join("../schema")
@@ -318,4 +319,65 @@ fn check_lists_changes_outside_the_scope() {
 
     // Nothing allowed at all is a usage error, not "everything is out".
     assert_eq!(run(&dir, &["check"]).status.code(), Some(2));
+}
+
+#[test]
+fn apply_reads_edits_from_a_file_or_stdin() {
+    use std::io::Write;
+    use std::process::Stdio;
+
+    // Its own repository, committed, so no backup is written.
+    let dir = fixture("apply", &[("a.rs", A)]);
+    git(&dir, &["init", "-q", "-b", "main"]);
+    git(&dir, &["config", "core.autocrlf", "false"]);
+    git(&dir, &["add", "."]);
+    git(&dir, &["commit", "-q", "-m", "one"]);
+
+    fs::write(
+        dir.join("edits.json"),
+        r#"[{"path": "a.rs", "definition": "main", "find": "let x = 1;", "replace": "let x = 2;"}]"#,
+    )
+    .unwrap();
+    let output = run(&dir, &["apply", "edits.json", "--dry-run"]);
+    assert!(output.status.success());
+    let text = stdout(&output);
+    assert!(
+        text.starts_with("Would apply 1 edit to a.rs\n--- a.rs\n+++ a.rs\n"),
+        "{text}"
+    );
+    assert!(
+        text.contains("\n-    let x = 1;\n+    let x = 2;\n"),
+        "{text}"
+    );
+    assert_eq!(fs::read_to_string(dir.join("a.rs")).unwrap(), A);
+
+    let mut child = Command::new(env!("CARGO_BIN_EXE_graftwood-diff"))
+        .args(["apply", "--json"])
+        .current_dir(&dir)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(
+            br#"{"edits": [{"path": "a.rs", "find": "let x = 1;", "replace": "let x = 2;"}]}"#,
+        )
+        .unwrap();
+    let output = child.wait_with_output().unwrap();
+    assert!(output.status.success());
+    let json: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(json["dry_run"], false);
+    assert_eq!(json["files"][0]["path"], "a.rs");
+    assert!(json["files"][0].get("backup").is_none());
+    assert_eq!(fs::read_to_string(dir.join("a.rs")).unwrap(), B);
+
+    // A failing edit is an error, and changes nothing.
+    let output = run(&dir, &["apply", "edits.json"]);
+    assert_eq!(output.status.code(), Some(2));
+    let err = String::from_utf8(output.stderr).unwrap();
+    assert!(err.contains("edit 1: find doesn't occur in main"), "{err}");
+    assert_eq!(fs::read_to_string(dir.join("a.rs")).unwrap(), B);
 }
